@@ -27,8 +27,87 @@ const DEFAULT_CLIENT_STATE: PortalState = {
   ],
   moduleNotes: {},
   bookmarks: [],
-  lastUpdatedAt: new Date().toISOString(),
+  lastUpdatedAt: "1970-01-01T00:00:00.000Z",
 };
+
+function mergePortalStates(local: PortalState, remote: PortalState): PortalState {
+  const a = normalizeState(local);
+  const b = normalizeState(remote);
+  const localTime = new Date(a.lastUpdatedAt || 0).getTime();
+  const remoteTime = new Date(b.lastUpdatedAt || 0).getTime();
+  if (localTime <= 0) return b;
+  if (remoteTime <= 0) return a;
+  if (Math.abs(remoteTime - localTime) < 1000) return b;
+  const newer = remoteTime >= localTime ? b : a;
+  const older = remoteTime >= localTime ? a : b;
+
+  // Union completedModules, completedTrees, bookmarks (safe additive merge across devices)
+  const completedModules = Array.from(new Set([...older.completedModules, ...newer.completedModules]));
+  const completedTrees = Array.from(new Set([...older.completedTrees, ...newer.completedTrees]));
+  const bookmarks = Array.from(new Set([...(older.bookmarks ?? []), ...(newer.bookmarks ?? [])]));
+
+  // Merge audioProgress: keep non-zero saved progress from both devices, newer wins on conflict
+  const audioProgress: Record<string, number> = { ...older.audioProgress };
+  for (const [k, v] of Object.entries(newer.audioProgress)) {
+    if (v > 0 || !(k in audioProgress)) audioProgress[k] = v;
+  }
+
+  // Merge answeredQuestions: keep whichever record has more attempts or newer lastAnsweredAt
+  const answeredQuestions = { ...older.answeredQuestions };
+  for (const [qid, rec] of Object.entries(newer.answeredQuestions)) {
+    const prev = answeredQuestions[qid];
+    if (
+      !prev ||
+      rec.attempts > prev.attempts ||
+      new Date(rec.lastAnsweredAt || 0).getTime() >= new Date(prev.lastAnsweredAt || 0).getTime()
+    ) {
+      answeredQuestions[qid] = rec;
+    }
+  }
+
+  // Merge mockAttempts by id (newest first)
+  const attemptMap = new Map<string, MockAttempt>();
+  for (const att of [...older.mockAttempts, ...newer.mockAttempts]) attemptMap.set(att.id, att);
+  const mockAttempts = Array.from(attemptMap.values()).sort(
+    (x, y) => new Date(y.completedAt).getTime() - new Date(x.completedAt).getTime()
+  );
+
+  // Merge dailyLogs per date (max minutesStudied + union modulesTouched)
+  const dailyLogs = { ...older.dailyLogs };
+  for (const [date, log] of Object.entries(newer.dailyLogs)) {
+    const prev = dailyLogs[date];
+    if (!prev) {
+      dailyLogs[date] = log;
+    } else {
+      dailyLogs[date] = {
+        date,
+        minutesStudied: Math.max(prev.minutesStudied, log.minutesStudied),
+        modulesTouched: Array.from(new Set([...prev.modulesTouched, ...log.modulesTouched])),
+      };
+    }
+  }
+
+  // Merge moduleNotes: keep non-empty notes from both, newer wins on same module
+  const moduleNotes: Record<string, string> = { ...(older.moduleNotes ?? {}) };
+  for (const [mid, text] of Object.entries(newer.moduleNotes ?? {})) {
+    if (text || !(mid in moduleNotes)) moduleNotes[mid] = text;
+  }
+
+  return {
+    ...newer,
+    completedModules,
+    completedTrees,
+    bookmarks,
+    audioProgress,
+    answeredQuestions,
+    mockAttempts,
+    dailyLogs,
+    moduleNotes,
+    coachNotes: newer.coachNotes.length > 0 ? newer.coachNotes : older.coachNotes,
+    lastActiveModuleId: newer.lastActiveModuleId || older.lastActiveModuleId,
+    lastUpdatedAt: new Date(Math.max(localTime, remoteTime)).toISOString(),
+  };
+}
 
 function normalizeState(raw: PortalState): PortalState {
   return {
@@ -85,6 +164,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const [storageMode, setStorageMode] = useState<"cloud-redis" | "local-file" | "offline">("local-file");
   const [syncStatus, setSyncStatus] = useState<"synced" | "saving" | "offline">("synced");
   const [milestone, setMilestone] = useState<MilestoneBanner | null>(null);
+  const hydratedRef = useRef(false);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const milestoneTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -115,18 +195,18 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
         storageMode: "cloud-redis" | "local-file";
       };
       setStorageMode(data.storageMode);
+      hydratedRef.current = true;
       setState((prev) => {
-        const localTime = new Date(prev.lastUpdatedAt || 0).getTime();
-        const remoteTime = new Date(data.state.lastUpdatedAt || 0).getTime();
-        const winner = normalizeState(remoteTime >= localTime ? data.state : prev);
-        stateRef.current = winner;
+        const merged = mergePortalStates(prev, data.state);
+        stateRef.current = merged;
         try {
-          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(winner));
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(merged));
         } catch {}
-        return winner;
+        return merged;
       });
       setSyncStatus("synced");
     } catch {
+      hydratedRef.current = true;
       setSyncStatus("offline");
       setStorageMode("offline");
     }
@@ -158,6 +238,10 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     saveTimerRef.current = setTimeout(async () => {
       try {
+        if (!hydratedRef.current) {
+          // Ensure we pull cloud state before pushing a write from a brand-new tab
+          await refreshFromServer();
+        }
         const res = await fetch("/api/state", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -174,7 +258,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
         setSyncStatus("offline");
       }
     }, 350);
-  }, []);
+  }, [refreshFromServer]);
 
   const loginWithPin = useCallback(async (pin: string) => {
     try {

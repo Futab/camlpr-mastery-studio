@@ -1076,8 +1076,8 @@ export function AnalogySvg({ type }: { type: AnalogyCard["svgType"] }) {
             </g>
           ))}
           <rect x="20" y="166" width="600" height="28" rx="7" fill="#E6F4F1" />
-          <text x="320" y="184" textAnchor="middle" fontSize="10" fontWeight="800" fill="#0F766E">
-            Panagglutination + AC (+)? Cold AutoAb → Prewarm 37°C / Rabbit Erythrocyte Stroma · Warm AutoAb → Autoadsorption / Alloadsorption + Eluate!
+          <text x="320" y="184" textAnchor="middle" fontSize="9.1" fontWeight="800" fill="#0F766E">
+            Panreactive + AC (+)? Cold AutoAb → Prewarm 37°C / REST · Warm AutoAb → Auto- / Alloadsorption + Eluate!
           </text>
         </svg>
       );
