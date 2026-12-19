@@ -237,5 +237,8 @@ export interface PortalState {
     }
   >;
   coachNotes: CoachNote[];
+  lastActiveModuleId?: string;
+  moduleNotes?: Record<string, string>;
+  bookmarks?: string[];
   lastUpdatedAt: string;
 }

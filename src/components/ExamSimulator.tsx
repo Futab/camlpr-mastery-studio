@@ -151,6 +151,41 @@ export function ExamSimulator({
     }
   };
 
+  // Real Prometric keyboard shortcuts (A-D / 1-4 to pick, R for SI sheet, Enter to advance)
+  useEffect(() => {
+    if (!started || finished || !q) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const k = e.key.toLowerCase();
+      if (k === "r") {
+        e.preventDefault();
+        setShowRefModal((v) => !v);
+        return;
+      }
+      if (k === "escape" && showRefModal) {
+        setShowRefModal(false);
+        return;
+      }
+      if (showRefModal) return;
+
+      const idxMap: Record<string, number> = { "1": 0, a: 0, "2": 1, b: 1, "3": 2, c: 2, "4": 3, d: 3 };
+      if (k in idxMap) {
+        e.preventDefault();
+        selectOption(idxMap[k]);
+        return;
+      }
+      if (k === "enter" && answers[q.id] !== undefined) {
+        e.preventDefault();
+        handleNext();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
   const resultsSummary = useMemo(() => {
     if (!finished) return null;
     let score = 0;
@@ -516,6 +551,10 @@ export function ExamSimulator({
               <div
                 key={optIdx}
                 onClick={() => selectOption(optIdx)}
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  toggleStrike(e, optIdx);
+                }}
                 className={`flex items-center justify-between gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${cardStyle}`}
               >
                 <div className="flex items-start gap-3">
@@ -533,14 +572,20 @@ export function ExamSimulator({
                 <button
                   type="button"
                   onClick={(e) => toggleStrike(e, optIdx)}
-                  title="Strike out distractor"
-                  className="text-[11px] font-semibold text-[#57534E] hover:text-rose-700 px-2 py-1 rounded-md"
+                  title="Strike out distractor (or right-click option)"
+                  className="text-[11px] font-semibold text-[#57534E] hover:text-rose-700 px-2 py-1 rounded-md shrink-0"
                 >
                   {isStruck ? "Undo" : "Strike"}
                 </button>
               </div>
             );
           })}
+        </div>
+
+        <div className="hidden sm:flex items-center justify-between text-[11px] text-[#57534E] dark:text-slate-400 px-1">
+          <span>
+            <strong>Prometric Keys:</strong> <kbd className="px-1.5 py-0.5 rounded bg-[#F3EDE2] dark:bg-slate-800 font-mono">A–D</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-[#F3EDE2] dark:bg-slate-800 font-mono">1–4</kbd> pick · <strong>Right-click</strong> strikeout · <kbd className="px-1.5 py-0.5 rounded bg-[#F3EDE2] dark:bg-slate-800 font-mono">R</kbd> SI Sheet · <kbd className="px-1.5 py-0.5 rounded bg-[#F3EDE2] dark:bg-slate-800 font-mono">Enter</kbd> next
+          </span>
         </div>
 
         {/* Immediate Tutor Rationale */}

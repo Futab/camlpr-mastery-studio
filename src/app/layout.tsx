@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ProgressProvider } from "@/components/ProgressProvider";
+import { AudioPlayerProvider } from "@/components/AudioPlayerProvider";
 import { AppShell } from "@/components/AppShell";
 
 export const metadata: Metadata = {
@@ -30,7 +31,9 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen font-sans antialiased">
         <ProgressProvider>
-          <AppShell>{children}</AppShell>
+          <AudioPlayerProvider>
+            <AppShell>{children}</AppShell>
+          </AudioPlayerProvider>
         </ProgressProvider>
       </body>
     </html>

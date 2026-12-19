@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Download,
   Headphones,
@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import type { StudyModule } from "@/types/portal";
 import { useProgress } from "./ProgressProvider";
+import { useAudioPlayer } from "./AudioPlayerProvider";
 import { AnalogyCardView } from "./AnalogyDiagram";
 import { ReadAloudButton } from "./ReadAloudButton";
 
@@ -24,71 +25,73 @@ function formatTime(sec: number): string {
 }
 
 export function PodcastStudio({ studyModule }: { studyModule: StudyModule }) {
-  const { state, saveAudioPosition, logStudyMinutes } = useProgress();
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [playing, setPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(studyModule.audioDurationSec || 1200);
-  const [rate, setRate] = useState(1.0);
+  const { state } = useProgress();
+  const audio = useAudioPlayer();
   const [showTranscript, setShowTranscript] = useState(true);
-  const lastSavedSecRef = useRef(0);
 
-  // Restore saved playback position
-  useEffect(() => {
-    const saved = state.audioProgress[studyModule.id];
-    if (saved && audioRef.current && saved > 5) {
-      audioRef.current.currentTime = saved;
-      setCurrentTime(saved);
-    }
-  }, [studyModule.id, state.audioProgress]);
-
-  // Set up phone lock-screen MediaSession controls for commute listening
-  useEffect(() => {
-    if (typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
-    navigator.mediaSession.metadata = new MediaMetadata({
-      title: `${studyModule.code}: ${studyModule.title}`,
-      artist: "Dr. Maya & Sam · CAMLPR Studio Podcast",
+  const thisTrack = useMemo(
+    () => ({
+      id: studyModule.id,
+      code: studyModule.code,
+      title: studyModule.title,
+      subtitle: studyModule.subtitle,
       album: `CAMLPR ${studyModule.discipline.toUpperCase()}`,
-    });
-    navigator.mediaSession.setActionHandler("play", () => audioRef.current?.play());
-    navigator.mediaSession.setActionHandler("pause", () => audioRef.current?.pause());
-    navigator.mediaSession.setActionHandler("seekbackward", () => {
-      if (audioRef.current) audioRef.current.currentTime = Math.max(0, audioRef.current.currentTime - 15);
-    });
-    navigator.mediaSession.setActionHandler("seekforward", () => {
-      if (audioRef.current) audioRef.current.currentTime = Math.min(duration, audioRef.current.currentTime + 15);
-    });
-  }, [studyModule, duration]);
+      audioUrl: studyModule.audioUrl || `/audio/${studyModule.id}.mp3`,
+      durationSec: studyModule.audioDurationSec || 1500,
+      href: `/modules/${studyModule.id}`,
+    }),
+    [studyModule]
+  );
 
-  const togglePlay = () => {
-    const el = audioRef.current;
-    if (!el) return;
-    if (playing) {
-      el.pause();
+  // Register this inline player so GlobalMiniPlayer hides while this tab is visible,
+  // and automatically appears the moment she switches to Trees / Traps / Bench Labs!
+  useEffect(() => {
+    audio.setFullPlayerId(studyModule.id);
+    return () => audio.setFullPlayerId(null);
+  }, [studyModule.id, audio.setFullPlayerId]);
+
+  const isCurrentTrack = audio.track?.id === studyModule.id;
+  const playing = isCurrentTrack && audio.playing;
+  const duration = isCurrentTrack ? audio.duration : thisTrack.durationSec;
+  const savedSec = state.audioProgress[studyModule.id] || 0;
+  const currentTime = isCurrentTrack
+    ? audio.currentTime
+    : savedSec > 5 && savedSec < duration - 5
+    ? savedSec
+    : 0;
+  const rate = audio.rate;
+
+  const handleTogglePlay = () => {
+    if (!isCurrentTrack) {
+      audio.loadTrack(thisTrack, true);
     } else {
-      el.play().catch(() => {});
+      audio.togglePlay();
     }
   };
 
-  const skip = (delta: number) => {
-    const el = audioRef.current;
-    if (!el) return;
-    const next = Math.max(0, Math.min(duration || 9999, el.currentTime + delta));
-    el.currentTime = next;
-    setCurrentTime(next);
+  const handleSeek = (sec: number) => {
+    if (!isCurrentTrack) {
+      audio.loadTrack(thisTrack, false, sec);
+    } else {
+      audio.seekTo(sec);
+    }
   };
 
-  const jumpTo = (sec: number) => {
-    const el = audioRef.current;
-    if (!el) return;
-    el.currentTime = sec;
-    setCurrentTime(sec);
-    el.play().catch(() => {});
+  const handleSkip = (delta: number) => {
+    if (!isCurrentTrack) {
+      audio.loadTrack(thisTrack, true, Math.max(0, currentTime + delta));
+    } else {
+      audio.skip(delta);
+    }
   };
 
-  const changeRate = (nextRate: number) => {
-    setRate(nextRate);
-    if (audioRef.current) audioRef.current.playbackRate = nextRate;
+  const handleJumpAndPlay = (sec: number) => {
+    if (!isCurrentTrack) {
+      audio.loadTrack(thisTrack, true, sec);
+    } else {
+      audio.seekTo(sec);
+      if (!audio.playing) audio.togglePlay();
+    }
   };
 
   const activeChapter = useMemo(() => {
@@ -121,7 +124,7 @@ export function PodcastStudio({ studyModule }: { studyModule: StudyModule }) {
             </div>
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
-                Full US Two-Host Podcast · Dr. Maya &amp; Sam
+                Full US Two-Host Podcast · Dr. Maya &amp; Sam · Keeps Playing Across Tabs
               </div>
               <h2 className="font-serif text-lg font-bold text-[#1F2937] dark:text-[#F3F0EA]">
                 {studyModule.code} — {studyModule.title}
@@ -145,35 +148,6 @@ export function PodcastStudio({ studyModule }: { studyModule: StudyModule }) {
           )}
         </div>
 
-        <audio
-          ref={audioRef}
-          src={studyModule.audioUrl}
-          preload="metadata"
-          onLoadedMetadata={(e) => {
-            const d = e.currentTarget.duration;
-            if (Number.isFinite(d) && d > 0) setDuration(d);
-            e.currentTarget.playbackRate = rate;
-          }}
-          onPlay={() => setPlaying(true)}
-          onPause={() => {
-            setPlaying(false);
-            if (audioRef.current) saveAudioPosition(studyModule.id, audioRef.current.currentTime);
-          }}
-          onTimeUpdate={(e) => {
-            const t = e.currentTarget.currentTime;
-            setCurrentTime(t);
-            if (Math.abs(t - lastSavedSecRef.current) >= 20) {
-              lastSavedSecRef.current = t;
-              saveAudioPosition(studyModule.id, t);
-              logStudyMinutes(1, studyModule.id);
-            }
-          }}
-          onEnded={() => {
-            setPlaying(false);
-            saveAudioPosition(studyModule.id, 0);
-          }}
-        />
-
         {/* Scrubber & Controls */}
         <div className="space-y-2">
           <input
@@ -181,16 +155,12 @@ export function PodcastStudio({ studyModule }: { studyModule: StudyModule }) {
             min={0}
             max={duration || 100}
             value={Math.min(currentTime, duration || 100)}
-            onChange={(e) => {
-              const v = Number(e.target.value);
-              if (audioRef.current) audioRef.current.currentTime = v;
-              setCurrentTime(v);
-            }}
+            onChange={(e) => handleSeek(Number(e.target.value))}
             className="w-full studio-range cursor-pointer"
           />
           <div className="flex justify-between text-xs font-mono text-[#57534E] dark:text-slate-400">
             <span>{formatTime(currentTime)}</span>
-            <span>{activeChapter ? `Now: ${activeChapter.title}` : "Ready to play"}</span>
+            <span className="truncate px-2">{activeChapter ? `Now: ${activeChapter.title}` : "Ready to play"}</span>
             <span>{formatTime(duration)}</span>
           </div>
         </div>
@@ -199,14 +169,14 @@ export function PodcastStudio({ studyModule }: { studyModule: StudyModule }) {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => skip(-15)}
+              onClick={() => handleSkip(-15)}
               className="inline-flex items-center gap-1 px-3 py-2 rounded-xl warm-subtle text-xs font-semibold hover:bg-[#EAE1D2] dark:hover:bg-slate-700"
             >
               <RotateCcw className="w-3.5 h-3.5" /> 15s
             </button>
             <button
               type="button"
-              onClick={togglePlay}
+              onClick={handleTogglePlay}
               disabled={!studyModule.audioUrl}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-white font-semibold text-sm shadow-sm transition-colors"
             >
@@ -215,7 +185,7 @@ export function PodcastStudio({ studyModule }: { studyModule: StudyModule }) {
             </button>
             <button
               type="button"
-              onClick={() => skip(15)}
+              onClick={() => handleSkip(15)}
               className="inline-flex items-center gap-1 px-3 py-2 rounded-xl warm-subtle text-xs font-semibold hover:bg-[#EAE1D2] dark:hover:bg-slate-700"
             >
               15s <RotateCw className="w-3.5 h-3.5" />
@@ -223,11 +193,11 @@ export function PodcastStudio({ studyModule }: { studyModule: StudyModule }) {
           </div>
 
           <div className="flex items-center gap-1.5">
-            {[0.85, 1, 1.15, 1.3, 1.5].map((r) => (
+            {[0.85, 1, 1.15, 1.25, 1.5].map((r) => (
               <button
                 key={r}
                 type="button"
-                onClick={() => changeRate(r)}
+                onClick={() => audio.setPlaybackRate(r)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
                   rate === r
                     ? "bg-teal-700 text-white border-teal-700"
@@ -249,7 +219,7 @@ export function PodcastStudio({ studyModule }: { studyModule: StudyModule }) {
                 <button
                   key={ch.index}
                   type="button"
-                  onClick={() => jumpTo(ch.startSec)}
+                  onClick={() => handleJumpAndPlay(ch.startSec)}
                   className={`text-left px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${
                     isActive
                       ? "bg-teal-50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200 border-teal-600 font-semibold shadow-sm"
@@ -274,7 +244,13 @@ export function PodcastStudio({ studyModule }: { studyModule: StudyModule }) {
             <Sparkles className="w-4 h-4" />
             Synced Visual Companion — Updates Automatically as Dr. Maya &amp; Sam Speak
           </div>
-          {syncedAnalogy && <AnalogyCardView card={syncedAnalogy} highlighted={playing} />}
+          {syncedAnalogy && (
+            <AnalogyCardView
+              card={syncedAnalogy}
+              highlighted={playing}
+              bookmarkKey={`analogy:${studyModule.id}:${syncedAnalogy.id}`}
+            />
+          )}
         </div>
 
         <div className="lg:col-span-5 warm-card rounded-2xl p-4 space-y-3">
@@ -303,7 +279,7 @@ export function PodcastStudio({ studyModule }: { studyModule: StudyModule }) {
                 return (
                   <div
                     key={turn.id}
-                    onClick={() => turn.startSec !== undefined && jumpTo(turn.startSec)}
+                    onClick={() => turn.startSec !== undefined && handleJumpAndPlay(turn.startSec)}
                     className={`rounded-xl p-3 text-sm border cursor-pointer transition-all ${
                       isActive
                         ? "bg-teal-50 dark:bg-teal-950/50 border-teal-600 shadow-sm"

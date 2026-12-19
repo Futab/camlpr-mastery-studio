@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
-import { Sparkles, ShieldAlert, BookOpen } from "lucide-react";
+import { Bookmark, Sparkles, ShieldAlert, BookOpen } from "lucide-react";
 import type { AnalogyCard } from "@/types/portal";
 import { ReadAloudButton } from "./ReadAloudButton";
+import { useProgress } from "./ProgressProvider";
 
 export function AnalogySvg({ type }: { type: AnalogyCard["svgType"] }) {
   switch (type) {
@@ -1413,7 +1414,17 @@ export function AnalogySvg({ type }: { type: AnalogyCard["svgType"] }) {
   }
 }
 
-export function AnalogyCardView({ card, highlighted = false }: { card: AnalogyCard; highlighted?: boolean }) {
+export function AnalogyCardView({
+  card,
+  highlighted = false,
+  bookmarkKey,
+}: {
+  card: AnalogyCard;
+  highlighted?: boolean;
+  bookmarkKey?: string;
+}) {
+  const { state, toggleBookmark } = useProgress();
+  const isPinned = bookmarkKey ? (state.bookmarks ?? []).includes(bookmarkKey) : false;
   const speechBody = `${card.title}. Everyday analogy: ${card.metaphorTitle}. ${card.everydayParallel}. In the Canadian medical lab: ${card.labReality}. Key takeaways: ${card.keyTakeaways.join(". ")}. ${
     card.canadaUpdate2026 ? `2026 Canada Update: ${card.canadaUpdate2026.modernRule}` : ""
   }`;
@@ -1432,7 +1443,24 @@ export function AnalogyCardView({ card, highlighted = false }: { card: AnalogyCa
           </div>
           <h3 className="font-serif text-lg font-bold text-[#1F2937] dark:text-[#F3F0EA]">{card.title}</h3>
         </div>
-        <ReadAloudButton text={speechBody} compact />
+        <div className="flex items-center gap-1.5 shrink-0">
+          {bookmarkKey && (
+            <button
+              type="button"
+              onClick={() => toggleBookmark(bookmarkKey)}
+              title={isPinned ? "Remove bookmark" : "Pin analogy for quick review"}
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+                isPinned
+                  ? "bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-900/40 dark:text-amber-200"
+                  : "warm-subtle text-[#57534E] hover:border-amber-400"
+              }`}
+            >
+              <Bookmark className={`w-3.5 h-3.5 ${isPinned ? "fill-amber-500 text-amber-600" : ""}`} />
+              {isPinned ? "Pinned" : "Pin"}
+            </button>
+          )}
+          <ReadAloudButton text={speechBody} compact />
+        </div>
       </div>
 
       <AnalogySvg type={card.svgType} />

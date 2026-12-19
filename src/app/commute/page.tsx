@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -11,6 +11,7 @@ import {
   RotateCcw,
   RotateCw,
   ScrollText,
+  Smartphone,
   Sparkles,
   Zap,
 } from "lucide-react";
@@ -18,6 +19,7 @@ import { COMMUTE_PACKS } from "@/data/commutePacks";
 import rawTimings from "@/data/modules/audioTimings.json";
 import type { CommutePack } from "@/types/portal";
 import { useProgress } from "@/components/ProgressProvider";
+import { useAudioPlayer } from "@/components/AudioPlayerProvider";
 import { ReadAloudButton } from "@/components/ReadAloudButton";
 
 interface TimingEntry {
@@ -54,77 +56,82 @@ function formatTime(sec: number): string {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
 export default function CommuteAudioPage() {
   const packs = useMemo(() => COMMUTE_PACKS.map(applyTiming), []);
   const [activeId, setActiveId] = useState<string>(packs[0].id);
   const pack = useMemo(() => packs.find((p) => p.id === activeId) ?? packs[0], [packs, activeId]);
 
-  const { state, saveAudioPosition, logStudyMinutes } = useProgress();
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const lastSavedRef = useRef(0);
-
-  const [playing, setPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(pack.audioDurationSec || 720);
-  const [rate, setRate] = useState(1.0);
+  const { state } = useProgress();
+  const audio = useAudioPlayer();
   const [showTranscript, setShowTranscript] = useState(true);
   const [revealedCards, setRevealedCards] = useState<Record<string, boolean>>({});
+  const [showPwaGuide, setShowPwaGuide] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [installedMsg, setInstalledMsg] = useState(false);
 
-  useEffect(() => {
-    setPlaying(false);
-    setDuration(pack.audioDurationSec || 720);
-    const saved = state.audioProgress[pack.id] || 0;
-    setCurrentTime(saved);
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.load();
-      audioRef.current.playbackRate = rate;
-      if (saved > 5) {
-        audioRef.current.currentTime = saved;
-      }
-    }
-  }, [pack.id, pack.audioDurationSec]);
-
-  useEffect(() => {
-    if (typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
-    navigator.mediaSession.metadata = new MediaMetadata({
+  const thisTrack = useMemo(
+    () => ({
+      id: pack.id,
+      code: pack.badge.split("·")[0].trim(),
       title: pack.title,
-      artist: "Dr. Maya & Sam · CAMLPR Commute Drill",
-      album: "CAMLPR Mastery Studio — Rapid-Fire Audio",
-    });
-    navigator.mediaSession.setActionHandler("play", () => audioRef.current?.play());
-    navigator.mediaSession.setActionHandler("pause", () => audioRef.current?.pause());
-    navigator.mediaSession.setActionHandler("seekbackward", () => {
-      if (audioRef.current) audioRef.current.currentTime = Math.max(0, audioRef.current.currentTime - 15);
-    });
-    navigator.mediaSession.setActionHandler("seekforward", () => {
-      if (audioRef.current) audioRef.current.currentTime = Math.min(duration, audioRef.current.currentTime + 15);
-    });
-  }, [pack.title, duration]);
+      subtitle: pack.subtitle,
+      album: "CAMLPR Mastery Studio — Rapid-Fire Commute Drills",
+      audioUrl: pack.audioUrl,
+      durationSec: pack.audioDurationSec || 720,
+      href: "/commute",
+    }),
+    [pack]
+  );
 
-  const togglePlay = () => {
-    const el = audioRef.current;
-    if (!el) return;
-    if (el.paused) {
-      el.playbackRate = rate;
-      el.play().catch(() => {});
-    } else {
-      el.pause();
-    }
+  // Register inline player so GlobalMiniPlayer takes over automatically when she navigates away!
+  useEffect(() => {
+    audio.setFullPlayerId(pack.id);
+    return () => audio.setFullPlayerId(null);
+  }, [pack.id, audio.setFullPlayerId]);
+
+  // Capture Android/Desktop native PWA install prompt when available
+  useEffect(() => {
+    const handler = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    window.addEventListener("beforeinstallprompt", handler);
+    return () => window.removeEventListener("beforeinstallprompt", handler);
+  }, []);
+
+  const isCurrent = audio.track?.id === pack.id;
+  const playing = isCurrent && audio.playing;
+  const duration = isCurrent ? audio.duration : thisTrack.durationSec;
+  const savedSec = state.audioProgress[pack.id] || 0;
+  const currentTime = isCurrent ? audio.currentTime : savedSec > 5 && savedSec < duration - 5 ? savedSec : 0;
+  const rate = audio.rate;
+
+  const handleTogglePlay = () => {
+    if (!isCurrent) audio.loadTrack(thisTrack, true);
+    else audio.togglePlay();
   };
 
-  const seekTo = (sec: number) => {
-    const el = audioRef.current;
-    const clamped = Math.max(0, Math.min(duration, sec));
-    if (el) {
-      el.currentTime = clamped;
-      setCurrentTime(clamped);
-    }
+  const handleSeek = (sec: number) => {
+    if (!isCurrent) audio.loadTrack(thisTrack, false, sec);
+    else audio.seekTo(sec);
   };
 
-  const changeRate = (next: number) => {
-    setRate(next);
-    if (audioRef.current) audioRef.current.playbackRate = next;
+  const handleSkip = (delta: number) => {
+    if (!isCurrent) audio.loadTrack(thisTrack, true, Math.max(0, currentTime + delta));
+    else audio.skip(delta);
+  };
+
+  const handleJumpAndPlay = (sec: number) => {
+    if (!isCurrent) audio.loadTrack(thisTrack, true, sec);
+    else {
+      audio.seekTo(sec);
+      if (!audio.playing) audio.togglePlay();
+    }
   };
 
   const activeChapter = useMemo(() => {
@@ -139,26 +146,87 @@ export default function CommuteAudioPage() {
     ? `${pack.audioUrl}${pack.audioUrl.includes("?") ? "&" : "?"}download=1`
     : pack.audioUrl;
 
+  const triggerPwaInstall = async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    const res = await installPrompt.userChoice;
+    if (res.outcome === "accepted") {
+      setInstalledMsg(true);
+      setInstallPrompt(null);
+    }
+  };
+
   return (
     <div className="space-y-6">
-      <div className="warm-card rounded-3xl p-6 md:p-7 space-y-3">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">
-          <Headphones className="w-3.5 h-3.5" /> Phone &amp; Work-Break Listening · Full-US-Duo Audio
-        </span>
-        <h1 className="font-serif text-3xl font-bold text-[#1F2937] dark:text-[#F3F0EA]">
-          Rapid-Fire Commute Audio Packs
-        </h1>
-        <p className="text-sm text-[#57534E] dark:text-slate-300 max-w-3xl leading-relaxed">
-          Three high-speed, 11–13 minute conversational rapid-fire drills with <strong>Dr. Maya &amp; Sam</strong> designed for daily work breaks and commutes. Lock-screen controls and 1-click MP3 downloads work right on your phone, with progress synced to your laptop &amp; tablet.
-        </p>
+      <div className="warm-card rounded-3xl p-6 md:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="space-y-2.5 max-w-2xl">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">
+            <Headphones className="w-3.5 h-3.5" /> Phone &amp; Work-Break Listening · Keeps Playing Across Pages
+          </span>
+          <h1 className="font-serif text-3xl font-bold text-[#1F2937] dark:text-[#F3F0EA]">
+            Rapid-Fire Commute Audio Packs
+          </h1>
+          <p className="text-sm text-[#57534E] dark:text-slate-300 leading-relaxed">
+            Three high-speed, 11–13 minute conversational rapid-fire drills with <strong>Dr. Maya &amp; Sam</strong> designed for daily work breaks and commutes. Lock-screen controls and 1-click MP3 downloads work right on your phone, with progress synced to your laptop &amp; tablet.
+          </p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
+          {installPrompt && (
+            <button
+              type="button"
+              onClick={triggerPwaInstall}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-sm"
+            >
+              <Smartphone className="w-4 h-4" /> Install App on Device
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setShowPwaGuide((v) => !v)}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl warm-subtle hover:bg-[#EAE1D2] text-xs font-bold text-[#1F2937] dark:text-slate-200"
+          >
+            <Smartphone className="w-4 h-4 text-teal-700" />
+            {showPwaGuide ? "Hide Phone Install Guide" : "Add to Phone Home Screen"}
+          </button>
+        </div>
       </div>
+
+      {/* Collapsible Phone Home-Screen Install Guide */}
+      {(showPwaGuide || installedMsg) && (
+        <div className="rounded-2xl p-5 bg-teal-50/75 dark:bg-teal-950/35 border border-teal-200 dark:border-teal-900 space-y-3">
+          {installedMsg ? (
+            <div className="text-sm font-bold text-emerald-800 dark:text-emerald-300">
+              ✓ CAMLPR Mastery Studio has been added to your home screen! Open it anytime like a native app.
+            </div>
+          ) : (
+            <>
+              <div className="text-xs font-bold uppercase tracking-wider text-teal-900 dark:text-teal-300 flex items-center gap-1.5">
+                <Smartphone className="w-4 h-4" /> 1-Minute Setup: Turn CAMLPR Studio into a Full-Screen Phone App
+              </div>
+              <div className="grid md:grid-cols-2 gap-3 text-xs text-[#1F2937] dark:text-slate-200">
+                <div className="rounded-xl p-3.5 bg-white/80 dark:bg-slate-900/70 border border-teal-200/70 space-y-1">
+                  <div className="font-bold text-teal-900 dark:text-teal-300">iPhone / iPad (Safari)</div>
+                  <p>1. Open this site in <strong>Safari</strong> and tap the <strong>Share</strong> icon (square with upward arrow).</p>
+                  <p>2. Scroll down and tap <strong>&ldquo;Add to Home Screen&rdquo;</strong> → tap <strong>Add</strong>.</p>
+                </div>
+                <div className="rounded-xl p-3.5 bg-white/80 dark:bg-slate-900/70 border border-teal-200/70 space-y-1">
+                  <div className="font-bold text-teal-900 dark:text-teal-300">Android / Windows Tablet (Chrome / Edge)</div>
+                  <p>1. Tap the <strong>3-dot menu (⋮)</strong> in the browser toolbar.</p>
+                  <p>2. Tap <strong>&ldquo;Install app&rdquo;</strong> or <strong>&ldquo;Add to Home screen&rdquo;</strong> for full-screen commute audio.</p>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      )}
 
       {/* Pack Selector Cards */}
       <div className="grid md:grid-cols-3 gap-4">
         {packs.map((p) => {
           const selected = p.id === pack.id;
-          const savedSec = state.audioProgress[p.id] || 0;
-          const pct = p.audioDurationSec ? Math.min(100, Math.round((savedSec / p.audioDurationSec) * 100)) : 0;
+          const pSaved = state.audioProgress[p.id] || 0;
+          const pct = p.audioDurationSec ? Math.min(100, Math.round((pSaved / p.audioDurationSec) * 100)) : 0;
           return (
             <button
               key={p.id}
@@ -200,44 +268,8 @@ export default function CommuteAudioPage() {
         })}
       </div>
 
-      {/* Active Audio Player */}
+      {/* Active Audio Player (powered by Global AudioPlayerProvider) */}
       <div className="warm-card rounded-3xl p-5 md:p-6 space-y-5">
-        <audio
-          ref={audioRef}
-          src={pack.audioUrl}
-          preload="metadata"
-          onLoadedMetadata={(e) => {
-            const d = e.currentTarget.duration;
-            if (Number.isFinite(d) && d > 10) setDuration(d);
-            const saved = state.audioProgress[pack.id];
-            if (saved && saved > 5 && saved < d - 5) {
-              e.currentTarget.currentTime = saved;
-              setCurrentTime(saved);
-            }
-          }}
-          onTimeUpdate={(e) => {
-            const t = e.currentTarget.currentTime;
-            setCurrentTime(t);
-            if (Math.abs(t - lastSavedRef.current) >= 10) {
-              lastSavedRef.current = t;
-              saveAudioPosition(pack.id, Math.floor(t));
-            }
-          }}
-          onPlay={() => setPlaying(true)}
-          onPause={() => {
-            setPlaying(false);
-            if (audioRef.current) {
-              saveAudioPosition(pack.id, Math.floor(audioRef.current.currentTime));
-              logStudyMinutes(1);
-            }
-          }}
-          onEnded={() => {
-            setPlaying(false);
-            saveAudioPosition(pack.id, Math.floor(duration));
-            logStudyMinutes(Math.max(5, Math.round(duration / 60)));
-          }}
-        />
-
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300">
@@ -253,7 +285,7 @@ export default function CommuteAudioPage() {
           <a
             href={downloadHref}
             download={`${pack.id}.mp3`}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl warm-subtle hover:bg-[#EAE1D2] text-xs font-bold text-[#1F2937]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl warm-subtle hover:bg-[#EAE1D2] text-xs font-bold text-[#1F2937] dark:text-slate-200"
           >
             <Download className="w-3.5 h-3.5 text-teal-700" /> Download MP3 for Offline Phone
           </a>
@@ -267,8 +299,8 @@ export default function CommuteAudioPage() {
             max={Math.max(1, duration)}
             step={0.5}
             value={Math.min(currentTime, duration)}
-            onChange={(e) => seekTo(Number(e.target.value))}
-            className="w-full accent-teal-700 cursor-pointer"
+            onChange={(e) => handleSeek(Number(e.target.value))}
+            className="w-full studio-range cursor-pointer"
           />
           <div className="flex justify-between text-xs font-mono text-[#57534E]">
             <span>{formatTime(currentTime)}</span>
@@ -281,14 +313,14 @@ export default function CommuteAudioPage() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => seekTo(currentTime - 15)}
+              onClick={() => handleSkip(-15)}
               className="px-3 py-2 rounded-xl warm-subtle hover:bg-[#EAE1D2] text-xs font-bold inline-flex items-center gap-1"
             >
               <RotateCcw className="w-4 h-4" /> 15s
             </button>
             <button
               type="button"
-              onClick={togglePlay}
+              onClick={handleTogglePlay}
               className="px-5 py-2.5 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold inline-flex items-center gap-2 shadow-sm"
             >
               {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -296,7 +328,7 @@ export default function CommuteAudioPage() {
             </button>
             <button
               type="button"
-              onClick={() => seekTo(currentTime + 15)}
+              onClick={() => handleSkip(15)}
               className="px-3 py-2 rounded-xl warm-subtle hover:bg-[#EAE1D2] text-xs font-bold inline-flex items-center gap-1"
             >
               15s <RotateCw className="w-4 h-4" />
@@ -308,7 +340,7 @@ export default function CommuteAudioPage() {
               <button
                 key={r}
                 type="button"
-                onClick={() => changeRate(r)}
+                onClick={() => audio.setPlaybackRate(r)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
                   rate === r ? "bg-teal-700 text-white" : "warm-subtle text-[#57534E]"
                 }`}
@@ -327,7 +359,7 @@ export default function CommuteAudioPage() {
               <button
                 key={ch.index}
                 type="button"
-                onClick={() => seekTo(ch.startSec)}
+                onClick={() => handleJumpAndPlay(ch.startSec)}
                 className={`text-left p-3 rounded-xl border transition-colors ${
                   isCur
                     ? "bg-teal-50 dark:bg-teal-950/40 border-teal-600"
@@ -443,7 +475,7 @@ export default function CommuteAudioPage() {
                 <button
                   key={turn.id}
                   type="button"
-                  onClick={() => turn.startSec !== undefined && seekTo(turn.startSec)}
+                  onClick={() => turn.startSec !== undefined && handleJumpAndPlay(turn.startSec)}
                   className={`w-full text-left p-3 rounded-xl border transition-colors text-xs leading-relaxed ${
                     isActive
                       ? "bg-teal-50 dark:bg-teal-950/40 border-teal-600"

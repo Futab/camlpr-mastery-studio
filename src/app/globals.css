@@ -20,6 +20,33 @@
   --ink-muted: #B6AFA4;
 }
 
+.dark.midnight {
+  --bg-page: #1A1410;
+  --bg-card: #251D17;
+  --bg-subtle: #31261E;
+  --border-warm: #4A392C;
+  --ink-primary: #F6EBDC;
+  --ink-muted: #CBBAA4;
+}
+
+.dark.midnight header {
+  background-color: rgba(26, 20, 16, 0.94) !important;
+  border-color: #4A392C !important;
+}
+
+.dark.midnight nav.mobile-bottom-nav {
+  background-color: rgba(37, 29, 23, 0.96) !important;
+  border-color: #4A392C !important;
+}
+
+html[data-text-size="large"] {
+  font-size: 109%;
+}
+
+html[data-text-size="xlarge"] {
+  font-size: 118%;
+}
+
 html,
 body {
   background-color: var(--bg-page);

@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   Award,
+  Bookmark,
   BookOpen,
   Calendar,
   CheckCircle2,
@@ -12,18 +13,28 @@ import {
   FlaskConical,
   Headphones,
   Heart,
+  Play,
   Sparkles,
 } from "lucide-react";
 import { useProgress } from "@/components/ProgressProvider";
-import { DISCIPLINE_LIST } from "@/data/disciplines";
+import { useAudioPlayer } from "@/components/AudioPlayerProvider";
+import { DISCIPLINE_LIST, DISCIPLINES } from "@/data/disciplines";
 import { ALL_MODULES, READY_MODULES } from "@/data/modules";
+import { COMMUTE_PACKS } from "@/data/commutePacks";
 import { getAllVerifiedQuestions } from "@/data/questions";
 import { getDaysUntilExam } from "@/lib/schedule";
 import { ReadAloudButton } from "@/components/ReadAloudButton";
 import type { DisciplineId } from "@/types/portal";
 
+function formatMins(sec: number): string {
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s.toString().padStart(2, "0")}`;
+}
+
 export default function HomeDashboard() {
-  const { state, role } = useProgress();
+  const { state, role, toggleBookmark } = useProgress();
+  const audio = useAudioPlayer();
   const [discTab, setDiscTab] = useState<DisciplineId | "all">("all");
   const daysLeft = getDaysUntilExam();
   const latestNote = state.coachNotes[0];
@@ -31,12 +42,122 @@ export default function HomeDashboard() {
   const visibleModules =
     discTab === "all" ? READY_MODULES : READY_MODULES.filter((m) => m.discipline === discTab);
 
-  const allQuestions = getAllVerifiedQuestions();
-  const uniqueQuestionsMap = new Map(allQuestions.map((q) => [q.id, q]));
+  const allQuestions = useMemo(() => getAllVerifiedQuestions(), []);
+  const uniqueQuestionsMap = useMemo(() => new Map(allQuestions.map((q) => [q.id, q])), [allQuestions]);
   const flaggedCount = Object.values(state.answeredQuestions).filter((a) => a.flagged || !a.correct).length;
   const totalAnswered = Object.keys(state.answeredQuestions).length;
   const totalCorrect = Object.values(state.answeredQuestions).filter((a) => a.correct).length;
   const overallAcc = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : null;
+
+  // Smart "Resume Where You Left Off" detector from synced Upstash audioProgress / lastActiveModuleId
+  const resumeTarget = useMemo(() => {
+    const candidates: {
+      id: string;
+      code: string;
+      title: string;
+      disciplineName: string;
+      sec: number;
+      dur: number;
+      href: string;
+      audioUrl: string;
+      album: string;
+    }[] = [];
+
+    for (const [id, sec] of Object.entries(state.audioProgress)) {
+      if (!sec || sec < 5) continue;
+      const mod = READY_MODULES.find((m) => m.id === id);
+      if (mod && !state.completedModules.includes(mod.id)) {
+        const dur = mod.audioDurationSec || 1500;
+        if (sec < dur - 20) {
+          candidates.push({
+            id: mod.id,
+            code: mod.code,
+            title: mod.title,
+            disciplineName: DISCIPLINES[mod.discipline].shortName,
+            sec,
+            dur,
+            href: `/modules/${mod.id}`,
+            audioUrl: mod.audioUrl || `/audio/${mod.id}.mp3`,
+            album: `CAMLPR ${mod.discipline.toUpperCase()}`,
+          });
+        }
+      } else {
+        const cp = COMMUTE_PACKS.find((p) => p.id === id);
+        if (cp && sec < (cp.audioDurationSec || 720) - 20) {
+          candidates.push({
+            id: cp.id,
+            code: cp.badge,
+            title: cp.title,
+            disciplineName: "Commute Drill",
+            sec,
+            dur: cp.audioDurationSec || 720,
+            href: "/commute",
+            audioUrl: cp.audioUrl,
+            album: "CAMLPR Commute Drills",
+          });
+        }
+      }
+    }
+
+    if (candidates.length > 0) {
+      // Prefer explicitly lastActiveModuleId if it is in progress, otherwise highest listen time
+      const explicit = candidates.find((c) => c.id === state.lastActiveModuleId);
+      if (explicit) return explicit;
+      candidates.sort((a, b) => b.sec - a.sec);
+      return candidates[0];
+    }
+
+    // Fallback: next uncompleted module in order
+    const nextMod = READY_MODULES.find((m) => !state.completedModules.includes(m.id));
+    if (!nextMod) return null;
+    return {
+      id: nextMod.id,
+      code: nextMod.code,
+      title: nextMod.title,
+      disciplineName: DISCIPLINES[nextMod.discipline].shortName,
+      sec: state.audioProgress[nextMod.id] || 0,
+      dur: nextMod.audioDurationSec || 1500,
+      href: `/modules/${nextMod.id}`,
+      audioUrl: nextMod.audioUrl || `/audio/${nextMod.id}.mp3`,
+      album: `CAMLPR ${nextMod.discipline.toUpperCase()}`,
+    };
+  }, [state.audioProgress, state.completedModules, state.lastActiveModuleId]);
+
+  // Resolve personal pinned bookmarks
+  const pinnedCards = useMemo(() => {
+    const keys = state.bookmarks ?? [];
+    const items: { key: string; badge: string; title: string; detail: string; href: string }[] = [];
+    for (const key of keys) {
+      const parts = key.split(":");
+      if (parts[0] === "analogy" && parts.length === 3) {
+        const mod = READY_MODULES.find((m) => m.id === parts[1]);
+        const card = mod?.analogies.find((a) => a.id === parts[2]);
+        if (mod && card) {
+          items.push({
+            key,
+            badge: `${mod.code} Analogy`,
+            title: card.title,
+            detail: card.metaphorTitle,
+            href: `/modules/${mod.id}?tab=analogies`,
+          });
+        }
+      } else if (parts[0] === "cheat" && parts.length === 3) {
+        const mod = READY_MODULES.find((m) => m.id === parts[1]);
+        const idx = Number(parts[2]);
+        const card = mod?.cheatSheet[idx];
+        if (mod && card) {
+          items.push({
+            key,
+            badge: `${mod.code} · ${card.category}`,
+            title: card.rule,
+            detail: card.examTrap,
+            href: `/modules/${mod.id}?tab=cheatsheet`,
+          });
+        }
+      }
+    }
+    return items;
+  }, [state.bookmarks]);
 
   return (
     <div className="space-y-6">
@@ -53,7 +174,7 @@ export default function HomeDashboard() {
               Tonight&rsquo;s Study Studio
             </h1>
             <p className="text-sm md:text-base text-[#57534E] dark:text-slate-300 leading-relaxed">
-              Four disciplines rebuilt calmly from the ground up — listen to <strong>Dr. Maya &amp; Sam</strong> while following everyday-life visual analogies, test yourself on step-by-step decision trees, and lock in Canadian 2026 CAMLPR bench habits.
+              Four disciplines rebuilt calmly from the ground up — listen to <strong>Dr. Maya &amp; Sam</strong> while exploring visual analogies and decision trees, then lock in Canadian 2026 CAMLPR bench habits.
             </p>
           </div>
 
@@ -75,6 +196,70 @@ export default function HomeDashboard() {
           </div>
         </div>
       </section>
+
+      {/* Smart "Resume Where You Left Off" Card */}
+      {resumeTarget && (
+        <section className="rounded-2xl p-5 bg-gradient-to-r from-teal-50/90 via-[#FFFDF9] to-amber-50/70 dark:from-teal-950/40 dark:via-[#1B222D] dark:to-amber-950/25 border-2 border-teal-700/35 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-2 flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300">
+              <Headphones className="w-4 h-4" />
+              {resumeTarget.sec > 5 ? "Resume Right Where You Left Off" : "Recommended Next Studio"}
+              <span className="px-2 py-0.5 rounded-full bg-teal-100 text-teal-900 normal-case">
+                {resumeTarget.code} · {resumeTarget.disciplineName}
+              </span>
+            </div>
+            <div className="font-serif text-lg font-bold text-[#1F2937] dark:text-[#F3F0EA] truncate">
+              {resumeTarget.title}
+            </div>
+            <div className="max-w-md space-y-1">
+              <div className="h-2 rounded-full bg-[#E6DDD0] dark:bg-slate-800 overflow-hidden">
+                <div
+                  className="h-full bg-teal-700 rounded-full transition-all"
+                  style={{ width: `${Math.min(100, Math.round((resumeTarget.sec / resumeTarget.dur) * 100))}%` }}
+                />
+              </div>
+              <div className="text-[11px] font-mono text-[#57534E] dark:text-slate-400">
+                {resumeTarget.sec > 5
+                  ? `Saved at ${formatMins(resumeTarget.sec)} / ${formatMins(resumeTarget.dur)} (${Math.min(
+                      100,
+                      Math.round((resumeTarget.sec / resumeTarget.dur) * 100)
+                    )}% listened)`
+                  : `~${Math.round(resumeTarget.dur / 60)} min Two-Host Podcast + Trees + 15 MCQs`}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() =>
+                audio.loadTrack(
+                  {
+                    id: resumeTarget.id,
+                    code: resumeTarget.code,
+                    title: resumeTarget.title,
+                    album: resumeTarget.album,
+                    audioUrl: resumeTarget.audioUrl,
+                    durationSec: resumeTarget.dur,
+                    href: resumeTarget.href,
+                  },
+                  true
+                )
+              }
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-sm"
+            >
+              <Play className="w-3.5 h-3.5 fill-current" />
+              {resumeTarget.sec > 5 ? "Quick-Play Audio" : "Play Episode"}
+            </button>
+            <Link
+              href={resumeTarget.href}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl warm-subtle hover:bg-[#EAE1D2] text-xs font-bold"
+            >
+              Open Full Studio <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* Supporter / Coach Encouragement Pin */}
       {latestNote && (
@@ -103,6 +288,50 @@ export default function HomeDashboard() {
                 Open Pinned Module →
               </Link>
             )}
+          </div>
+        </section>
+      )}
+
+      {/* Pinned Personal Bookmarks (Appears once she pins any Analogy or Bench Trap) */}
+      {pinnedCards.length > 0 && (
+        <section className="warm-card rounded-2xl p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="font-serif text-lg font-bold flex items-center gap-2 text-[#1F2937] dark:text-[#F3F0EA]">
+              <Bookmark className="w-4 h-4 fill-amber-500 text-amber-600" />
+              My Pinned Study Cards ({pinnedCards.length})
+            </h2>
+            <span className="text-xs text-[#57534E]">Synced across laptop, tablet &amp; phone</span>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {pinnedCards.slice(0, 6).map((item) => (
+              <div
+                key={item.key}
+                className="rounded-xl p-3.5 bg-[#FAF7F2] dark:bg-slate-900/60 border border-[#E6DDD0] dark:border-slate-700 flex flex-col justify-between gap-2"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold text-teal-800 dark:text-teal-300">{item.badge}</span>
+                    <button
+                      type="button"
+                      onClick={() => toggleBookmark(item.key)}
+                      title="Unpin"
+                      className="text-[11px] text-[#57534E] hover:text-rose-700"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                  <div className="text-xs font-bold text-[#1F2937] dark:text-slate-100 mt-1 line-clamp-2">
+                    {item.title}
+                  </div>
+                  <div className="text-[11px] text-[#57534E] dark:text-slate-400 mt-0.5 line-clamp-2">
+                    {item.detail}
+                  </div>
+                </div>
+                <Link href={item.href} className="text-[11px] font-bold text-teal-700 hover:underline">
+                  Jump to Card →
+                </Link>
+              </div>
+            ))}
           </div>
         </section>
       )}
@@ -190,6 +419,8 @@ export default function HomeDashboard() {
             const disc = DISCIPLINE_LIST.find((d) => d.id === mod.discipline)!;
             const modAnswered = mod.questions.filter((q) => state.answeredQuestions[q.id]).length;
             const modCorrect = mod.questions.filter((q) => state.answeredQuestions[q.id]?.correct).length;
+            const listenSec = state.audioProgress[mod.id] || 0;
+            const listenPct = mod.audioDurationSec ? Math.min(100, Math.round((listenSec / mod.audioDurationSec) * 100)) : 0;
             return (
               <Link
                 key={mod.id}
@@ -211,6 +442,10 @@ export default function HomeDashboard() {
                     {done ? (
                       <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
                         <CheckCircle2 className="w-4 h-4" /> Completed
+                      </span>
+                    ) : listenPct > 5 ? (
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-50 text-teal-800 border border-teal-200">
+                        {listenPct}% Listened
                       </span>
                     ) : (
                       <span className="text-xs font-semibold text-[#57534E]">
