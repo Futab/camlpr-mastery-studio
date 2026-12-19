@@ -3,6 +3,7 @@ import { READY_MODULES } from "@/data/modules";
 import { DIAGNOSTIC_QUESTIONS } from "./diagnostic";
 import { RECALL_VAULT_QUESTIONS } from "./recallVault";
 import { CHECKPOINT_EXTRA_QUESTIONS } from "./checkpoints";
+import { PHASE3_MOCK_EXTRA_QUESTIONS } from "./phase3Mocks";
 
 export interface CheckpointMockMeta {
   id: string;
@@ -11,6 +12,7 @@ export interface CheckpointMockMeta {
   subtitle: string;
   minutesAllowed: number;
   questions: Question[];
+  badge?: string;
 }
 
 export function getAllVerifiedQuestions(): Question[] {
@@ -19,6 +21,7 @@ export function getAllVerifiedQuestions(): Question[] {
     ...DIAGNOSTIC_QUESTIONS,
     ...RECALL_VAULT_QUESTIONS,
     ...CHECKPOINT_EXTRA_QUESTIONS,
+    ...PHASE3_MOCK_EXTRA_QUESTIONS,
     ...READY_MODULES.flatMap((m) => m.questions),
   ]) {
     map.set(q.id, q);
@@ -26,29 +29,61 @@ export function getAllVerifiedQuestions(): Question[] {
   return Array.from(map.values());
 }
 
-function buildDisciplineCheckpoint(discipline: DisciplineId): Question[] {
-  // Prioritize: 15 Checkpoint-Exclusive + 15 Module 2 + 15 Module 1 + 5 Recall Vault = exact 50 unique Qs!
-  const cpExtra = CHECKPOINT_EXTRA_QUESTIONS.filter((q) => q.discipline === discipline);
-  const mod2 = READY_MODULES.filter((m) => m.discipline === discipline && m.order === 2).flatMap(
-    (m) => m.questions
-  );
-  const mod1 = READY_MODULES.filter((m) => m.discipline === discipline && m.order === 1).flatMap(
-    (m) => m.questions
-  );
-  const recalls = RECALL_VAULT_QUESTIONS.filter((q) => q.discipline === discipline);
-  const diag = DIAGNOSTIC_QUESTIONS.filter((q) => q.discipline === discipline);
-
+function buildDisciplineSet(discipline: DisciplineId, sources: Question[], limit: number): Question[] {
   const combined: Question[] = [];
   const seen = new Set<string>();
-  for (const q of [...cpExtra, ...mod2, ...mod1, ...recalls, ...diag]) {
+  for (const q of sources) {
+    if (q.discipline !== discipline) continue;
     if (!seen.has(q.id)) {
       seen.add(q.id);
       combined.push(q);
     }
-    if (combined.length === 50) break;
+    if (combined.length === limit) break;
   }
   return combined;
 }
+
+function buildDisciplineCheckpoint(discipline: DisciplineId): Question[] {
+  const cpExtra = CHECKPOINT_EXTRA_QUESTIONS.filter((q) => q.discipline === discipline);
+  const mod2 = READY_MODULES.filter((m) => m.discipline === discipline && m.order === 2).flatMap((m) => m.questions);
+  const mod1 = READY_MODULES.filter((m) => m.discipline === discipline && m.order === 1).flatMap((m) => m.questions);
+  const recalls = RECALL_VAULT_QUESTIONS.filter((q) => q.discipline === discipline);
+  const diag = DIAGNOSTIC_QUESTIONS.filter((q) => q.discipline === discipline);
+  return buildDisciplineSet(discipline, [...cpExtra, ...mod2, ...mod1, ...recalls, ...diag], 50);
+}
+
+function buildFullTimedMock(discipline: DisciplineId): Question[] {
+  // Prioritize 20 Phase 3 Mock-Exclusive + 15 Mod 4 + 15 Mod 3 + 10 Recalls/Mod 1-2 = exact 60-Q / 60-min Authentic CAMLPR Field Exam!
+  const p3Extra = PHASE3_MOCK_EXTRA_QUESTIONS.filter((q) => q.discipline === discipline);
+  const mod4 = READY_MODULES.filter((m) => m.discipline === discipline && m.order === 4).flatMap((m) => m.questions);
+  const mod3 = READY_MODULES.filter((m) => m.discipline === discipline && m.order === 3).flatMap((m) => m.questions);
+  const recalls = RECALL_VAULT_QUESTIONS.filter((q) => q.discipline === discipline);
+  const cpExtra = CHECKPOINT_EXTRA_QUESTIONS.filter((q) => q.discipline === discipline);
+  return buildDisciplineSet(discipline, [...p3Extra, ...mod4, ...mod3, ...recalls, ...cpExtra], 60);
+}
+
+export const FULL_FIELD_MOCKS: CheckpointMockMeta[] = [
+  {
+    id: "full-mock-chemistry-1",
+    discipline: "chemistry",
+    badge: "Full-Length CAMLPR Field Sim #1 · 60 Qs / 60 min",
+    title: "Full-Length Timed CAMLPR Mock #1 — Clinical Chemistry",
+    subtitle:
+      "Authentic Prometric 60-Q / 60-min simulation (~60% theory, ~40% operational): Safety/WHMIS 2015, Westgard QC, SI Math, Spectrophotometry/ISE/Osmometry/SPEP/POCT, Electrolytes, ABGs, Anion & Osmolal Gaps.",
+    minutesAllowed: 60,
+    questions: buildFullTimedMock("chemistry"),
+  },
+  {
+    id: "full-mock-microbiology-2",
+    discipline: "microbiology",
+    badge: "Full-Length CAMLPR Field Sim #2 · 60 Qs / 60 min",
+    title: "Full-Length Timed CAMLPR Mock #2 — Clinical Microbiology",
+    subtitle:
+      "Authentic Prometric 60-Q / 60-min simulation (~60% theory, ~40% biosafety/bench): PHAC CL1–3/BSC/TDG, Specimen Rejection/Gram Stain/Media, GP Cocci (MRSA/D-zone/GBS/VRE), and GP Bacilli (B. anthracis RG3, Listeria, Diphtheria, Nocardia).",
+    minutesAllowed: 60,
+    questions: buildFullTimedMock("microbiology"),
+  },
+];
 
 export const DISCIPLINE_CHECKPOINT_MOCKS: CheckpointMockMeta[] = [
   {

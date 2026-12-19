@@ -131,7 +131,11 @@ export function PodcastStudio({ studyModule }: { studyModule: StudyModule }) {
 
           {studyModule.audioUrl && (
             <a
-              href={studyModule.audioUrl}
+              href={
+                studyModule.audioUrl.startsWith("http")
+                  ? `${studyModule.audioUrl}${studyModule.audioUrl.includes("?") ? "&" : "?"}download=1`
+                  : studyModule.audioUrl
+              }
               download={`${studyModule.code}-${studyModule.id}.mp3`}
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 text-amber-950 dark:text-amber-200 text-xs font-bold transition-colors border border-amber-200 dark:border-amber-800"
             >

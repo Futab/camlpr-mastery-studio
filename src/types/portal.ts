@@ -62,6 +62,14 @@ export interface AnalogyCard {
     | "culture-media-buffet"
     | "abo-hh-sugars"
     | "abo-discrepancy-passport"
+    | "spectrophotometer-ise"
+    | "abg-seesaw-gap"
+    | "microcytic-house"
+    | "hemolysis-hb-gel"
+    | "gp-cocci-tree"
+    | "gp-bacilli-sentinel"
+    | "rh-weak-partial-rhig"
+    | "blood-group-palace"
     | "generic-flow";
   keyTakeaways: string[];
   canadaUpdate2026?: {

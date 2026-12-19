@@ -109,7 +109,7 @@ export default function HomeDashboard() {
             {state.completedModules.length}
             <span className="text-sm font-medium text-[#57534E]"> / {ALL_MODULES.length}</span>
           </div>
-          <div className="text-[11px] text-[#57534E] mt-0.5">{READY_MODULES.length} Week 1 modules live</div>
+          <div className="text-[11px] text-[#57534E] mt-0.5">{READY_MODULES.length} live modules (Weeks 1 &amp; 2)</div>
         </div>
         <div className="warm-card rounded-2xl p-4">
           <div className="text-xs font-semibold text-[#57534E]">Verified Questions Mastered</div>
@@ -147,10 +147,10 @@ export default function HomeDashboard() {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="font-serif text-xl font-bold text-[#1F2937] dark:text-[#F3F0EA]">
-              Week 1 Complete Pack ({READY_MODULES.length} Live Modules) — Listen &amp; Study Now
+              Weeks 1 &amp; 2 Complete ({READY_MODULES.length} Live Modules) — Listen &amp; Study Now
             </h2>
             <p className="text-xs text-[#57534E]">
-              Modules 1 &amp; 2 across all 4 disciplines are live — rotate <strong>Chem + Heme</strong> and <strong>Micro + Transfusion</strong> nightly, then take the four 50-Q Checkpoint Mini-Mocks on the weekend!
+              Modules 1–4 across all 4 disciplines are live with Full-US-Duo podcasts + 4 Checkpoint Mini-Mocks + Full-Length 60-Q Timed Mocks #1 (Chem) &amp; #2 (Micro)!
             </p>
           </div>
           <Link href="/modules" className="text-xs font-bold text-teal-700 hover:underline flex items-center gap-1">

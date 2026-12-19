@@ -621,6 +621,269 @@ export function AnalogySvg({ type }: { type: AnalogyCard["svgType"] }) {
         </svg>
       );
 
+    case "spectrophotometer-ise":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#0F766E">
+            Light-Prism &amp; Tollbooth — Spectrophotometer Path + Direct vs. Indirect ISE Pseudohyponatremia
+          </text>
+          <rect x="20" y="34" width="600" height="58" rx="10" fill="#FFFDF9" stroke="#0F766E" strokeWidth="1.6" />
+          {[
+            { x: 32, w: 92, t: "Light Source", s: "Tungsten / D₂" },
+            { x: 146, w: 108, t: "Monochromator", s: "Picks 1 λ" },
+            { x: 276, w: 92, t: "Cuvette (b)", s: "Sample absorbs" },
+            { x: 390, w: 102, t: "Photodetector", s: "Light → Signal" },
+            { x: 514, w: 94, t: "Readout", s: "A = ε·b·c" },
+          ].map((b, i) => (
+            <g key={b.t}>
+              <rect x={b.x} y="43" width={b.w} height="40" rx="7" fill="#E6F4F1" stroke="#99D5C9" />
+              <text x={b.x + b.w / 2} y="60" textAnchor="middle" fontSize="9.8" fontWeight="800" fill="#0F766E">{b.t}</text>
+              <text x={b.x + b.w / 2} y="74" textAnchor="middle" fontSize="8.5" fill="#57534E">{b.s}</text>
+              {i < 4 && <path d={`M ${b.x + b.w + 3} 63 L ${b.x + b.w + 18} 63`} stroke="#B45309" strokeWidth="2" />}
+            </g>
+          ))}
+          <rect x="20" y="104" width="292" height="92" rx="10" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.6" />
+          <text x="166" y="124" textAnchor="middle" fontSize="11" fontWeight="800" fill="#92400E">
+            INDIRECT ISE (Dilutes Serum — Core Analyzer)
+          </text>
+          <text x="166" y="144" textAnchor="middle" fontSize="9.8" fill="#1F2937">High Lipids / Protein displace serum water</text>
+          <text x="166" y="160" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#9F1239">→ FALSE LOW Na⁺ (Pseudohyponatremia!)</text>
+          <text x="166" y="178" textAnchor="middle" fontSize="9.2" fill="#57534E">Osmolality stays NORMAL (275–295 mmol/kg)</text>
+
+          <rect x="328" y="104" width="292" height="92" rx="10" fill="#E6F4F1" stroke="#0F766E" strokeWidth="1.6" />
+          <text x="474" y="124" textAnchor="middle" fontSize="11" fontWeight="800" fill="#0F766E">
+            DIRECT ISE (No Dilution — Blood Gas / POCT)
+          </text>
+          <text x="474" y="144" textAnchor="middle" fontSize="9.8" fill="#1F2937">Measures Na⁺ directly in water phase</text>
+          <text x="474" y="160" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#065F46">→ TRUE Na⁺ unaffected by Lipemia/Myeloma!</text>
+          <text x="474" y="178" textAnchor="middle" fontSize="9.2" fill="#57534E">Freezing-point osmometry catches toxic alcohols!</text>
+        </svg>
+      );
+
+    case "abg-seesaw-gap":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#0F766E">
+            The 20:1 Acid-Base Seesaw (ROME) &amp; Canadian SI Anion / Osmolal Gap Ledger
+          </text>
+          <rect x="20" y="34" width="335" height="122" rx="10" fill="#FFFDF9" stroke="#0F766E" strokeWidth="1.8" />
+          <text x="187" y="54" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#0F766E">
+            pH = 6.1 + log(HCO₃⁻ ÷ [0.03 × pCO₂]) → 20:1 Ratio!
+          </text>
+          <text x="34" y="76" fontSize="10" fontWeight="700" fill="#1F2937">• R.O.M.E.: Respiratory Opposite · Metabolic Equal</text>
+          <text x="34" y="95" fontSize="9.8" fill="#9F1239">  ↓pH + ↑pCO₂ = Resp Acidosis | ↓pH + ↓HCO₃ = Met Acidosis</text>
+          <text x="34" y="113" fontSize="9.8" fill="#0F766E">  ↑pH + ↓pCO₂ = Resp Alkalosis | ↑pH + ↑HCO₃ = Met Alkalosis</text>
+          <text x="34" y="135" fontSize="9.5" fontWeight="700" fill="#B45309">
+            Compensated? pH returns into 7.35–7.45 (NEVER over-compensates!)
+          </text>
+
+          <rect x="368" y="34" width="252" height="122" rx="10" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.8" />
+          <text x="494" y="54" textAnchor="middle" fontSize="11" fontWeight="800" fill="#92400E">
+            High Anion Gap (MUDPILES) &amp; SI Osm
+          </text>
+          <text x="380" y="75" fontSize="9.8" fontWeight="700" fill="#1F2937">AG = Na − (Cl + HCO₃) [8–16 mmol/L]</text>
+          <text x="380" y="94" fontSize="9.5" fill="#57534E">Methanol · Uremia · DKA · Propylene</text>
+          <text x="380" y="109" fontSize="9.5" fill="#57534E">Isoniazid · Lactate · Ethylene glycol · Salicyl.</text>
+          <text x="380" y="132" fontSize="9.8" fontWeight="700" fill="#0F766E">SI Calc Osm = 2(Na) + Gluc + Urea</text>
+          <text x="380" y="147" fontSize="9.2" fill="#9F1239">Osm Gap &gt; 10 mmol/kg → Toxic Alcohol!</text>
+
+          <rect x="20" y="166" width="600" height="28" rx="7" fill="#E6F4F1" />
+          <text x="320" y="184" textAnchor="middle" fontSize="10.2" fontWeight="800" fill="#0F766E">
+            ABG Trap: Air bubbles in syringe → False ↑ pO₂ + False ↓ pCO₂ + False ↑ pH · Room temp &gt;30 min → ↓ pH, ↓ pO₂, ↑ pCO₂!
+          </text>
+        </svg>
+      );
+
+    case "microcytic-house":
+      return (
+        <svg viewBox="0 0 640 205" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="23" fontSize="13" fontWeight="700" fill="#B45309">
+            House-Building Analogy — Microcytic Anemias (MCV &lt; 80 fL): Bricks (Iron), Mortar (Heme), Blueprint (Globin)
+          </text>
+          {[
+            { x: 20, title: "IDA (No Bricks)", fe: "Fe ↓ · Ferritin ↓↓", tibc: "TIBC ↑↑ · %Sat ↓↓", clue: "RDW ↑↑ · Mentzer > 13\nMicrocytic hypochromic" },
+            { x: 172, title: "ACD (Locked Safe)", fe: "Fe ↓ · Ferritin ↑/N", tibc: "TIBC ↓ (Hepcidin!)", clue: "Inflammation traps iron\nin macrophages" },
+            { x: 324, title: "Thalassemia (Blueprint)", fe: "Fe N/↑ · Ferritin N/↑", tibc: "TIBC N · RBC ↑↑", clue: "Mentzer < 13 · Target cells\n↑ HbA₂ in β-thal minor" },
+            { x: 476, title: "Sideroblastic (Mortar)", fe: "Fe ↑↑ · Ferritin ↑↑", tibc: "TIBC N/↓ · %Sat ↑↑", clue: "Dimorphic RBCs · Ringed\nsideroblasts (Prussian Blue)" },
+          ].map((c) => (
+            <g key={c.title}>
+              <rect x={c.x} y="38" width="144" height="152" rx="10" fill="#FFFDF9" stroke="#D97706" strokeWidth="1.8" />
+              <rect x={c.x} y="38" width="144" height="28" rx="10" fill="#FEF3C7" />
+              <text x={c.x + 72} y="57" textAnchor="middle" fontSize="10.2" fontWeight="800" fill="#92400E">{c.title}</text>
+              <text x={c.x + 72} y="85" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1F2937">{c.fe}</text>
+              <text x={c.x + 72} y="102" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0F766E">{c.tibc}</text>
+              <rect x={c.x + 8} y="118" width="128" height="62" rx="7" fill="#FAF7F2" stroke="#E6DDD0" />
+              {c.clue.split("\n").map((l, i) => (
+                <text key={i} x={c.x + 72} y={142 + i * 16} textAnchor="middle" fontSize="8.8" fill="#57534E">{l}</text>
+              ))}
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "hemolysis-hb-gel":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="23" fontSize="13" fontWeight="700" fill="#B45309">
+            Hemoglobin Electrophoresis Race &amp; Intravascular vs. Extravascular Hemolysis Markers
+          </text>
+          <rect x="20" y="36" width="320" height="122" rx="10" fill="#FFFDF9" stroke="#B45309" strokeWidth="1.8" />
+          <text x="180" y="55" textAnchor="middle" fontSize="11" fontWeight="800" fill="#92400E">
+            Alkaline Gel (pH 8.4): (−) C · S · F · A (+)
+          </text>
+          <text x="34" y="74" fontSize="9.5" fill="#1F2937">• C, A₂, E, O-Arab migrate together at C</text>
+          <text x="34" y="90" fontSize="9.5" fill="#1F2937">• S, D, G migrate together at S → Confirm on ACID!</text>
+          <rect x="32" y="102" width="296" height="44" rx="7" fill="#FEF3C7" />
+          <text x="180" y="120" textAnchor="middle" fontSize="10.2" fontWeight="800" fill="#92400E">
+            Acid Citrate Agar (pH 6.2): (−) F · A · S · C (+)
+          </text>
+          <text x="180" y="136" textAnchor="middle" fontSize="9.2" fill="#1F2937">
+            Separates S from D/G and C from A₂/E/O! (HPLC = 2026 primary)
+          </text>
+
+          <rect x="354" y="36" width="266" height="122" rx="10" fill="#FFFDF9" stroke="#9F1239" strokeWidth="1.8" />
+          <text x="487" y="55" textAnchor="middle" fontSize="11" fontWeight="800" fill="#9F1239">
+            Hemolysis Signature (RPI ≥ 2–3)
+          </text>
+          <text x="368" y="76" fontSize="9.6" fontWeight="700" fill="#1F2937">Both Intra &amp; Extra:</text>
+          <text x="368" y="91" fontSize="9.2" fill="#57534E">↑ Retics · ↑ Indirect Bilirubin · ↑ LDH · ↓ Haptoglobin</text>
+          <text x="368" y="114" fontSize="9.6" fontWeight="700" fill="#9F1239">INTRAVASCULAR Extras (Burst in Vessel!):</text>
+          <text x="368" y="130" fontSize="9.2" fill="#1F2937">Hemoglobinemia · Hemoglobinuria · Hemosiderinuria</text>
+          <text x="368" y="145" fontSize="9" fill="#57534E">(AHTR, PNH [↓CD55/CD59], G6PD, MAHA/DIC/TTP)</text>
+
+          <rect x="20" y="168" width="600" height="28" rx="7" fill="#E6F4F1" />
+          <text x="320" y="186" textAnchor="middle" fontSize="10.2" fontWeight="800" fill="#0F766E">
+            Megaloblastic (MCV &gt; 100 fL): Oval macrocytes + Hypersegmented Neutrophils (≥6 lobes) · ↑ MMA = B₁₂ ONLY (Neuro signs!)
+          </text>
+        </svg>
+      );
+
+    case "gp-cocci-tree":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#4338CA">
+            Gram-Positive Cocci Identification Highway (MI905 Module 3 Core)
+          </text>
+          <rect x="210" y="32" width="220" height="28" rx="8" fill="#E0E7FF" stroke="#4338CA" strokeWidth="1.8" />
+          <text x="320" y="50" textAnchor="middle" fontSize="11" fontWeight="800" fill="#312E81">
+            CATALASE TEST (3% H₂O₂ — No Blood!)
+          </text>
+          <path d="M 260 60 L 160 80" stroke="#4338CA" strokeWidth="2" />
+          <path d="M 380 60 L 480 80" stroke="#4338CA" strokeWidth="2" />
+
+          <rect x="20" y="80" width="286" height="114" rx="10" fill="#FFFDF9" stroke="#0F766E" strokeWidth="1.8" />
+          <text x="163" y="99" textAnchor="middle" fontSize="11" fontWeight="800" fill="#0F766E">
+            CATALASE (+) = STAPHYLOCOCCUS (Clusters)
+          </text>
+          <text x="32" y="118" fontSize="9.8" fontWeight="700" fill="#1F2937">• Coagulase (+): S. aureus (MRSA = mecA / Cefoxitin)</text>
+          <text x="32" y="135" fontSize="9.5" fill="#57534E">  Check D-Zone test for inducible clindamycin (MLS_B)!</text>
+          <text x="32" y="154" fontSize="9.8" fontWeight="700" fill="#1F2937">• Coagulase (−): Novobiocin R = S. saprophyticus (UTI)</text>
+          <text x="32" y="170" fontSize="9.5" fill="#57534E">  Novobiocin S: S. epidermidis · S. lugdunensis (Slide+/PYR+!)</text>
+
+          <rect x="334" y="80" width="286" height="114" rx="10" fill="#FFFDF9" stroke="#4338CA" strokeWidth="1.8" />
+          <text x="477" y="99" textAnchor="middle" fontSize="11" fontWeight="800" fill="#4338CA">
+            CATALASE (−) = STREP &amp; ENTEROCOCCUS (Chains)
+          </text>
+          <text x="346" y="118" fontSize="9.8" fontWeight="700" fill="#9F1239">• β-Hemolytic: Grp A (Bacitracin S, PYR+)</text>
+          <text x="346" y="134" fontSize="9.8" fontWeight="700" fill="#B45309">  Grp B (S. agalactiae: CAMP+, Hippurate+, LIM broth)</text>
+          <text x="346" y="152" fontSize="9.8" fontWeight="700" fill="#0F766E">• α-Hemolytic: S. pneumoniae (Optochin S, Bile Sol+)</text>
+          <text x="346" y="170" fontSize="9.8" fontWeight="700" fill="#4338CA">• γ/α: Enterococcus (Bile Esc+, 6.5% NaCl+, PYR+ · VRE)</text>
+        </svg>
+      );
+
+    case "gp-bacilli-sentinel":
+      return (
+        <svg viewBox="0 0 640 205" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="23" fontSize="13" fontWeight="700" fill="#4338CA">
+            Aerobic Gram-Positive Bacilli — RG3 Sentinel Stop-Sign &amp; Key Bench Signatures (MI905 M5U2)
+          </text>
+          {[
+            { x: 20, bg: "#FFE4E6", col: "#9F1239", name: "Bacillus anthracis", tags: "RG3 SENTINEL!\nLarge boxcar · Non-hemol.\nNon-motile · Medusa head", rule: "STOP! Tape plate, BSC,\nrefer to Public Health!" },
+            { x: 172, bg: "#FEF3C7", col: "#92400E", name: "Listeria mono.", tags: "Narrow β-hemol. · Cat+\nTumbling motility 25°C\nUmbrella in semi-solid", rule: "STAT Neonatal/Pregnancy\ncritical alert! CAMP+ block" },
+            { x: 324, bg: "#E0E7FF", col: "#312E81", name: "C. diphtheriae", tags: "Chinese letters / palisades\nMetachromatic granules\nBlack on CTBA / Tinsdale", rule: "Elek test confirms toxin!\nCatalase+ · Non-motile" },
+            { x: 476, bg: "#E6F4F1", col: "#0F766E", name: "Nocardia & Erysip.", tags: "Nocardia: Beaded branch\nModified Acid-Fast (+)\nErysipelothrix: H₂S+ Cat−", rule: "Nocardia = Lysozyme R\nErysip. = Butcher/Fish hand" },
+          ].map((c) => (
+            <g key={c.name}>
+              <rect x={c.x} y="38" width="144" height="154" rx="10" fill="#FFFDF9" stroke={c.col} strokeWidth="1.8" />
+              <rect x={c.x} y="38" width="144" height="28" rx="10" fill={c.bg} />
+              <text x={c.x + 72} y="56" textAnchor="middle" fontSize="10.2" fontWeight="800" fill={c.col}>{c.name}</text>
+              {c.tags.split("\n").map((l, i) => (
+                <text key={i} x={c.x + 72} y={82 + i * 15} textAnchor="middle" fontSize="8.9" fill="#1F2937">{l}</text>
+              ))}
+              <rect x={c.x + 7} y="132" width="130" height="50" rx="7" fill={c.bg} fillOpacity="0.6" />
+              {c.rule.split("\n").map((l, i) => (
+                <text key={i} x={c.x + 72} y={152 + i * 15} textAnchor="middle" fontSize="8.8" fontWeight="700" fill={c.col}>{l}</text>
+              ))}
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "rh-weak-partial-rhig":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="23" fontSize="13" fontWeight="700" fill="#9F1239">
+            Security Badge Analogy — Weak D vs. Partial D + Canadian 300 µg RhIG Kleihauer-Betke Math
+          </text>
+          <rect x="20" y="36" width="292" height="96" rx="10" fill="#E6F4F1" stroke="#0F766E" strokeWidth="1.8" />
+          <text x="166" y="55" textAnchor="middle" fontSize="11" fontWeight="800" fill="#0F766E">
+            WEAK D (Quantitative — Fewer Intact Badges)
+          </text>
+          <text x="166" y="75" textAnchor="middle" fontSize="9.6" fill="#1F2937">All D epitopes present, just fewer sites on RBC</text>
+          <text x="166" y="92" textAnchor="middle" fontSize="9.6" fontWeight="700" fill="#065F46">2026 Canada: RHD Genotyping Types 1, 2, 3 →</text>
+          <text x="166" y="108" textAnchor="middle" fontSize="9.6" fontWeight="700" fill="#065F46">Treat as RhD-POSITIVE (No RhIG wasted!)</text>
+
+          <rect x="328" y="36" width="292" height="96" rx="10" fill="#FDECEF" stroke="#9F1239" strokeWidth="1.8" />
+          <text x="474" y="55" textAnchor="middle" fontSize="11" fontWeight="800" fill="#9F1239">
+            PARTIAL D (Qualitative — Missing Pieces of Badge!)
+          </text>
+          <text x="474" y="75" textAnchor="middle" fontSize="9.6" fill="#1F2937">Missing parts of D mosaic (e.g. D^VI)</text>
+          <text x="474" y="92" textAnchor="middle" fontSize="9.6" fontWeight="700" fill="#9F1239">CAN make Anti-D against missing epitopes!</text>
+          <text x="474" y="108" textAnchor="middle" fontSize="9.6" fontWeight="700" fill="#9F1239">Treat as RhD-NEGATIVE · Give RhIG in pregnancy!</text>
+
+          <rect x="20" y="142" width="600" height="54" rx="10" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.6" />
+          <text x="320" y="161" textAnchor="middle" fontSize="10.8" fontWeight="800" fill="#92400E">
+            Canadian RhIG Math (Within 72h · 300 µg = 30 mL Fetal Whole Blood / 15 mL Packed RBCs)
+          </text>
+          <text x="320" y="182" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1F2937">
+            1. mL Fetal WB = (% KB Fetal Cells × 50) · 2. Divide by 30 · 3. Decimal &lt;0.5 round DOWN + 1 vial | ≥0.5 round UP + 1 vial!
+          </text>
+        </svg>
+      );
+
+    case "blood-group-palace":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#9F1239">
+            Blood Group Memory Palace — Warm IgG (37°C/AHG Danger) vs. Cold IgM (RT/IS) &amp; Enzyme Rules
+          </text>
+          <rect x="20" y="34" width="320" height="122" rx="10" fill="#FFFDF9" stroke="#9F1239" strokeWidth="1.8" />
+          <text x="180" y="53" textAnchor="middle" fontSize="11" fontWeight="800" fill="#9F1239">
+            WARM IgG — Clinically Significant (HTR / HDFN)
+          </text>
+          <text x="32" y="73" fontSize="9.6" fontWeight="700" fill="#1F2937">• Kell (K): 2nd most immunogenic · DESTROYED by DTT/AET</text>
+          <text x="32" y="91" fontSize="9.6" fontWeight="700" fill="#1F2937">• Duffy (Fyᵃ/Fyᵇ): DESTROYED by Enzymes · Malaria link</text>
+          <text x="32" y="109" fontSize="9.6" fontWeight="700" fill="#9F1239">• Kidd (Jkᵃ/Jkᵇ): &ldquo;Hides in shadows&rdquo; → Classic DHTR! Enz ↑</text>
+          <text x="32" y="127" fontSize="9.6" fontWeight="700" fill="#1F2937">• Rh (D,C,c,E,e): ENHANCED by Enzymes · Dosage (C/c/E/e)</text>
+          <text x="32" y="145" fontSize="9.4" fill="#57534E">• S, s, U: IgG (unlike cold M, N!) · Enzyme-sensitive</text>
+
+          <rect x="354" y="34" width="266" height="122" rx="10" fill="#FFFDF9" stroke="#0F766E" strokeWidth="1.8" />
+          <text x="487" y="53" textAnchor="middle" fontSize="11" fontWeight="800" fill="#0F766E">
+            COLD IgM — Usually Room Temp / IS
+          </text>
+          <text x="366" y="73" fontSize="9.6" fontWeight="700" fill="#1F2937">• Lewis (Leᵃ/Leᵇ): Adsorbed from plasma! Enz ↑</text>
+          <text x="366" y="91" fontSize="9.6" fontWeight="700" fill="#1F2937">• M / N: Show DOSAGE · Destroyed by Enzymes</text>
+          <text x="366" y="109" fontSize="9.6" fontWeight="700" fill="#1F2937">• P1: Neutralized by Hydatid Cyst Fluid (Enz ↑)</text>
+          <text x="366" y="127" fontSize="9.6" fontWeight="700" fill="#1F2937">• I / i: Anti-I (Mycoplasma, Adult+) · Anti-i (EBV, Cord+)</text>
+          <text x="366" y="145" fontSize="9.4" fill="#57534E">• Anti-P (Donath-Landsteiner): Biphasic IgG in PCH!</text>
+
+          <rect x="20" y="166" width="600" height="28" rx="7" fill="#FEF3C7" />
+          <text x="320" y="184" textAnchor="middle" fontSize="10.2" fontWeight="800" fill="#92400E">
+            Enzyme Mnemonic: &ldquo;Duffy and MNS fall off in Ficin/Papain; Rh, Kidd, Lewis &amp; P1 shine brighter!&rdquo; · Dosage = &ldquo;Kidds Must Eat Rh&rdquo;
+          </text>
+        </svg>
+      );
+
     default:
       return null;
   }
