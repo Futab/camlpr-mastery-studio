@@ -1106,6 +1106,308 @@ export function AnalogySvg({ type }: { type: AnalogyCard["svgType"] }) {
         </svg>
       );
 
+    case "liver-bilirubin-enzymes":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#0F766E">
+            Waste-Refinery Highway — Bilirubin Metabolism, Jaundice Patterns &amp; Hepatic vs. Pancreatic Enzymes
+          </text>
+          {[
+            { x: 20, col: "#B45309", bg: "#FEF3C7", title: "PRE-HEPATIC (Hemolysis)", l1: "↑↑ Unconjugated (Indirect) Bili", l2: "Urine Bilirubin: NEGATIVE!", l3: "Urine Urobilinogen: ↑↑", l4: "Gilbert / Crigler-Najjar = ↓UGT" },
+            { x: 225, col: "#9F1239", bg: "#FDECEF", title: "HEPATOCELLULAR (ALT/AST)", l1: "↑↑ ALT (liver-specific) & AST", l2: "AST:ALT > 2 = Alcoholic liver!", l3: "Both Unconj & Conj Bili ↑", l4: "↑ NH₃ (ice STAT!) · ↓ Albumin" },
+            { x: 430, col: "#0F766E", bg: "#E6F4F1", title: "OBSTRUCTIVE & PANCREAS", l1: "↑↑ Conjugated Bili → DARK urine", l2: "Clay stools · Urobilinogen ↓/0", l3: "↑↑ ALP + ↑↑ GGT = Biliary!", l4: "LIPASE > Amylase for Pancreatitis" },
+          ].map((c) => (
+            <g key={c.title}>
+              <rect x={c.x} y="36" width="190" height="122" rx="10" fill="#FFFDF9" stroke={c.col} strokeWidth="1.8" />
+              <rect x={c.x} y="36" width="190" height="26" rx="10" fill={c.bg} />
+              <text x={c.x + 95} y="53" textAnchor="middle" fontSize="9.8" fontWeight="800" fill={c.col}>{c.title}</text>
+              <text x={c.x + 95} y="80" textAnchor="middle" fontSize="9.3" fontWeight="700" fill="#1F2937">{c.l1}</text>
+              <text x={c.x + 95} y="100" textAnchor="middle" fontSize="9.2" fill="#1F2937">{c.l2}</text>
+              <text x={c.x + 95} y="120" textAnchor="middle" fontSize="9.2" fill="#57534E">{c.l3}</text>
+              <text x={c.x + 95} y="143" textAnchor="middle" fontSize="9.1" fontWeight="700" fill={c.col}>{c.l4}</text>
+            </g>
+          ))}
+          <rect x="20" y="168" width="600" height="28" rx="7" fill="#E6F4F1" />
+          <text x="320" y="186" textAnchor="middle" fontSize="10" fontWeight="800" fill="#0F766E">
+            Enzyme Kinetics &amp; Pre-Analytics: Protect Bilirubin from LIGHT! · Zero-Order ([S] &gt;&gt; Km) · Macroamylase = ↑Serum / Normal Urine!
+          </text>
+        </svg>
+      );
+
+    case "endocrine-tdm-tox":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#0F766E">
+            Thermostat Feedback Loops, TDM Trough/Peak Timing &amp; Canadian SI Toxicology
+          </text>
+          {[
+            { x: 20, col: "#0F766E", bg: "#E6F4F1", title: "Thyroid & Calcium Loops", l1: "1° Hypo: ↑TSH · ↓Free T4", l2: "1° Hyper (Graves): ↓TSH · ↑FT4", l3: "1° HyperPTH: ↑PTH · ↑Ca · ↓PO₄", l4: "Trap: Biotin interferes w/ TSH!" },
+            { x: 225, col: "#B45309", bg: "#FEF3C7", title: "Adrenal & TDM Windows", l1: "Cushing: ↑Cortisol (no dex sup)", l2: "Addison: ↓Cortisol · ↓Na · ↑K", l3: "TROUGH = Just before next dose", l4: "Vancomycin/Digoxin/Li (NO Li-Hep!)" },
+            { x: 430, col: "#9F1239", bg: "#FDECEF", title: "Toxicology & Tumor Markers", l1: "Methanol / Ethylene Glycol:", l2: "↑↑ Osmolal Gap + ↑↑ Anion Gap!", l3: "Acetaminophen → NAC antidote", l4: "Markers MONITOR (not screen!)" },
+          ].map((c) => (
+            <g key={c.title}>
+              <rect x={c.x} y="36" width="190" height="122" rx="10" fill="#FFFDF9" stroke={c.col} strokeWidth="1.8" />
+              <rect x={c.x} y="36" width="190" height="26" rx="10" fill={c.bg} />
+              <text x={c.x + 95} y="53" textAnchor="middle" fontSize="10" fontWeight="800" fill={c.col}>{c.title}</text>
+              <text x={c.x + 95} y="80" textAnchor="middle" fontSize="9.3" fontWeight="700" fill="#1F2937">{c.l1}</text>
+              <text x={c.x + 95} y="100" textAnchor="middle" fontSize="9.2" fill="#1F2937">{c.l2}</text>
+              <text x={c.x + 95} y="120" textAnchor="middle" fontSize="9.2" fill="#57534E">{c.l3}</text>
+              <text x={c.x + 95} y="143" textAnchor="middle" fontSize="9.1" fontWeight="700" fill={c.col}>{c.l4}</text>
+            </g>
+          ))}
+          <rect x="20" y="168" width="600" height="28" rx="7" fill="#FEF3C7" />
+          <text x="320" y="186" textAnchor="middle" fontSize="10" fontWeight="800" fill="#92400E">
+            2026 Canada SI: Corrected Ca = Ca + 0.02×(40 − Alb g/L) · Ionized Ca = Gold Standard · Ethanol swab contaminates blood alcohol!
+          </text>
+        </svg>
+      );
+
+    case "coag-cascade-highways":
+      return (
+        <svg viewBox="0 0 640 215" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#B45309">
+            Two Highways Merging at Factor X — Primary Plug, Coagulation Cascade &amp; Anticoagulants
+          </text>
+          <rect x="20" y="34" width="186" height="92" rx="10" fill="#E0E7FF" stroke="#4338CA" strokeWidth="1.8" />
+          <text x="113" y="52" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#312E81">INTRINSIC (aPTT)</text>
+          <text x="113" y="72" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#1F2937">XII → XI → IX → VIII</text>
+          <text x="113" y="92" textAnchor="middle" fontSize="9.2" fill="#312E81">Monitored by: aPTT / Anti-Xa</text>
+          <text x="113" y="110" textAnchor="middle" fontSize="9" fontWeight="700" fill="#4338CA">UFH boosts Antithrombin (AT)!</text>
+
+          <rect x="434" y="34" width="186" height="92" rx="10" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.8" />
+          <text x="527" y="52" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#92400E">EXTRINSIC (PT / INR)</text>
+          <text x="527" y="72" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#1F2937">Tissue Factor + VII</text>
+          <text x="527" y="92" textAnchor="middle" fontSize="9.2" fill="#92400E">Shortest half-life (~6h)!</text>
+          <text x="527" y="110" textAnchor="middle" fontSize="9" fontWeight="700" fill="#B45309">Warfarin blocks Vit K: 2, 7, 9, 10</text>
+
+          <path d="M 206 80 L 238 96" stroke="#4338CA" strokeWidth="2.5" />
+          <path d="M 434 80 L 402 96" stroke="#B45309" strokeWidth="2.5" />
+
+          <rect x="238" y="44" width="164" height="106" rx="11" fill="#FDECEF" stroke="#9F1239" strokeWidth="2" />
+          <text x="320" y="64" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#9F1239">COMMON HIGHWAY</text>
+          <text x="320" y="84" textAnchor="middle" fontSize="10.2" fontWeight="800" fill="#1F2937">X + V → II (Thrombin)</text>
+          <text x="320" y="102" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1F2937">I (Fibrinogen) → Fibrin</text>
+          <text x="320" y="120" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="#9F1239">+ Factor XIII (Cross-link!)</text>
+          <text x="320" y="138" textAnchor="middle" fontSize="8.8" fill="#57534E">XIII def: Normal PT/aPTT · 5M Urea!</text>
+
+          <rect x="20" y="162" width="600" height="40" rx="8" fill="#E6F4F1" stroke="#0F766E" />
+          <text x="320" y="179" textAnchor="middle" fontSize="9.8" fontWeight="800" fill="#0F766E">
+            Primary Hemostasis: vWF glues GpIb (Bernard-Soulier = giant PLT, ↓Ristocetin) · Fibrinogen links GpIIb/IIIa (Glanzmann)
+          </text>
+          <text x="320" y="195" textAnchor="middle" fontSize="9.4" fontWeight="700" fill="#1F2937">
+            Light-Blue 3.2% Na Citrate = Exact 9:1 ratio (adjust citrate if Hct &gt; 0.55 L/L!) · Protein C + S inactivate Va &amp; VIIIa!
+          </text>
+        </svg>
+      );
+
+    case "mixing-study-doacs":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#B45309">
+            1:1 Mixing Study Detective Tree — Factor Deficiency vs. Inhibitors, DIC, HIT &amp; 2026 DOACs
+          </text>
+          {[
+            { x: 20, col: "#0F766E", bg: "#E6F4F1", title: "1:1 Mix CORRECTS", l1: "Immediate: Normal", l2: "Incubated (2h 37°C): Normal", l3: "= FACTOR DEFICIENCY!", l4: "Only 30–50% factor needed!" },
+            { x: 172, col: "#B45309", bg: "#FEF3C7", title: "Corrects → PROLONGS", l1: "Immediate: Normal", l2: "Incubated 2h 37°C: PROLONGED", l3: "= Factor VIII Inhibitor!", l4: "Time & Temp-Dependent IgG!" },
+            { x: 324, col: "#9F1239", bg: "#FDECEF", title: "NO Correction (Immed)", l1: "Immediate: STILL PROLONGED", l2: "Confirm: dRVVT + PL Neutraliz.", l3: "= Lupus Anticoagulant!", l4: "Paradox: Causes THROMBOSIS!" },
+            { x: 476, col: "#4338CA", bg: "#E0E7FF", title: "DIC · HIT · 2026 DOACs", l1: "DIC: ↑PT/aPTT/D-Dimer ↓PLT/Fib", l2: "HIT: >50% PLT drop 5–10d (4Ts)", l3: "DOACs (Apix/Riva/Dabig):", l4: "False (+) LA & altered PT/aPTT!" },
+          ].map((c) => (
+            <g key={c.title}>
+              <rect x={c.x} y="36" width="144" height="158" rx="10" fill="#FFFDF9" stroke={c.col} strokeWidth="1.8" />
+              <rect x={c.x} y="36" width="144" height="28" rx="10" fill={c.bg} />
+              <text x={c.x + 72} y="54" textAnchor="middle" fontSize="9.8" fontWeight="800" fill={c.col}>{c.title}</text>
+              <text x={c.x + 72} y="82" textAnchor="middle" fontSize="8.9" fill="#1F2937">{c.l1}</text>
+              <text x={c.x + 72} y="102" textAnchor="middle" fontSize="8.9" fill="#1F2937">{c.l2}</text>
+              <text x={c.x + 72} y="126" textAnchor="middle" fontSize="9.3" fontWeight="800" fill={c.col}>{c.l3}</text>
+              <rect x={c.x + 6} y="142" width="132" height="42" rx="7" fill={c.bg} fillOpacity="0.65" />
+              <text x={c.x + 72} y="166" textAnchor="middle" fontSize="8.6" fontWeight="700" fill={c.col}>{c.l4}</text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "cbs-components-storage":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#9F1239">
+            Canadian Blood Services (CBS 2026) &amp; CSA Z902 Cold-Chain Storage, Expiry &amp; QC Vault
+          </text>
+          {[
+            { x: 20, col: "#9F1239", bg: "#FDECEF", title: "LR-RBCs (SAGM)", l1: "Store: 1–6°C · 42 Days", l2: "Transport: 1–10°C", l3: "CSA Z902 IRRADIATED:", l4: "14d post-irr OR 28d from coll!" },
+            { x: 172, col: "#B45309", bg: "#FEF3C7", title: "PR Platelets (2026!)", l1: "Store: 20–24°C AGITATED", l2: "CBS INTERCEPT (Psoralen):", l3: "7-DAY Shelf Life · pH ≥ 6.2", l4: "NO extra irradiation needed!" },
+            { x: 324, col: "#0F766E", bg: "#E6F4F1", title: "Frozen Plasma (FP)", l1: "Store: ≤ −18°C (1 Year)", l2: "Thaw 30–37°C → 1–6°C:", l3: "24h (5d thawed plasma)", l4: "Universal Donor = Group AB!" },
+            { x: 476, col: "#4338CA", bg: "#E0E7FF", title: "Cryoprecipitate", l1: "Store: ≤ −18°C (1 Year)", l2: "Thawed: 20–24°C (4–6h!)", l3: "Contains: Fibrinogen, VIII,", l4: "vWF, XIII (QC ≥150 mg Fib!)" },
+          ].map((c) => (
+            <g key={c.title}>
+              <rect x={c.x} y="36" width="144" height="158" rx="10" fill="#FFFDF9" stroke={c.col} strokeWidth="1.8" />
+              <rect x={c.x} y="36" width="144" height="28" rx="10" fill={c.bg} />
+              <text x={c.x + 72} y="54" textAnchor="middle" fontSize="9.8" fontWeight="800" fill={c.col}>{c.title}</text>
+              <text x={c.x + 72} y="82" textAnchor="middle" fontSize="9" fontWeight="700" fill="#1F2937">{c.l1}</text>
+              <text x={c.x + 72} y="102" textAnchor="middle" fontSize="9" fill="#1F2937">{c.l2}</text>
+              <text x={c.x + 72} y="124" textAnchor="middle" fontSize="9" fontWeight="700" fill={c.col}>{c.l3}</text>
+              <rect x={c.x + 6} y="140" width="132" height="44" rx="7" fill={c.bg} fillOpacity="0.65" />
+              <text x={c.x + 72} y="166" textAnchor="middle" fontSize="8.5" fontWeight="700" fill={c.col}>{c.l4}</text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "transfusion-reactions-ttiss":
+      return (
+        <svg viewBox="0 0 640 212" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#9F1239">
+            STOP-Transfusion Emergency Triage — AHTR, TRALI, TACO, Septic, Anaphylactic &amp; Canadian TTISS
+          </text>
+          <rect x="20" y="32" width="600" height="28" rx="8" fill="#9F1239" />
+          <text x="320" y="50" textAnchor="middle" fontSize="10.2" fontWeight="800" fill="#FFFFFF">
+            STEP 1: STOP TRANSFUSION · KEEP IV OPEN WITH 0.9% SALINE · STEP 2: CLERICAL CHECK + HEMOLYSIS CHECK + POST-TX DAT!
+          </text>
+          {[
+            { x: 20, col: "#9F1239", bg: "#FDECEF", title: "AHTR vs. DHTR", l1: "AHTR: ABO error → Clerical!", l2: "Pink plasma + DAT(+) + DIC", l3: "DHTR: Anti-Jkᵃ (5–14d post)", l4: "DAT(+) · Mixed-field · ↓Hb" },
+            { x: 172, col: "#4338CA", bg: "#E0E7FF", title: "TRALI vs. TACO", l1: "TRALI: Donor HLA/HNA Ab", l2: "Hypoxemia + HYPOTENSION!", l3: "TACO: Volume overload ↑BNP", l4: "HYPERTENSION → Diuretics!" },
+            { x: 324, col: "#B45309", bg: "#FEF3C7", title: "Septic & FNHTR", l1: "Septic: Rigors/Shock (PLT!)", l2: "Gram stain + Blood Cultures!", l3: "FNHTR: ↑Temp ≥1°C (Cytokines)", l4: "Prevented by Leukoreduction!" },
+            { x: 476, col: "#0F766E", bg: "#E6F4F1", title: "Allergic / TTISS", l1: "Mild Urticaria: Antihistamine", l2: "Anaphylaxis: Anti-IgA (IgA def)", l3: "Give WASHED / IgA-def units!", l4: "Report severe events → TTISS" },
+          ].map((c) => (
+            <g key={c.title}>
+              <rect x={c.x} y="68" width="144" height="132" rx="10" fill="#FFFDF9" stroke={c.col} strokeWidth="1.8" />
+              <rect x={c.x} y="68" width="144" height="24" rx="10" fill={c.bg} />
+              <text x={c.x + 72} y="84" textAnchor="middle" fontSize="9.8" fontWeight="800" fill={c.col}>{c.title}</text>
+              <text x={c.x + 72} y="108" textAnchor="middle" fontSize="8.8" fontWeight="700" fill="#1F2937">{c.l1}</text>
+              <text x={c.x + 72} y="128" textAnchor="middle" fontSize="8.8" fill="#1F2937">{c.l2}</text>
+              <text x={c.x + 72} y="152" textAnchor="middle" fontSize="8.8" fontWeight="700" fill={c.col}>{c.l3}</text>
+              <text x={c.x + 72} y="172" textAnchor="middle" fontSize="8.7" fill="#57534E">{c.l4}</text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "anaerobes-ast-clsi":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#4338CA">
+            Oxygen-Free Vault &amp; CLSI M100 Susceptibility — Anaerobes (MI905 M8) &amp; Kirby-Bauer / MIC
+          </text>
+          <rect x="20" y="36" width="294" height="122" rx="10" fill="#FFFDF9" stroke="#4338CA" strokeWidth="1.8" />
+          <text x="167" y="55" textAnchor="middle" fontSize="10.8" fontWeight="800" fill="#4338CA">
+            Obligate Anaerobes (REJECT Swabs &amp; Sputum!)
+          </text>
+          <text x="32" y="75" fontSize="9.4" fontWeight="700" fill="#1F2937">• B. fragilis: BBE BLACK (&gt;20% Bile+) · K-R, V-R, C-R</text>
+          <text x="32" y="93" fontSize="9.4" fontWeight="700" fill="#9F1239">• C. perfringens: Boxcar GPB · DOUBLE-ZONE β-hemol. · Nagler+</text>
+          <text x="32" y="111" fontSize="9.4" fontWeight="700" fill="#0F766E">• C. difficile: 2-Step GDH + Toxin A/B (reflex NAAT!)</text>
+          <text x="32" y="129" fontSize="9.2" fill="#57534E">• KVLB selects Bacteroides/Prevotella · Pea = GP anaerobes</text>
+          <text x="32" y="146" fontSize="9.2" fill="#57534E">• Actinomyces: Molar-tooth colony + Sulfur granules (non-AF)</text>
+
+          <rect x="328" y="36" width="292" height="122" rx="10" fill="#FFFDF9" stroke="#0F766E" strokeWidth="1.8" />
+          <text x="474" y="55" textAnchor="middle" fontSize="10.8" fontWeight="800" fill="#0F766E">
+            CLSI M100 AST Standardization Rules
+          </text>
+          <text x="340" y="75" fontSize="9.4" fontWeight="700" fill="#1F2937">• Inoculum: 0.5 McFarland (1.5 × 10⁸ CFU/mL) on MHA</text>
+          <text x="340" y="93" fontSize="9.4" fill="#1F2937">• Too HEAVY inoculum → Falsely SMALL zone (False R!)</text>
+          <text x="340" y="111" fontSize="9.4" fill="#1F2937">• MHA depth 4 mm · Ambient 35°C (CO₂ lowers pH → ↓Macrolide!)</text>
+          <text x="340" y="129" fontSize="9.4" fontWeight="700" fill="#9F1239">• D-Zone (+) = Inducible Clindamycin R (Report R!)</text>
+          <text x="340" y="146" fontSize="9.2" fill="#57534E">• MIC = Lowest conc. with NO visible growth (BMD / E-test)</text>
+
+          <rect x="20" y="168" width="600" height="28" rx="7" fill="#FEF3C7" />
+          <text x="320" y="186" textAnchor="middle" fontSize="10" fontWeight="800" fill="#92400E">
+            Anaerobic Indicator Strip (Methylene Blue / Resazurin): Colorless = O₂-FREE OK · Blue/Pink = Oxygen Leak → Reject Jar!
+          </text>
+        </svg>
+      );
+
+    case "myco-tb-fungi":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#4338CA">
+            CL3 TB Vault &amp; Clinical Mycology — Acid-Fast Bacilli, Candida auris IPC &amp; Thermal Dimorphics
+          </text>
+          <rect x="20" y="36" width="292" height="122" rx="10" fill="#FDECEF" stroke="#9F1239" strokeWidth="1.8" />
+          <text x="166" y="55" textAnchor="middle" fontSize="10.8" fontWeight="800" fill="#9F1239">
+            Mycobacteriology (MTBC = PHAC CL3!)
+          </text>
+          <text x="32" y="75" fontSize="9.4" fontWeight="700" fill="#1F2937">• Digest/Decontam: NALC (mucolytic) + NaOH (kills flora)</text>
+          <text x="32" y="93" fontSize="9.4" fontWeight="700" fill="#9F1239">• Screen: Auramine-Rhodamine Fluor → Confirm ZN / Kinyoun</text>
+          <text x="32" y="111" fontSize="9.4" fill="#1F2937">• Culture: Liquid MGIT (fast, 1–2w) + Solid LJ (buff rough)</text>
+          <text x="32" y="129" fontSize="9.4" fontWeight="700" fill="#0F766E">• MTBC: Niacin+ · Nitrate+ · Heat-Stable Cat (−) · GeneXpert rpoB!</text>
+          <text x="32" y="147" fontSize="9.1" fill="#57534E">• Runyon: I Photo (M. kansasii/marinum) · II Scoto · III MAC · IV Rapid</text>
+
+          <rect x="328" y="36" width="292" height="122" rx="10" fill="#E6F4F1" stroke="#0F766E" strokeWidth="1.8" />
+          <text x="474" y="55" textAnchor="middle" fontSize="10.8" fontWeight="800" fill="#0F766E">
+            Clinical Mycology (MI905 M4 &amp; 2026 IPC)
+          </text>
+          <text x="340" y="75" fontSize="9.4" fontWeight="700" fill="#1F2937">• C. albicans: Germ Tube (+) + Cornmeal Chlamydospores</text>
+          <text x="340" y="93" fontSize="9.4" fontWeight="700" fill="#9F1239">• Candida auris (2026 IPC!): MDR yeast → Immediate Isolation!</text>
+          <text x="340" y="111" fontSize="9.4" fill="#1F2937">• Cryptococcus: Capsule (India Ink/CrAg+) · Urease+ · Birdseed brown</text>
+          <text x="340" y="129" fontSize="9.4" fill="#1F2937">• Aspergillus (45° septate) vs. Mucorales (90° ribbon aseptate!)</text>
+          <text x="340" y="147" fontSize="9.2" fontWeight="700" fill="#0F766E">• Dimorphics: &ldquo;Mold in Cold (25°C), Yeast in Heat (37°C)&rdquo;</text>
+
+          <rect x="20" y="168" width="600" height="28" rx="7" fill="#FEF3C7" />
+          <text x="320" y="186" textAnchor="middle" fontSize="10" fontWeight="800" fill="#92400E">
+            Safety Alert: NEVER open suspect Coccidioides (barrel arthroconidia) or Histoplasma mold plates outside a Class II BSC!
+          </text>
+        </svg>
+      );
+
+    case "parasitology-malaria-virology":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#4338CA">
+            STAT Malaria Radar, SAF O&amp;P Microscopy &amp; Canadian Diagnostic Virology
+          </text>
+          {[
+            { x: 20, col: "#9F1239", bg: "#FDECEF", title: "STAT Malaria (CRITICAL!)", l1: "THICK = Screen (dehemoglobinized)", l2: "THIN = Species + % Parasitemia!", l3: "P. falciparum: Multi rings, appliqué,", l4: "BANANA gametocytes (Call STAT!)" },
+            { x: 225, col: "#B45309", bg: "#FEF3C7", title: "O&P Stool & Blood Clues", l1: "SAF Fixative → Trichrome / Conc.", l2: "Giardia: Pear &ldquo;falling leaf&rdquo; troph", l3: "E. histolytica: Ingested RBCs (≤4 nuc)", l4: "Cryptosporidium = Modified AFB (+)" },
+            { x: 430, col: "#0F766E", bg: "#E6F4F1", title: "Diagnostic Virology", l1: "VTM Swab (NO calcium alginate!)", l2: "HIV 4th-Gen Ag/Ab + HIV-1/2 Diff", l3: "HBV: HBsAg+ Active · Anti-HBs Imm", l4: "Anti-HBc IgM = Window Period!" },
+          ].map((c) => (
+            <g key={c.title}>
+              <rect x={c.x} y="36" width="190" height="122" rx="10" fill="#FFFDF9" stroke={c.col} strokeWidth="1.8" />
+              <rect x={c.x} y="36" width="190" height="26" rx="10" fill={c.bg} />
+              <text x={c.x + 95} y="53" textAnchor="middle" fontSize="9.9" fontWeight="800" fill={c.col}>{c.title}</text>
+              <text x={c.x + 95} y="80" textAnchor="middle" fontSize="9.1" fontWeight="700" fill="#1F2937">{c.l1}</text>
+              <text x={c.x + 95} y="100" textAnchor="middle" fontSize="9.1" fill="#1F2937">{c.l2}</text>
+              <text x={c.x + 95} y="120" textAnchor="middle" fontSize="9.1" fill="#57534E">{c.l3}</text>
+              <text x={c.x + 95} y="143" textAnchor="middle" fontSize="9.1" fontWeight="700" fill={c.col}>{c.l4}</text>
+            </g>
+          ))}
+          <rect x="20" y="168" width="600" height="28" rx="7" fill="#E0E7FF" />
+          <text x="320" y="186" textAnchor="middle" fontSize="10" fontWeight="800" fill="#312E81">
+            Classic Distinctions: P. vivax/ovale = Enlarged RBC + Schüffner&rsquo;s dots · Babesia = Maltese Cross tetrads (NO pigment!) · Enterobius = Scotch Tape!
+          </text>
+        </svg>
+      );
+
+    case "maldi-pcr-workflow":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#4338CA">
+            Protein Barcode Scanner (MALDI-TOF MS) &amp; One-Way Molecular PCR Cleanroom
+          </text>
+          <rect x="20" y="36" width="292" height="122" rx="10" fill="#FFFDF9" stroke="#4338CA" strokeWidth="1.8" />
+          <text x="166" y="55" textAnchor="middle" fontSize="10.8" fontWeight="800" fill="#4338CA">
+            MALDI-TOF MS (Laser + Ribosomal Proteins)
+          </text>
+          <text x="32" y="75" fontSize="9.4" fill="#1F2937">• Matches mass/charge (m/z) spectrum in seconds!</text>
+          <text x="32" y="95" fontSize="9.4" fontWeight="700" fill="#B45309">• Known MisID #1: E. coli vs. Shigella → Confirm Biochem!</text>
+          <text x="32" y="114" fontSize="9.4" fontWeight="700" fill="#B45309">• Known MisID #2: S. pneumo vs. S. mitis → Optochin/Bile!</text>
+          <text x="32" y="135" fontSize="9.4" fontWeight="700" fill="#9F1239">• SAFETY STOP: NEVER put RG3 (Brucella/Francisella/</text>
+          <text x="32" y="149" fontSize="9.2" fontWeight="700" fill="#9F1239">  B. anthracis) on open MALDI-TOF target plate!</text>
+
+          <rect x="328" y="36" width="292" height="122" rx="10" fill="#FFFDF9" stroke="#0F766E" strokeWidth="1.8" />
+          <text x="474" y="55" textAnchor="middle" fontSize="10.8" fontWeight="800" fill="#0F766E">
+            Real-Time PCR &amp; Unidirectional Workflow
+          </text>
+          <text x="340" y="76" fontSize="9.6" fontWeight="800" fill="#0F766E">Room 1 (Reagent Prep) → Room 2 (Extract) → Room 3 (Amp)</text>
+          <text x="340" y="96" fontSize="9.4" fill="#1F2937">• NEVER carry amplicons, gowns, or pipettes backward!</text>
+          <text x="340" y="115" fontSize="9.4" fontWeight="700" fill="#1F2937">• LOWER Ct value = HIGHER starting viral/bacterial load!</text>
+          <text x="340" y="135" fontSize="9.4" fill="#1F2937">• Internal Control fails = PCR INHIBITION (invalid neg!)</text>
+          <text x="340" y="150" fontSize="9.2" fontWeight="700" fill="#9F1239">• Negative Template Control (+) = Amplicon Contamination!</text>
+
+          <rect x="20" y="168" width="600" height="28" rx="7" fill="#E6F4F1" />
+          <text x="320" y="186" textAnchor="middle" fontSize="10" fontWeight="800" fill="#0F766E">
+            2026 Canadian Molecular Lab: Always use aerosol-barrier filter tips, directional airflow &amp; bleach/UV amplicon control!
+          </text>
+        </svg>
+      );
+
     default:
       return null;
   }

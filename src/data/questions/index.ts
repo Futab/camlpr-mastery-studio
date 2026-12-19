@@ -5,10 +5,11 @@ import { RECALL_VAULT_QUESTIONS } from "./recallVault";
 import { CHECKPOINT_EXTRA_QUESTIONS } from "./checkpoints";
 import { PHASE3_MOCK_EXTRA_QUESTIONS } from "./phase3Mocks";
 import { PHASE4_MOCK_EXTRA_QUESTIONS } from "./phase4Mocks";
+import { CAPSTONE_MOCK_EXTRA_QUESTIONS } from "./capstoneMocks";
 
 export interface CheckpointMockMeta {
   id: string;
-  discipline: DisciplineId;
+  discipline: DisciplineId | "all";
   title: string;
   subtitle: string;
   minutesAllowed: number;
@@ -24,6 +25,7 @@ export function getAllVerifiedQuestions(): Question[] {
     ...CHECKPOINT_EXTRA_QUESTIONS,
     ...PHASE3_MOCK_EXTRA_QUESTIONS,
     ...PHASE4_MOCK_EXTRA_QUESTIONS,
+    ...CAPSTONE_MOCK_EXTRA_QUESTIONS,
     ...READY_MODULES.flatMap((m) => m.questions),
   ]) {
     map.set(q.id, q);
@@ -73,6 +75,118 @@ function buildFullTimedMock(discipline: DisciplineId): Question[] {
   const cpExtra = CHECKPOINT_EXTRA_QUESTIONS.filter((q) => q.discipline === discipline);
   return buildDisciplineSet(discipline, [...p3Extra, ...mod4, ...mod3, ...recalls, ...cpExtra], 60);
 }
+
+function interleaveFourDisciplines(
+  chem: Question[],
+  heme: Question[],
+  micro: Question[],
+  trans: Question[]
+): Question[] {
+  const out: Question[] = [];
+  const seen = new Set<string>();
+  const buckets = [chem, heme, micro, trans];
+  const maxLen = Math.max(chem.length, heme.length, micro.length, trans.length);
+  for (let i = 0; i < maxLen; i++) {
+    for (const b of buckets) {
+      const q = b[i];
+      if (q && !seen.has(q.id)) {
+        seen.add(q.id);
+        out.push(q);
+      }
+    }
+  }
+  return out;
+}
+
+function getModQs(modId: string): Question[] {
+  return READY_MODULES.find((m) => m.id === modId)?.questions ?? [];
+}
+
+function buildIntegratedCapstone(blockIndex: 0 | 1 | 2 | 3): Question[] {
+  const capByDisc = (d: DisciplineId) =>
+    CAPSTONE_MOCK_EXTRA_QUESTIONS.filter((q) => q.discipline === d).slice(
+      blockIndex * 5,
+      blockIndex * 5 + 5
+    );
+
+  if (blockIndex === 0) {
+    // Capstone #5: 5 cap + 10 Mod 7 per discipline = 60 unique Qs (15x4)
+    return interleaveFourDisciplines(
+      [...capByDisc("chemistry"), ...getModQs("cc-7").slice(0, 10)],
+      [...capByDisc("hematology"), ...getModQs("hm-7").slice(0, 10)],
+      [...capByDisc("microbiology"), ...getModQs("mb-7").slice(0, 10)],
+      [...capByDisc("transfusion"), ...getModQs("tm-7").slice(0, 10)]
+    );
+  }
+  if (blockIndex === 1) {
+    // Capstone #6: 5 cap + 10 Mod 8 per discipline = 60 unique Qs (15x4)
+    return interleaveFourDisciplines(
+      [...capByDisc("chemistry"), ...getModQs("cc-8").slice(0, 10)],
+      [...capByDisc("hematology"), ...getModQs("hm-8").slice(0, 10)],
+      [...capByDisc("microbiology"), ...getModQs("mb-8").slice(0, 10)],
+      [...capByDisc("transfusion"), ...getModQs("tm-8").slice(0, 10)]
+    );
+  }
+  if (blockIndex === 2) {
+    // Capstone #7: 5 cap + remaining 5 Mod 7 + 5 Mod 8 (or Mod 9 for Micro) = 60 unique Qs (15x4)
+    return interleaveFourDisciplines(
+      [...capByDisc("chemistry"), ...getModQs("cc-7").slice(10, 15), ...getModQs("cc-8").slice(10, 15)],
+      [...capByDisc("hematology"), ...getModQs("hm-7").slice(10, 15), ...getModQs("hm-8").slice(10, 15)],
+      [...capByDisc("microbiology"), ...getModQs("mb-9").slice(0, 10)],
+      [...capByDisc("transfusion"), ...getModQs("tm-7").slice(10, 15), ...getModQs("tm-8").slice(10, 15)]
+    );
+  }
+  // Capstone #8 (Grand Finale): 5 cap + 10 Week 3/Final Synthesis per discipline = 60 unique Qs (15x4)
+  return interleaveFourDisciplines(
+    [...capByDisc("chemistry"), ...getModQs("cc-5").slice(0, 5), ...getModQs("cc-6").slice(0, 5)],
+    [...capByDisc("hematology"), ...getModQs("hm-5").slice(0, 5), ...getModQs("hm-6").slice(0, 5)],
+    [...capByDisc("microbiology"), ...getModQs("mb-10").slice(0, 10)],
+    [...capByDisc("transfusion"), ...getModQs("tm-5").slice(0, 5), ...getModQs("tm-6").slice(0, 5)]
+  );
+}
+
+export const CAPSTONE_INTEGRATED_MOCKS: CheckpointMockMeta[] = [
+  {
+    id: "capstone-integrated-5",
+    discipline: "all",
+    badge: "Integrated Capstone #5 · 4 Disciplines · 60 Qs / 60 min",
+    title: "Integrated CAMLPR Capstone Mock A — All 4 Disciplines",
+    subtitle:
+      "Balanced 15×4 full-bundle dress rehearsal: Liver/Bilirubin/Enzymes, Primary & Secondary Hemostasis/Anticoagulants, Anaerobes & CLSI M100 AST, CBS 2026 Components/Irradiation + Integrated Cases.",
+    minutesAllowed: 60,
+    questions: buildIntegratedCapstone(0),
+  },
+  {
+    id: "capstone-integrated-6",
+    discipline: "all",
+    badge: "Integrated Capstone #6 · 4 Disciplines · 60 Qs / 60 min",
+    title: "Integrated CAMLPR Capstone Mock B — All 4 Disciplines",
+    subtitle:
+      "Balanced 15×4 full-bundle dress rehearsal: Endocrinology/TDM/Tox/Markers, Mixing Studies/DIC/HIT/DOACs, Mycobacteriology CL3 & Mycology (Candida auris), Transfusion Reactions & TTISS.",
+    minutesAllowed: 60,
+    questions: buildIntegratedCapstone(1),
+  },
+  {
+    id: "capstone-integrated-7",
+    discipline: "all",
+    badge: "Integrated Capstone #7 · 4 Disciplines · 60 Qs / 60 min",
+    title: "Integrated CAMLPR Capstone Mock C — All 4 Disciplines",
+    subtitle:
+      "Balanced 15×4 high-difficulty exam block: Pancreas/Calcium-PTH/Biotin, Coag & Thrombophilia Traps, STAT Malaria Thick/Thin + SAF O&P + HIV/HBV/HCV Virology, and AIHA/HDFN/Cold-Chain QC.",
+    minutesAllowed: 60,
+    questions: buildIntegratedCapstone(2),
+  },
+  {
+    id: "capstone-integrated-8",
+    discipline: "all",
+    badge: "Integrated Capstone #8 · Grand Finale · 60 Qs / 60 min",
+    title: "Integrated CAMLPR Capstone Mock D — Jan 25 Grand Finale",
+    subtitle:
+      "Final 15×4 Canadian 2026 CAMLPR dress rehearsal: Diabetes/Lipids/MediaLab Urine, WHO 2022 Leukemias/Fluids, MALDI-TOF MisIDs & Real-Time PCR Unidirectional QC, 11-Cell Panels & CSA Z902 MTP.",
+    minutesAllowed: 60,
+    questions: buildIntegratedCapstone(3),
+  },
+];
 
 export const FULL_FIELD_MOCKS: CheckpointMockMeta[] = [
   {

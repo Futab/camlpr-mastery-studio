@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -20,11 +20,16 @@ import { ALL_MODULES, READY_MODULES } from "@/data/modules";
 import { getAllVerifiedQuestions } from "@/data/questions";
 import { getDaysUntilExam } from "@/lib/schedule";
 import { ReadAloudButton } from "@/components/ReadAloudButton";
+import type { DisciplineId } from "@/types/portal";
 
 export default function HomeDashboard() {
   const { state, role } = useProgress();
+  const [discTab, setDiscTab] = useState<DisciplineId | "all">("all");
   const daysLeft = getDaysUntilExam();
   const latestNote = state.coachNotes[0];
+
+  const visibleModules =
+    discTab === "all" ? READY_MODULES : READY_MODULES.filter((m) => m.discipline === discTab);
 
   const allQuestions = getAllVerifiedQuestions();
   const uniqueQuestionsMap = new Map(allQuestions.map((q) => [q.id, q]));
@@ -61,11 +66,11 @@ export default function HomeDashboard() {
               Start 40-Q Diagnostic
             </Link>
             <Link
-              href="/modules/cc-1"
+              href="/commute"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl warm-subtle hover:bg-[#EAE1D2] dark:hover:bg-slate-700 font-semibold text-sm transition-colors"
             >
               <Headphones className="w-4 h-4 text-teal-700" />
-              Play CC-1 Podcast
+              Commute Rapid-Fire Audio
             </Link>
           </div>
         </div>
@@ -110,7 +115,7 @@ export default function HomeDashboard() {
             {state.completedModules.length}
             <span className="text-sm font-medium text-[#57534E]"> / {ALL_MODULES.length}</span>
           </div>
-          <div className="text-[11px] text-[#57534E] mt-0.5">{READY_MODULES.length} live modules (Weeks 1–3)</div>
+          <div className="text-[11px] text-[#57534E] mt-0.5">100% live · All {READY_MODULES.length} modules ready!</div>
         </div>
         <div className="warm-card rounded-2xl p-4">
           <div className="text-xs font-semibold text-[#57534E]">Verified Questions Mastered</div>
@@ -143,24 +148,44 @@ export default function HomeDashboard() {
         </div>
       </section>
 
-      {/* Tonight's Live Launch Pack (All 4 Disciplines Ready!) */}
+      {/* Complete 34-Module Curriculum Live! */}
       <section className="space-y-3">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
             <h2 className="font-serif text-xl font-bold text-[#1F2937] dark:text-[#F3F0EA]">
-              Weeks 1–3 Complete ({READY_MODULES.length} Live Modules) — Listen &amp; Study Now
+              All {READY_MODULES.length} Modules Complete — Full CAMLPR Curriculum Live
             </h2>
             <p className="text-xs text-[#57534E]">
-              Modules 1–6 across all 4 disciplines are live with Full-US-Duo podcasts + Interactive Bench Labs + 4 Checkpoint Mini-Mocks + All 4 Full-Length 60-Q Timed CAMLPR Mocks (#1–#4)!
+              Every module across all 4 disciplines is live with Full-US-Duo podcasts, 68 interactive decision trees, Bench Labs, 3 Rapid-Fire Commute Drills &amp; 8 Full-Length Timed Mocks!
             </p>
           </div>
-          <Link href="/modules" className="text-xs font-bold text-teal-700 hover:underline flex items-center gap-1">
-            All 34 Modules <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setDiscTab("all")}
+              className={`px-3 py-1 rounded-xl text-xs font-bold border transition-colors ${
+                discTab === "all" ? "bg-teal-700 text-white border-teal-700" : "warm-card text-[#57534E]"
+              }`}
+            >
+              All ({READY_MODULES.length})
+            </button>
+            {DISCIPLINE_LIST.map((d) => (
+              <button
+                key={d.id}
+                type="button"
+                onClick={() => setDiscTab(d.id)}
+                className={`px-3 py-1 rounded-xl text-xs font-bold border transition-colors ${
+                  discTab === d.id ? "bg-teal-700 text-white border-teal-700" : "warm-card text-[#57534E]"
+                }`}
+              >
+                {d.shortName} ({d.moduleCount})
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-4">
-          {READY_MODULES.map((mod) => {
+          {visibleModules.map((mod) => {
             const done = state.completedModules.includes(mod.id);
             const disc = DISCIPLINE_LIST.find((d) => d.id === mod.discipline)!;
             const modAnswered = mod.questions.filter((q) => state.answeredQuestions[q.id]).length;
@@ -277,7 +302,25 @@ export default function HomeDashboard() {
       </section>
 
       {/* Bottom Shortcuts */}
-      <section className="grid md:grid-cols-3 gap-4">
+      <section className="grid sm:grid-cols-2 gap-4">
+        <Link
+          href="/commute"
+          className="warm-card rounded-2xl p-5 flex items-center justify-between hover:border-teal-600 transition-colors"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-800 flex items-center justify-center shrink-0">
+              <Headphones className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="font-bold text-sm">Rapid-Fire Commute Audio Packs (3 Drills)</div>
+              <div className="text-xs text-[#57534E]">
+                Canadian SI Math, WHMIS/PHAC/CSA Z902 Safety &amp; Top 25 Exam Traps for phone breaks
+              </div>
+            </div>
+          </div>
+          <ArrowRight className="w-4 h-4 text-teal-700 shrink-0" />
+        </Link>
+
         <Link
           href="/labs"
           className="warm-card rounded-2xl p-5 flex items-center justify-between hover:border-teal-600 transition-colors"
@@ -323,9 +366,9 @@ export default function HomeDashboard() {
               <Award className="w-5 h-5" />
             </div>
             <div>
-              <div className="font-bold text-sm">Full-Length Mocks #1–#4 &amp; Recall Vault</div>
+              <div className="font-bold text-sm">8 Full-Length Mocks &amp; {uniqueQuestionsMap.size}-Q Vault</div>
               <div className="text-xs text-[#57534E]">
-                Histotechnology-free, 60-Q / 60-min No-Backtrack Canadian exam bank
+                4 Field Mocks + 4 Integrated 4-Discipline Capstone Dress Rehearsals (No-Backtrack)
               </div>
             </div>
           </div>

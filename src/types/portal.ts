@@ -78,6 +78,16 @@ export interface AnalogyCard {
     | "nonfermenters-fastidious"
     | "antibody-panel-detective"
     | "crossmatch-massive-tx"
+    | "liver-bilirubin-enzymes"
+    | "endocrine-tdm-tox"
+    | "coag-cascade-highways"
+    | "mixing-study-doacs"
+    | "cbs-components-storage"
+    | "transfusion-reactions-ttiss"
+    | "anaerobes-ast-clsi"
+    | "myco-tb-fungi"
+    | "parasitology-malaria-virology"
+    | "maldi-pcr-workflow"
     | "generic-flow";
   keyTakeaways: string[];
   canadaUpdate2026?: {
@@ -159,6 +169,23 @@ export interface StudyModule {
   cheatSheet: CheatSheetItem[];
   questions: Question[];
   sources: string[];
+}
+
+export interface CommutePack {
+  id: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  focusTags: string[];
+  audioUrl: string;
+  audioDurationSec: number;
+  podcastChapters: PodcastChapter[];
+  podcastTranscript: PodcastTurn[];
+  flashcards: {
+    prompt: string;
+    answer: string;
+    trap?: string;
+  }[];
 }
 
 export interface MockAttempt {
