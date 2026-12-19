@@ -12,8 +12,7 @@ import {
 import { useProgress } from "@/components/ProgressProvider";
 import { DACUM_DOMAINS, DISCIPLINE_LIST, DISCIPLINES } from "@/data/disciplines";
 import { ALL_MODULES, READY_MODULES } from "@/data/modules";
-import { DIAGNOSTIC_QUESTIONS } from "@/data/questions/diagnostic";
-import { RECALL_VAULT_QUESTIONS } from "@/data/questions/recallVault";
+import { getAllVerifiedQuestions } from "@/data/questions";
 import { getDaysUntilExam } from "@/lib/schedule";
 import type { DacumDomainCode, Question } from "@/types/portal";
 
@@ -33,11 +32,7 @@ export default function CoachDashboardPage() {
 
   const allQuestions = useMemo(() => {
     const map = new Map<string, Question>();
-    for (const q of [
-      ...DIAGNOSTIC_QUESTIONS,
-      ...RECALL_VAULT_QUESTIONS,
-      ...READY_MODULES.flatMap((m) => m.questions),
-    ]) {
+    for (const q of getAllVerifiedQuestions()) {
       map.set(q.id, q);
     }
     return map;

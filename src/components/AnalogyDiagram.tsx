@@ -314,6 +314,313 @@ export function AnalogySvg({ type }: { type: AnalogyCard["svgType"] }) {
         </svg>
       );
 
+    case "westgard-lj":
+      return (
+        <svg viewBox="0 0 640 215" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#0F766E">
+            Factory Quality Line — Levey-Jennings Chart: Random Glitch vs. Systematic Drift
+          </text>
+          {/* Left Chart Area */}
+          <rect x="20" y="34" width="380" height="142" rx="10" fill="#FFFDF9" stroke="#CBD5E1" strokeWidth="1.5" />
+          <line x1="56" y1="52" x2="386" y2="52" stroke="#DC2626" strokeWidth="1" strokeDasharray="4 3" />
+          <line x1="56" y1="74" x2="386" y2="74" stroke="#D97706" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="56" y1="104" x2="386" y2="104" stroke="#0F766E" strokeWidth="1.8" />
+          <line x1="56" y1="134" x2="386" y2="134" stroke="#D97706" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="56" y1="156" x2="386" y2="156" stroke="#DC2626" strokeWidth="1" strokeDasharray="4 3" />
+          <text x="28" y="56" fontSize="9.5" fontWeight="700" fill="#DC2626">+3s</text>
+          <text x="28" y="78" fontSize="9.5" fill="#D97706">+2s</text>
+          <text x="28" y="108" fontSize="9.5" fontWeight="700" fill="#0F766E">Mean</text>
+          <text x="28" y="138" fontSize="9.5" fill="#D97706">−2s</text>
+          <text x="28" y="160" fontSize="9.5" fontWeight="700" fill="#DC2626">−3s</text>
+          {/* Points: normal, then 1-3s spike, then shift above mean */}
+          <polyline
+            fill="none"
+            stroke="#475569"
+            strokeWidth="2"
+            points="75,102 105,112 135,96 165,44 195,105 225,70 255,68 285,84 315,82 345,80 375,78"
+          />
+          <circle cx="165" cy="44" r="5.5" fill="#DC2626" />
+          <text x="165" y="38" textAnchor="middle" fontSize="9" fontWeight="800" fill="#DC2626">1-3s (Random!)</text>
+          <circle cx="225" cy="70" r="5" fill="#D97706" />
+          <circle cx="255" cy="68" r="5" fill="#D97706" />
+          <text x="240" y="61" textAnchor="middle" fontSize="9" fontWeight="800" fill="#B45309">2-2s Shift</text>
+          <rect x="276" y="73" width="106" height="19" rx="5" fill="#FEF3C7" fillOpacity="0.8" />
+          <text x="329" y="86" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#92400E">4-1s / 10x Systematic</text>
+
+          {/* Right Legend */}
+          <rect x="412" y="34" width="208" height="142" rx="10" fill="#E6F4F1" stroke="#99D5C9" />
+          <text x="424" y="54" fontSize="11" fontWeight="800" fill="#0F766E">Westgard Multi-Rule Cheat:</text>
+          <text x="424" y="74" fontSize="10" fill="#1F2937">• 1-2s = WARNING only (check!)</text>
+          <text x="424" y="92" fontSize="10" fontWeight="700" fill="#DC2626">• 1-3s / R-4s = RANDOM ERROR</text>
+          <text x="432" y="106" fontSize="9.5" fill="#57534E">(bubbles, pipetting, clot)</text>
+          <text x="424" y="126" fontSize="10" fontWeight="700" fill="#B45309">• 2-2s / 4-1s / 10x = SYSTEMATIC</text>
+          <text x="432" y="140" fontSize="9.5" fill="#57534E">(calibration drift, reagent lot)</text>
+          <text x="424" y="162" fontSize="10" fontWeight="700" fill="#0F766E">Shift = abrupt · Trend = gradual</text>
+
+          <rect x="20" y="184" width="600" height="22" rx="6" fill="#FEF3C7" />
+          <text x="320" y="199" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#92400E">
+            Golden Rule: NEVER release patient results when a rejection rule (1-3s, 2-2s, R-4s, 4-1s, 10x) fails!
+          </text>
+        </svg>
+      );
+
+    case "lab-math-scales":
+      return (
+        <svg viewBox="0 0 640 205" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="23" fontSize="13" fontWeight="700" fill="#0F766E">
+            Kitchen Recipe Scaling — Core Canadian SI Lab Mathematics Formulas
+          </text>
+          {[
+            { x: 20, title: "Molarity (SI)", eq: "Mass (g) = mol/L × MW × L", tip: "Ex: 4 L of 2 mol/L NaCl\n= 2 × 58.4 × 4 = 467.2 g" },
+            { x: 225, title: "Dilutions & C₁V₁=C₂V₂", eq: "DF = Total Vol ÷ Sample Vol", tip: "1 mL serum + 4 mL saline\n= 1:5 dilution (multiply × 5!)" },
+            { x: 430, title: "Beer-Lambert & CV%", eq: "A = 2 − log(%T)\nCV% = (SD ÷ Mean) × 100", tip: "Lower CV% = tighter precision\nAbsorbance ∝ Concentration" },
+          ].map((b) => (
+            <g key={b.title}>
+              <rect x={b.x} y="38" width="190" height="152" rx="12" fill="#FFFDF9" stroke="#0F766E" strokeWidth="1.8" />
+              <rect x={b.x} y="38" width="190" height="28" rx="12" fill="#E6F4F1" />
+              <text x={b.x + 95} y="57" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#0F766E">
+                {b.title}
+              </text>
+              {b.eq.split("\n").map((l, i) => (
+                <text key={i} x={b.x + 95} y={88 + i * 16} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#1F2937">
+                  {l}
+                </text>
+              ))}
+              <rect x={b.x + 10} y="118" width="170" height="60" rx="8" fill="#FAF7F2" stroke="#E6DDD0" />
+              {b.tip.split("\n").map((l, i) => (
+                <text key={i} x={b.x + 95} y={142 + i * 16} textAnchor="middle" fontSize="10" fill="#57534E">
+                  {l}
+                </text>
+              ))}
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "smear-stains":
+      return (
+        <svg viewBox="0 0 640 205" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="23" fontSize="13" fontWeight="700" fill="#B45309">
+            Paintbrush &amp; Watercolour Analogy — Wedge Smear Sweet Spot &amp; Wright-Giemsa pH Balance
+          </text>
+          {/* Slide illustration */}
+          <rect x="24" y="40" width="320" height="84" rx="8" fill="#FFFDF9" stroke="#B45309" strokeWidth="2" />
+          <rect x="24" y="40" width="56" height="84" rx="6" fill="#F3EDE2" stroke="#D6CBB8" />
+          <text x="52" y="86" textAnchor="middle" fontSize="10" fontWeight="700" fill="#57534E">Label</text>
+          <path d="M 95 54 Q 210 52 315 82 Q 210 112 95 110 Z" fill="#FECACA" fillOpacity="0.6" stroke="#DC2626" strokeWidth="1.2" />
+          <rect x="228" y="48" width="54" height="68" rx="6" fill="#10B981" fillOpacity="0.18" stroke="#059669" strokeWidth="2" strokeDasharray="4 2" />
+          <text x="255" y="80" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#065F46">SWEET</text>
+          <text x="255" y="93" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#065F46">SPOT</text>
+          <text x="150" y="138" textAnchor="middle" fontSize="10" fill="#57534E">Too thick (rouleaux)</text>
+          <text x="255" y="138" textAnchor="middle" fontSize="10" fontWeight="700" fill="#065F46">Monolayer (RBCs barely touch)</text>
+
+          {/* Right pH balance box */}
+          <rect x="364" y="40" width="256" height="106" rx="12" fill="#FFFDF9" stroke="#D97706" strokeWidth="1.8" />
+          <text x="492" y="60" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#B45309">Wright-Giemsa Buffer (pH 6.4–6.8)</text>
+          <rect x="378" y="70" width="228" height="28" rx="6" fill="#FEE2E2" />
+          <text x="492" y="88" textAnchor="middle" fontSize="10" fontWeight="700" fill="#991B1B">Too PINK / Pale → Buffer too ACIDIC (&lt;6.4) or over-washed</text>
+          <rect x="378" y="106" width="228" height="28" rx="6" fill="#DBEAFE" />
+          <text x="492" y="124" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1E40AF">Too BLUE / Dark → Buffer too ALKALINE (&gt;6.8) or thick smear</text>
+
+          <rect x="20" y="160" width="600" height="32" rx="8" fill="#FEF3C7" />
+          <text x="320" y="180" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#92400E">
+            Polycythemia (thick blood) → LOWER spreader angle (&lt;30°) · Severe Anemia (thin) → RAISE spreader angle (&gt;40°)
+          </text>
+        </svg>
+      );
+
+    case "rbc-inclusions-histograms":
+      return (
+        <svg viewBox="0 0 640 205" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="23" fontSize="13" fontWeight="700" fill="#B45309">
+            Quality-Control Inclusions — Know What Each Dot Inside an RBC Is Made Of!
+          </text>
+          {[
+            { x: 20, name: "Howell-Jolly", made: "Nuclear DNA", stain: "Wright (round dark purple)", dx: "Post-splenectomy / Megaloblastic" },
+            { x: 172, name: "Basophilic Stippling", made: "Precipitated RNA", stain: "Wright (fine/coarse blue dots)", dx: "Lead poisoning / Thalassemia" },
+            { x: 324, name: "Pappenheimer", made: "Iron (Siderotic)", stain: "Prussian Blue confirms!", dx: "Sideroblastic anemia / MDS" },
+            { x: 476, name: "Heinz Bodies", made: "Denatured Hb", stain: "Supravital ONLY (NOT Wright!)", dx: "G6PD deficiency → Bite cells" },
+          ].map((inc) => (
+            <g key={inc.name}>
+              <rect x={inc.x} y="38" width="144" height="152" rx="10" fill="#FFFDF9" stroke="#D97706" strokeWidth="1.8" />
+              <circle cx={inc.x + 72} cy="72" r="22" fill="#FECACA" stroke="#DC2626" strokeWidth="2" />
+              {inc.name === "Howell-Jolly" && <circle cx={inc.x + 81} cy="67" r="5" fill="#4C1D95" />}
+              {inc.name === "Basophilic Stippling" && (
+                <>
+                  <circle cx={inc.x + 64} cy="66" r="2" fill="#1D4ED8" />
+                  <circle cx={inc.x + 76} cy="64" r="2" fill="#1D4ED8" />
+                  <circle cx={inc.x + 69} cy="78" r="2" fill="#1D4ED8" />
+                  <circle cx={inc.x + 82} cy="75" r="2" fill="#1D4ED8" />
+                </>
+              )}
+              {inc.name === "Pappenheimer" && (
+                <>
+                  <circle cx={inc.x + 82} cy="64" r="2.2" fill="#1E3A8A" />
+                  <circle cx={inc.x + 85} cy="68" r="2.2" fill="#1E3A8A" />
+                  <circle cx={inc.x + 80} cy="70" r="2.2" fill="#1E3A8A" />
+                </>
+              )}
+              {inc.name === "Heinz Bodies" && <circle cx={inc.x + 90} cy="72" r="5.5" fill="#0F766E" />}
+              <text x={inc.x + 72} y="110" textAnchor="middle" fontSize="11" fontWeight="800" fill="#1F2937">{inc.name}</text>
+              <text x={inc.x + 72} y="126" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#B45309">{inc.made}</text>
+              <text x={inc.x + 72} y="144" textAnchor="middle" fontSize="8.8" fill="#57534E">{inc.stain}</text>
+              <rect x={inc.x + 6} y="154" width="132" height="28" rx="6" fill="#FEF3C7" />
+              <text x={inc.x + 72} y="172" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#92400E">{inc.dx}</text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "gram-stain-wall":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="23" fontSize="13" fontWeight="700" fill="#4338CA">
+            Brick Wall vs. Thin Fence — Gram Stain Chemistry (MI905 Core) &amp; Decolorizer Traps
+          </text>
+          {/* Left: Gram Positive */}
+          <rect x="20" y="38" width="290" height="122" rx="12" fill="#FFFDF9" stroke="#6D28D9" strokeWidth="2.2" />
+          <text x="165" y="58" textAnchor="middle" fontSize="12" fontWeight="800" fill="#6D28D9">
+            Gram-POSITIVE = Thick Brick Wall (Purple)
+          </text>
+          <rect x="44" y="68" width="242" height="30" rx="6" fill="#DDD6FE" stroke="#6D28D9" strokeWidth="2" />
+          <text x="165" y="87" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#4C1D95">
+            Thick Peptidoglycan + Teichoic Acids
+          </text>
+          <text x="165" y="116" textAnchor="middle" fontSize="10" fill="#1F2937">Alcohol shrinks pores → TRAPS CV-Iodine complex!</text>
+          <text x="165" y="133" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#9F1239">
+            Trap: Over-decolorize or old culture (&gt;24h) → looks PINK!
+          </text>
+
+          {/* Right: Gram Negative */}
+          <rect x="330" y="38" width="290" height="122" rx="12" fill="#FFFDF9" stroke="#BE123C" strokeWidth="2.2" />
+          <text x="475" y="58" textAnchor="middle" fontSize="12" fontWeight="800" fill="#BE123C">
+            Gram-NEGATIVE = Lipid Outer Fence (Pink/Red)
+          </text>
+          <rect x="354" y="68" width="242" height="14" rx="4" fill="#FECDD3" stroke="#BE123C" />
+          <text x="475" y="79" textAnchor="middle" fontSize="9" fontWeight="700" fill="#881337">Outer LPS Lipid Membrane (dissolves in alcohol!)</text>
+          <rect x="354" y="86" width="242" height="12" rx="3" fill="#F3EDE2" stroke="#94A3B8" />
+          <text x="475" y="95" textAnchor="middle" fontSize="8.5" fill="#57534E">Thin Peptidoglycan</text>
+          <text x="475" y="116" textAnchor="middle" fontSize="10" fill="#1F2937">CV-I washes out → Counterstained PINK by Safranin!</text>
+          <text x="475" y="133" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#6D28D9">
+            Trap: Under-decolorize or thick smear → looks PURPLE!
+          </text>
+
+          <rect x="20" y="170" width="600" height="28" rx="7" fill="#E0E7FF" />
+          <text x="320" y="188" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#312E81">
+            Order (1 min · 1 min · 5–10 sec · 1 min): Crystal Violet → Gram&rsquo;s Iodine (Mordant) → Acetone-Alcohol → Safranin
+          </text>
+        </svg>
+      );
+
+    case "culture-media-buffet":
+      return (
+        <svg viewBox="0 0 640 205" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="23" fontSize="13" fontWeight="700" fill="#4338CA">
+            Restaurant Buffet &amp; Bouncer Analogy — Enriched, Selective, Differential &amp; Anaerobic Media
+          </text>
+          {[
+            { x: 20, title: "Enriched Buffet", bg: "#FEE2E2", col: "#991B1B", med: "SBA (5% Sheep Blood)\nCHOC (Factor X + V)", role: "SBA shows α/β/γ hemolysis\nCHOC feeds Haemophilus/Neisseria" },
+            { x: 225, title: "Bouncer + Colour Code", bg: "#FCE7F3", col: "#9D174D", med: "MAC (Bile/CV → GN only)\nCNA / PEA (→ GP only)", role: "MAC: Pink = Lactose Ferm\nClear = Non-Lactose Ferm" },
+            { x: 430, title: "Oxygen-Zone Hotel", bg: "#E0E7FF", col: "#312E81", med: "Thioglycollate Broth\nBBE / KVLB / Brucella", role: "Top = Aerobes · Bottom = Anaerobes\nBoil & cool Thio if pink &gt;30%!" },
+          ].map((m) => (
+            <g key={m.title}>
+              <rect x={m.x} y="38" width="190" height="152" rx="12" fill="#FFFDF9" stroke={m.col} strokeWidth="1.8" />
+              <rect x={m.x} y="38" width="190" height="28" rx="12" fill={m.bg} />
+              <text x={m.x + 95} y="57" textAnchor="middle" fontSize="11" fontWeight="800" fill={m.col}>{m.title}</text>
+              {m.med.split("\n").map((l, i) => (
+                <text key={i} x={m.x + 95} y={88 + i * 16} textAnchor="middle" fontSize="10" fontWeight="700" fill="#1F2937">{l}</text>
+              ))}
+              <rect x={m.x + 10} y="118" width="170" height="60" rx="8" fill="#FAF7F2" stroke="#E6DDD0" />
+              {m.role.split("\n").map((l, i) => (
+                <text key={i} x={m.x + 95} y={142 + i * 16} textAnchor="middle" fontSize="9.5" fill="#57534E">{l}</text>
+              ))}
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "abo-hh-sugars":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="23" fontSize="13" fontWeight="700" fill="#9F1239">
+            Birthday Cake Frosting Analogy — Hh Precursor (Fucose) Must Exist Before A or B Toppings!
+          </text>
+          {/* Step 1: Bare Cake */}
+          <rect x="20" y="44" width="132" height="108" rx="10" fill="#FFFDF9" stroke="#64748B" strokeWidth="1.8" />
+          <text x="86" y="65" textAnchor="middle" fontSize="11" fontWeight="800" fill="#334155">Bombay (hh)</text>
+          <text x="86" y="84" textAnchor="middle" fontSize="9.5" fill="#57534E">Bare Type 2 Chain</text>
+          <text x="86" y="102" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#9F1239">NO H Frosting!</text>
+          <text x="86" y="122" textAnchor="middle" fontSize="9" fill="#1F2937">Makes potent Anti-H</text>
+          <text x="86" y="136" textAnchor="middle" fontSize="9" fontWeight="700" fill="#9F1239">Needs Oh blood ONLY</text>
+
+          <path d="M 156 98 L 182 98" stroke="#0F766E" strokeWidth="2.5" />
+
+          {/* Step 2: H Antigen (Group O) */}
+          <rect x="186" y="44" width="146" height="108" rx="10" fill="#E6F4F1" stroke="#0F766E" strokeWidth="2" />
+          <text x="259" y="65" textAnchor="middle" fontSize="11" fontWeight="800" fill="#0F766E">H Antigen (Group O)</text>
+          <text x="259" y="84" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1F2937">+ L-Fucose (FUT1/H)</text>
+          <text x="259" y="104" textAnchor="middle" fontSize="9.5" fill="#57534E">Base Frosting Complete!</text>
+          <text x="259" y="124" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0F766E">Most H antigen: O &gt; A₂</text>
+          <text x="259" y="138" textAnchor="middle" fontSize="9" fill="#57534E">&gt; B &gt; A₂B &gt; A₁ &gt; A₁B</text>
+
+          <path d="M 336 74 L 366 64" stroke="#B45309" strokeWidth="2.5" />
+          <path d="M 336 122 L 366 132" stroke="#4338CA" strokeWidth="2.5" />
+
+          {/* Step 3A: Group A */}
+          <rect x="370" y="38" width="250" height="54" rx="10" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.8" />
+          <text x="495" y="59" textAnchor="middle" fontSize="11" fontWeight="800" fill="#92400E">
+            Group A: + N-Acetylgalactosamine (GalNAc)
+          </text>
+          <text x="495" y="77" textAnchor="middle" fontSize="9.5" fill="#1F2937">
+            A₁ vs A₂ checked with Dolichos biflorus lectin (Anti-A₁)
+          </text>
+
+          {/* Step 3B: Group B */}
+          <rect x="370" y="102" width="250" height="54" rx="10" fill="#EEF2FF" stroke="#4338CA" strokeWidth="1.8" />
+          <text x="495" y="123" textAnchor="middle" fontSize="11" fontWeight="800" fill="#312E81">
+            Group B: + D-Galactose (Gal)
+          </text>
+          <text x="495" y="141" textAnchor="middle" fontSize="9.5" fill="#1F2937">
+            A &amp; B genes are co-dominant → AB puts BOTH toppings on H!
+          </text>
+
+          <rect x="20" y="168" width="600" height="28" rx="7" fill="#FDECEF" />
+          <text x="320" y="186" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#9F1239">
+            Bombay Exam Signature: Forward looks like O (0 with anti-A/B), Reverse reacts 4+ with A₁, B, AND O screening cells!
+          </text>
+        </svg>
+      );
+
+    case "abo-discrepancy-passport":
+      return (
+        <svg viewBox="0 0 640 205" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="23" fontSize="13" fontWeight="700" fill="#9F1239">
+            Airport Passport (Forward RBC) vs. Boarding Pass (Reverse Plasma) — 4 Discrepancy Groups
+          </text>
+          {[
+            { x: 20, g: "Group I", sub: "Weak/Missing REVERSE", cause: "Newborns (<4–6 mo)\nElderly · Immunodefic.", fix: "Incubate 15–30 min RT\nor 4°C + autocontrol" },
+            { x: 172, g: "Group II", sub: "Weak/Missing FORWARD", cause: "A/B Subgroups · Leukemia\nAcquired B (E. coli O86)", fix: "Incubate RT/4°C · Acidify\nanti-B · Adsorption/Elution" },
+            { x: 324, g: "Group III", sub: "Protein / Rouleaux", cause: "Multiple Myeloma\nWaldenström · Wharton Jelly", fix: "Wash RBCs + SALINE\nREPLACEMENT (disperses!)" },
+            { x: 476, g: "Group IV", sub: "Extra Reactions (Misc)", cause: "Cold AutoAb (Anti-I)\nAnti-A₁ in A₂ · AlloAb", fix: "Prewarm 37°C · Test A₂\ncells · Run Ab Panel!" },
+          ].map((c) => (
+            <g key={c.g}>
+              <rect x={c.x} y="38" width="144" height="152" rx="10" fill="#FFFDF9" stroke="#9F1239" strokeWidth="1.8" />
+              <rect x={c.x} y="38" width="144" height="32" rx="10" fill="#FDECEF" />
+              <text x={c.x + 72} y="53" textAnchor="middle" fontSize="11" fontWeight="800" fill="#9F1239">{c.g}</text>
+              <text x={c.x + 72} y="65" textAnchor="middle" fontSize="8.8" fontWeight="700" fill="#881337">{c.sub}</text>
+              <text x={c.x + 10} y="88" fontSize="9.5" fontWeight="700" fill="#1F2937">Classic Causes:</text>
+              {c.cause.split("\n").map((l, i) => (
+                <text key={i} x={c.x + 10} y={102 + i * 13} fontSize="8.8" fill="#57534E">{l}</text>
+              ))}
+              <text x={c.x + 10} y="138" fontSize="9.5" fontWeight="700" fill="#0F766E">Bench Fix:</text>
+              {c.fix.split("\n").map((l, i) => (
+                <text key={i} x={c.x + 10} y={152 + i * 13} fontSize="8.8" fill="#1F2937">{l}</text>
+              ))}
+            </g>
+          ))}
+        </svg>
+      );
+
     default:
       return null;
   }

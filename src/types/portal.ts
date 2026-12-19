@@ -54,6 +54,14 @@ export interface AnalogyCard {
     | "biosafety-levels"
     | "igg-igm-bridge"
     | "ahg-coombs"
+    | "westgard-lj"
+    | "lab-math-scales"
+    | "smear-stains"
+    | "rbc-inclusions-histograms"
+    | "gram-stain-wall"
+    | "culture-media-buffet"
+    | "abo-hh-sugars"
+    | "abo-discrepancy-passport"
     | "generic-flow";
   keyTakeaways: string[];
   canadaUpdate2026?: {

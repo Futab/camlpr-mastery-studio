@@ -16,8 +16,7 @@ import {
 import { useProgress } from "@/components/ProgressProvider";
 import { DISCIPLINE_LIST } from "@/data/disciplines";
 import { ALL_MODULES, READY_MODULES } from "@/data/modules";
-import { DIAGNOSTIC_QUESTIONS } from "@/data/questions/diagnostic";
-import { RECALL_VAULT_QUESTIONS } from "@/data/questions/recallVault";
+import { getAllVerifiedQuestions } from "@/data/questions";
 import { getDaysUntilExam } from "@/lib/schedule";
 import { ReadAloudButton } from "@/components/ReadAloudButton";
 
@@ -26,12 +25,7 @@ export default function HomeDashboard() {
   const daysLeft = getDaysUntilExam();
   const latestNote = state.coachNotes[0];
 
-  const allQuestions = [
-    ...READY_MODULES.flatMap((m) => m.questions),
-    ...DIAGNOSTIC_QUESTIONS,
-    ...RECALL_VAULT_QUESTIONS,
-  ];
-
+  const allQuestions = getAllVerifiedQuestions();
   const uniqueQuestionsMap = new Map(allQuestions.map((q) => [q.id, q]));
   const flaggedCount = Object.values(state.answeredQuestions).filter((a) => a.flagged || !a.correct).length;
   const totalAnswered = Object.keys(state.answeredQuestions).length;
@@ -115,7 +109,7 @@ export default function HomeDashboard() {
             {state.completedModules.length}
             <span className="text-sm font-medium text-[#57534E]"> / {ALL_MODULES.length}</span>
           </div>
-          <div className="text-[11px] text-[#57534E] mt-0.5">{READY_MODULES.length} launch modules ready today</div>
+          <div className="text-[11px] text-[#57534E] mt-0.5">{READY_MODULES.length} Week 1 modules live</div>
         </div>
         <div className="warm-card rounded-2xl p-4">
           <div className="text-xs font-semibold text-[#57534E]">Verified Questions Mastered</div>
@@ -153,10 +147,10 @@ export default function HomeDashboard() {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="font-serif text-xl font-bold text-[#1F2937] dark:text-[#F3F0EA]">
-              Phase 1 Live Modules — Ready to Listen &amp; Study Today
+              Week 1 Complete Pack ({READY_MODULES.length} Live Modules) — Listen &amp; Study Now
             </h2>
             <p className="text-xs text-[#57534E]">
-              Daily Rotation Pair A: <strong>CC-1 + HM-1</strong> · Pair B: <strong>MB-1 + TM-1</strong> (each includes a full US two-host MP3 podcast, analogy diagrams, decision tree &amp; mastery quiz)
+              Modules 1 &amp; 2 across all 4 disciplines are live — rotate <strong>Chem + Heme</strong> and <strong>Micro + Transfusion</strong> nightly, then take the four 50-Q Checkpoint Mini-Mocks on the weekend!
             </p>
           </div>
           <Link href="/modules" className="text-xs font-bold text-teal-700 hover:underline flex items-center gap-1">

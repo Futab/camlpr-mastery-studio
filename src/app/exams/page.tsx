@@ -5,15 +5,15 @@ import { useSearchParams } from "next/navigation";
 import {
   Award,
   ClipboardCheck,
+  Clock,
   Flag,
   Lock,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { DIAGNOSTIC_QUESTIONS } from "@/data/questions/diagnostic";
-import { RECALL_VAULT_QUESTIONS } from "@/data/questions/recallVault";
-import { READY_MODULES } from "@/data/modules";
-import { DISCIPLINE_LIST } from "@/data/disciplines";
+import { DISCIPLINE_CHECKPOINT_MOCKS, getAllVerifiedQuestions } from "@/data/questions";
+import { DISCIPLINE_LIST, DISCIPLINES } from "@/data/disciplines";
 import type { DisciplineId, Question } from "@/types/portal";
 import { ExamSimulator } from "@/components/ExamSimulator";
 import { useProgress } from "@/components/ProgressProvider";
@@ -24,17 +24,7 @@ function ExamCenterContent() {
   const initialTab = searchParams.get("tab");
   const { state } = useProgress();
 
-  const allBank = useMemo(() => {
-    const map = new Map<string, Question>();
-    for (const q of [
-      ...DIAGNOSTIC_QUESTIONS,
-      ...RECALL_VAULT_QUESTIONS,
-      ...READY_MODULES.flatMap((m) => m.questions),
-    ]) {
-      map.set(q.id, q);
-    }
-    return Array.from(map.values());
-  }, []);
+  const allBank = useMemo(() => getAllVerifiedQuestions(), []);
 
   const errorVaultQuestions = useMemo(() => {
     return allBank.filter((q) => {
@@ -57,6 +47,16 @@ function ExamCenterContent() {
         questions: DIAGNOSTIC_QUESTIONS,
         defaultMode: "timed",
         minutesAllowed: 45,
+      };
+    }
+    const matchedCheckpoint = DISCIPLINE_CHECKPOINT_MOCKS.find((c) => c.id === initialStart);
+    if (matchedCheckpoint) {
+      return {
+        mockId: matchedCheckpoint.id,
+        title: matchedCheckpoint.title,
+        questions: matchedCheckpoint.questions,
+        defaultMode: "camlpr-strict",
+        minutesAllowed: matchedCheckpoint.minutesAllowed,
       };
     }
     if (initialTab === "errors" && errorVaultQuestions.length > 0) {
@@ -107,13 +107,12 @@ function ExamCenterContent() {
           CAMLPR Exam &amp; Mock Center
         </h1>
         <p className="text-sm text-[#57534E] dark:text-slate-300 mt-1">
-          Every question is Histotechnology-free, verified against your textbooks &amp; 2025 DACUMs, converted to Canadian SI units, and backed by everyday-life analogies.
+          <strong>{allBank.length} verified Canadian SI questions</strong> — Histotechnology-free, mapped to all 8 Feb 2025 CAMLPR DACUM domains, with everyday-life analogies &amp; authentic Prometric No-Backtrack testing.
         </p>
       </div>
 
-      {/* Featured Cards */}
+      {/* Top Row: Diagnostic + Authentic Sim + Error Vault */}
       <div className="grid md:grid-cols-3 gap-4">
-        {/* 40-Q Diagnostic */}
         <div className="warm-card rounded-2xl p-5 flex flex-col justify-between gap-4 border-2 border-teal-600/40">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">
@@ -141,15 +140,14 @@ function ExamCenterContent() {
           </button>
         </div>
 
-        {/* Authentic Prometric No-Backtrack Mode */}
         <div className="warm-card rounded-2xl p-5 flex flex-col justify-between gap-4">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200">
               <Lock className="w-3.5 h-3.5" /> Real Prometric Rules
             </span>
-            <h2 className="font-serif text-lg font-bold">Authentic CAMLPR No-Backtrack Sim</h2>
+            <h2 className="font-serif text-lg font-bold">Authentic 60-Q CAMLPR No-Backtrack</h2>
             <p className="text-xs text-[#57534E] leading-relaxed">
-              Simulates the real Jan 25 CAMLPR test interface: 1 minute per question, one question at a time, NO returning to previous items once submitted.
+              Simulates the real Jan 25 CAMLPR test interface: 60 minutes, one question at a time, NO returning to previous items once submitted.
             </p>
           </div>
           <button
@@ -161,7 +159,6 @@ function ExamCenterContent() {
           </button>
         </div>
 
-        {/* Error Vault */}
         <div className="warm-card rounded-2xl p-5 flex flex-col justify-between gap-4">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200">
@@ -194,15 +191,107 @@ function ExamCenterContent() {
         </div>
       </div>
 
+      {/* Phase 2 NEW: 4 Discipline Checkpoint Mini-Mocks (50 Qs each) */}
+      <div className="space-y-3">
+        <div>
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-400">
+            <Award className="w-4 h-4" /> Phase 2 Live · Weekend Checkpoint Suite
+          </span>
+          <h2 className="font-serif text-2xl font-bold text-[#1F2937] dark:text-[#F3F0EA]">
+            4 Discipline Checkpoint Mini-Mocks (50 Questions Each)
+          </h2>
+          <p className="text-xs text-[#57534E]">
+            Complete Modules 1 &amp; 2 in each discipline, then test your true exam readiness in Timed Review or Authentic CAMLPR No-Backtrack Mode (50 Qs / 50 min).
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-4">
+          {DISCIPLINE_CHECKPOINT_MOCKS.map((cp) => {
+            const disc = DISCIPLINES[cp.discipline];
+            const best = state.mockAttempts
+              .filter((a) => a.mockId === cp.id)
+              .sort((a, b) => b.percent - a.percent)[0];
+            return (
+              <div
+                key={cp.id}
+                className="warm-card rounded-2xl p-5 flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className="px-2.5 py-0.5 rounded-full text-xs font-bold border"
+                      style={{
+                        backgroundColor: disc.softBg,
+                        color: disc.color,
+                        borderColor: disc.borderColor,
+                      }}
+                    >
+                      {disc.name} · {cp.questions.length} Qs
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#57534E]">
+                      <Clock className="w-3.5 h-3.5" /> {cp.minutesAllowed} min
+                      {best && (
+                        <span className="ml-1.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold">
+                          Best: {best.percent}%
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-lg font-bold text-[#1F2937] dark:text-[#F3F0EA]">
+                    {cp.title}
+                  </h3>
+                  <p className="text-xs text-[#57534E] dark:text-slate-300 leading-relaxed">
+                    {cp.subtitle}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2 pt-2 border-t border-[#E6DDD0] dark:border-slate-800">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveSession({
+                        mockId: cp.id,
+                        title: cp.title,
+                        questions: cp.questions,
+                        defaultMode: "camlpr-strict",
+                        minutesAllowed: cp.minutesAllowed,
+                      })
+                    }
+                    className="flex-1 py-2 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                  >
+                    <Lock className="w-3.5 h-3.5" /> No-Backtrack Sim
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveSession({
+                        mockId: cp.id,
+                        title: cp.title,
+                        questions: cp.questions,
+                        defaultMode: "tutor",
+                        minutesAllowed: cp.minutesAllowed,
+                      })
+                    }
+                    className="py-2 px-3.5 rounded-xl warm-subtle hover:bg-[#EAE1D2] text-xs font-bold"
+                  >
+                    Tutor Mode
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Verified Canadian Recall Vault */}
       <div className="warm-card rounded-2xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-700">
               <ShieldCheck className="w-4 h-4" />
-              OCR + Verified Canadian Recall Vault ({allBank.length} Live Questions in Phase 1)
+              OCR + Verified Canadian Question Bank ({allBank.length} Live Questions)
             </div>
-            <h2 className="font-serif text-xl font-bold mt-0.5">Drill by Discipline</h2>
+            <h2 className="font-serif text-xl font-bold mt-0.5">Custom Discipline Drill</h2>
           </div>
           <div className="flex flex-wrap gap-1.5">
             <button
@@ -260,7 +349,7 @@ function ExamCenterContent() {
             Completed Mock Exam History
           </div>
           <div className="divide-y divide-[#E6DDD0] dark:divide-slate-800">
-            {state.mockAttempts.slice(0, 10).map((att) => (
+            {state.mockAttempts.slice(0, 12).map((att) => (
               <div key={att.id} className="py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
                 <div>
                   <div className="font-semibold">{att.mockTitle}</div>
