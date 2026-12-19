@@ -77,14 +77,17 @@ export async function savePortalState(state: PortalState): Promise<PortalState> 
   const payload = JSON.stringify(stamped);
   const redis = getRedisConfig();
   if (redis) {
-    await fetch(`${redis.url}/set/${STATE_KEY}`, {
+    const res = await fetch(redis.url, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${redis.token}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify([payload]),
+      body: JSON.stringify(["SET", STATE_KEY, payload]),
     });
+    if (!res.ok) {
+      throw new Error(`Upstash SET failed with status ${res.status}`);
+    }
     return stamped;
   }
 
