@@ -271,12 +271,13 @@ export function LabMathWestgardSandbox() {
             />
             {wg.pointsSD.map((sd, i) => {
               const cx = 82 + i * 56;
-              const cy = Math.max(12, Math.min(190, 102 - sd * 26));
+              const cy = Math.max(16, Math.min(186, 102 - sd * 26));
               const hot = Math.abs(sd) >= 2;
+              const labelY = sd < 0 && sd > -2.5 ? cy + 15 : sd >= 2.7 ? cy + 15 : cy - 9;
               return (
                 <g key={i}>
                   <circle cx={cx} cy={cy} r="5.5" fill={hot ? "#DC2626" : "#0F766E"} stroke="#FFFDF9" strokeWidth="1.5" />
-                  <text x={cx} y={cy - 9} textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#57534E">
+                  <text x={cx} y={labelY} textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#57534E">
                     {sd > 0 ? `+${sd}` : sd}s
                   </text>
                 </g>

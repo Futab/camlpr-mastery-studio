@@ -42,6 +42,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [daysLeft, setDaysLeft] = useState(37);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  useEffect(() => {
     setDaysLeft(getDaysUntilExam());
     const savedTheme = localStorage.getItem("camlpr_theme");
     if (savedTheme === "dark") {
@@ -142,17 +146,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col pb-20 md:pb-8">
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-30 backdrop-blur-md bg-[#FAF7F2]/92 dark:bg-[#131820]/92 border-b border-[#E6DDD0] dark:border-slate-800">
-        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-teal-700 text-[#FAF7F2] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2 lg:gap-3">
+          <Link href="/" className="flex items-center gap-2 shrink-0 group">
+            <div className="w-9 h-9 rounded-xl bg-teal-700 text-[#FAF7F2] flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
               <FlaskConical className="w-5 h-5" />
             </div>
-            <div className="leading-tight">
-              <div className="font-serif font-bold text-base text-[#1F2937] dark:text-[#F3F0EA]">
+            <div className="leading-tight whitespace-nowrap">
+              <div className="font-serif font-bold text-sm lg:text-base text-[#1F2937] dark:text-[#F3F0EA] whitespace-nowrap">
                 CAMLPR Studio
               </div>
-              <div className="text-[11px] text-[#57534E] dark:text-slate-400 hidden sm:block">
-                Core Lab &amp; Microbiology · Canada 2026
+              <div className="text-[11px] text-[#57534E] dark:text-slate-400 hidden xl:block whitespace-nowrap">
+                Core Lab &amp; Micro · Canada 2026
               </div>
             </div>
           </Link>
@@ -166,7 +170,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs lg:text-sm font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-xl text-xs lg:text-[13px] font-medium whitespace-nowrap transition-colors ${
                     active
                       ? "bg-teal-700 text-white shadow-sm"
                       : "text-[#57534E] dark:text-slate-300 hover:bg-[#F3EDE2] dark:hover:bg-slate-800"
@@ -180,7 +184,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {role === "coach" && (
               <Link
                 href="/coach"
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs lg:text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-xl text-xs lg:text-[13px] font-medium whitespace-nowrap transition-colors ${
                   pathname.startsWith("/coach")
                     ? "bg-amber-700 text-white shadow-sm"
                     : "text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100"

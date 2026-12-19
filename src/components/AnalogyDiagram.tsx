@@ -1203,24 +1203,24 @@ export function AnalogySvg({ type }: { type: AnalogyCard["svgType"] }) {
     case "mixing-study-doacs":
       return (
         <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
-          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#B45309">
+          <text x="20" y="22" fontSize="12.5" fontWeight="700" fill="#B45309">
             1:1 Mixing Study Detective Tree — Factor Deficiency vs. Inhibitors, DIC, HIT &amp; 2026 DOACs
           </text>
           {[
-            { x: 20, col: "#0F766E", bg: "#E6F4F1", title: "1:1 Mix CORRECTS", l1: "Immediate: Normal", l2: "Incubated (2h 37°C): Normal", l3: "= FACTOR DEFICIENCY!", l4: "Only 30–50% factor needed!" },
-            { x: 172, col: "#B45309", bg: "#FEF3C7", title: "Corrects → PROLONGS", l1: "Immediate: Normal", l2: "Incubated 2h 37°C: PROLONGED", l3: "= Factor VIII Inhibitor!", l4: "Time & Temp-Dependent IgG!" },
-            { x: 324, col: "#9F1239", bg: "#FDECEF", title: "NO Correction (Immed)", l1: "Immediate: STILL PROLONGED", l2: "Confirm: dRVVT + PL Neutraliz.", l3: "= Lupus Anticoagulant!", l4: "Paradox: Causes THROMBOSIS!" },
-            { x: 476, col: "#4338CA", bg: "#E0E7FF", title: "DIC · HIT · 2026 DOACs", l1: "DIC: ↑PT/aPTT/D-Dimer ↓PLT/Fib", l2: "HIT: >50% PLT drop 5–10d (4Ts)", l3: "DOACs (Apix/Riva/Dabig):", l4: "False (+) LA & altered PT/aPTT!" },
+            { x: 16, col: "#0F766E", bg: "#E6F4F1", title: "1:1 Mix CORRECTS", l1: "Immediate: Normal", l2: "2h 37°C: Stays Normal", l3: "FACTOR DEFICIENCY", l4: "30–50% factor corrects!" },
+            { x: 170, col: "#B45309", bg: "#FEF3C7", title: "Corrects → PROLONGS", l1: "Immediate: Normal", l2: "2h 37°C: PROLONGED", l3: "Factor VIII Inhibitor", l4: "Time & Temp-Dep. IgG" },
+            { x: 324, col: "#9F1239", bg: "#FDECEF", title: "NO Correction (Immed)", l1: "Immed: Still Prolonged", l2: "Confirm: dRVVT + High PL", l3: "Lupus Anticoagulant", l4: "Paradox: THROMBOSIS!" },
+            { x: 478, col: "#4338CA", bg: "#E0E7FF", title: "DIC · HIT · DOACs", l1: "DIC: ↑PT/aPTT/DD ↓PLT", l2: "HIT: >50% PLT drop (4Ts)", l3: "DOACs (Riva/Apix/Dabig)", l4: "False (+) LA & ↓Factors" },
           ].map((c) => (
             <g key={c.title}>
-              <rect x={c.x} y="36" width="144" height="158" rx="10" fill="#FFFDF9" stroke={c.col} strokeWidth="1.8" />
-              <rect x={c.x} y="36" width="144" height="28" rx="10" fill={c.bg} />
-              <text x={c.x + 72} y="54" textAnchor="middle" fontSize="9.8" fontWeight="800" fill={c.col}>{c.title}</text>
-              <text x={c.x + 72} y="82" textAnchor="middle" fontSize="8.9" fill="#1F2937">{c.l1}</text>
-              <text x={c.x + 72} y="102" textAnchor="middle" fontSize="8.9" fill="#1F2937">{c.l2}</text>
-              <text x={c.x + 72} y="126" textAnchor="middle" fontSize="9.3" fontWeight="800" fill={c.col}>{c.l3}</text>
-              <rect x={c.x + 6} y="142" width="132" height="42" rx="7" fill={c.bg} fillOpacity="0.65" />
-              <text x={c.x + 72} y="166" textAnchor="middle" fontSize="8.6" fontWeight="700" fill={c.col}>{c.l4}</text>
+              <rect x={c.x} y="36" width="146" height="158" rx="10" fill="#FFFDF9" stroke={c.col} strokeWidth="1.8" />
+              <rect x={c.x} y="36" width="146" height="28" rx="10" fill={c.bg} />
+              <text x={c.x + 73} y="54" textAnchor="middle" fontSize="9.3" fontWeight="800" fill={c.col}>{c.title}</text>
+              <text x={c.x + 73} y="82" textAnchor="middle" fontSize="8.5" fill="#1F2937">{c.l1}</text>
+              <text x={c.x + 73} y="102" textAnchor="middle" fontSize="8.5" fill="#1F2937">{c.l2}</text>
+              <text x={c.x + 73} y="126" textAnchor="middle" fontSize="8.9" fontWeight="800" fill={c.col}>{c.l3}</text>
+              <rect x={c.x + 6} y="142" width="134" height="42" rx="7" fill={c.bg} fillOpacity="0.65" />
+              <text x={c.x + 73} y="166" textAnchor="middle" fontSize="8.3" fontWeight="700" fill={c.col}>{c.l4}</text>
             </g>
           ))}
         </svg>
@@ -1377,33 +1377,33 @@ export function AnalogySvg({ type }: { type: AnalogyCard["svgType"] }) {
 
     case "maldi-pcr-workflow":
       return (
-        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
-          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#4338CA">
+        <svg viewBox="0 0 640 212" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="12.5" fontWeight="700" fill="#4338CA">
             Protein Barcode Scanner (MALDI-TOF MS) &amp; One-Way Molecular PCR Cleanroom
           </text>
-          <rect x="20" y="36" width="292" height="122" rx="10" fill="#FFFDF9" stroke="#4338CA" strokeWidth="1.8" />
-          <text x="166" y="55" textAnchor="middle" fontSize="10.8" fontWeight="800" fill="#4338CA">
+          <rect x="16" y="36" width="298" height="124" rx="10" fill="#FFFDF9" stroke="#4338CA" strokeWidth="1.8" />
+          <text x="165" y="54" textAnchor="middle" fontSize="10.4" fontWeight="800" fill="#4338CA">
             MALDI-TOF MS (Laser + Ribosomal Proteins)
           </text>
-          <text x="32" y="75" fontSize="9.4" fill="#1F2937">• Matches mass/charge (m/z) spectrum in seconds!</text>
-          <text x="32" y="95" fontSize="9.4" fontWeight="700" fill="#B45309">• Known MisID #1: E. coli vs. Shigella → Confirm Biochem!</text>
-          <text x="32" y="114" fontSize="9.4" fontWeight="700" fill="#B45309">• Known MisID #2: S. pneumo vs. S. mitis → Optochin/Bile!</text>
-          <text x="32" y="135" fontSize="9.4" fontWeight="700" fill="#9F1239">• SAFETY STOP: NEVER put RG3 (Brucella/Francisella/</text>
-          <text x="32" y="149" fontSize="9.2" fontWeight="700" fill="#9F1239">  B. anthracis) on open MALDI-TOF target plate!</text>
+          <text x="26" y="74" fontSize="8.9" fill="#1F2937">• Matches mass/charge (m/z) spectrum in seconds</text>
+          <text x="26" y="93" fontSize="8.9" fontWeight="700" fill="#B45309">• MisID #1: E. coli vs. Shigella → Confirm Biochem</text>
+          <text x="26" y="112" fontSize="8.9" fontWeight="700" fill="#B45309">• MisID #2: S. pneumo vs. S. mitis → Optochin/Bile</text>
+          <text x="26" y="132" fontSize="8.9" fontWeight="700" fill="#9F1239">• SAFETY STOP: NEVER spot RG3 (Brucella,</text>
+          <text x="26" y="147" fontSize="8.8" fontWeight="700" fill="#9F1239">  Francisella, B. anthracis) on MALDI target plate!</text>
 
-          <rect x="328" y="36" width="292" height="122" rx="10" fill="#FFFDF9" stroke="#0F766E" strokeWidth="1.8" />
-          <text x="474" y="55" textAnchor="middle" fontSize="10.8" fontWeight="800" fill="#0F766E">
+          <rect x="326" y="36" width="298" height="124" rx="10" fill="#FFFDF9" stroke="#0F766E" strokeWidth="1.8" />
+          <text x="475" y="54" textAnchor="middle" fontSize="10.4" fontWeight="800" fill="#0F766E">
             Real-Time PCR &amp; Unidirectional Workflow
           </text>
-          <text x="340" y="76" fontSize="9.6" fontWeight="800" fill="#0F766E">Room 1 (Reagent Prep) → Room 2 (Extract) → Room 3 (Amp)</text>
-          <text x="340" y="96" fontSize="9.4" fill="#1F2937">• NEVER carry amplicons, gowns, or pipettes backward!</text>
-          <text x="340" y="115" fontSize="9.4" fontWeight="700" fill="#1F2937">• LOWER Ct value = HIGHER starting viral/bacterial load!</text>
-          <text x="340" y="135" fontSize="9.4" fill="#1F2937">• Internal Control fails = PCR INHIBITION (invalid neg!)</text>
-          <text x="340" y="150" fontSize="9.2" fontWeight="700" fill="#9F1239">• Negative Template Control (+) = Amplicon Contamination!</text>
+          <text x="336" y="74" fontSize="8.9" fontWeight="800" fill="#0F766E">Room 1 (Reagents) → Room 2 (Extract) → Room 3 (Amp)</text>
+          <text x="336" y="93" fontSize="8.9" fill="#1F2937">• NEVER carry amplicons, gowns, or tips backward</text>
+          <text x="336" y="112" fontSize="8.9" fontWeight="700" fill="#1F2937">• LOWER Ct value = HIGHER starting target load</text>
+          <text x="336" y="132" fontSize="8.9" fill="#1F2937">• Internal Control fail = PCR Inhibition (re-extract)</text>
+          <text x="336" y="147" fontSize="8.8" fontWeight="700" fill="#9F1239">• NTC Positive = Amplicon Contamination (HOLD!)</text>
 
-          <rect x="20" y="168" width="600" height="28" rx="7" fill="#E6F4F1" />
-          <text x="320" y="186" textAnchor="middle" fontSize="10" fontWeight="800" fill="#0F766E">
-            2026 Canadian Molecular Lab: Always use aerosol-barrier filter tips, directional airflow &amp; bleach/UV amplicon control!
+          <rect x="16" y="170" width="608" height="28" rx="7" fill="#E6F4F1" />
+          <text x="320" y="188" textAnchor="middle" fontSize="9.6" fontWeight="800" fill="#0F766E">
+            2026 Canadian Molecular Lab: Always use filter tips, directional airflow &amp; 10% bleach / UV amplicon control!
           </text>
         </svg>
       );

@@ -43,10 +43,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "CC-QA",
     stem: "Over five consecutive days, a chemistry control plots steadily downward: Day 1 = 5.5 mmol/L, Day 2 = 5.0 mmol/L, Day 3 = 4.5 mmol/L, Day 4 = 4.0 mmol/L, Day 5 = 3.5 mmol/L. What QC pattern is shown, and what is its most likely root cause?",
     options: [
-      "A downward shift caused by an abrupt new calibrator lot",
-      "Random error caused by inconsistent pipetting technique",
+      "A downward shift caused by recalibrating with a new calibrator or reagent lot",
+      "Random error caused by inconsistent sample pipetting or tubing air bubbles",
       "A downward trend caused by gradual reagent deterioration or aging lamp/electrode",
-      "Normal Gaussian variation expected in 1 out of 20 control runs",
+      "Normal Gaussian variation expected in roughly 1 out of 20 daily control runs",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -91,10 +91,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "CC-EI",
     stem: "A Canadian outpatient has a routine lipid panel in SI units: Total cholesterol = 5.40 mmol/L, HDL-cholesterol = 1.20 mmol/L, and Triglycerides = 2.20 mmol/L. Using the Canadian SI Friedewald equation, what is the calculated LDL-cholesterol, and when is the Friedewald equation invalid?",
     options: [
-      "3.76 mmol/L; invalid when triglycerides exceed 1.70 mmol/L",
-      "2.00 mmol/L; invalid whenever the patient is non-fasting",
-      "3.20 mmol/L; invalid when triglycerides exceed 4.5 mmol/L (4.52 mmol/L)",
-      "4.20 mmol/L; invalid when HDL-cholesterol exceeds 1.50 mmol/L",
+      "3.76 mmol/L; invalid when serum triglycerides exceed 1.70 mmol/L",
+      "2.00 mmol/L; invalid whenever the outpatient specimen is non-fasting",
+      "3.20 mmol/L; invalid when serum triglycerides exceed 4.5 mmol/L",
+      "4.20 mmol/L; invalid when measured HDL-cholesterol exceeds 1.50 mmol/L",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -142,10 +142,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "CC-ER",
     stem: "Automated blood gas analyzers routinely perform frequent 1-point calibrations between patient samples and periodic 2-point calibrations every several hours. What is the specific function of a 2-point calibration compared with a 1-point calibration?",
     options: [
-      "2-point calibration establishes and corrects electrode slope (sensitivity); 1-point calibration corrects electrode baseline drift",
-      "2-point calibration corrects electrode drift; 1-point calibration checks linearity across 5 concentrations",
-      "2-point calibration removes fibrin clots; 1-point calibration adjusts sample temperature",
-      "2-point calibration is used only for co-oximetry; 1-point calibration is used only for pH",
+      "2-point calibration sets electrode slope (sensitivity); 1-point calibration corrects baseline drift",
+      "2-point calibration corrects baseline drift; 1-point calibration verifies linearity across five levels",
+      "2-point calibration clears fibrin clots from sample lines; 1-point calibration sets sample temperature",
+      "2-point calibration standardizes co-oximetry wavelengths; 1-point calibration zeroes the pH electrode",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -190,10 +190,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "CC-EI",
     stem: "During routine serum protein electrophoresis (SPEP) on agarose gel at pH 8.6, which protein fraction migrates farthest toward the anode (+), and what physical force pushes gamma globulins slightly toward the cathode (−)?",
     options: [
-      "Gamma globulins migrate farthest toward the anode; diffusion pushes albumin toward the cathode",
-      "Beta globulins migrate farthest toward the anode; high ionic strength pulls gamma globulins toward the anode",
-      "Alpha-1 globulin migrates farthest toward the anode; gravity pulls gamma globulins downward",
-      "Albumin migrates farthest toward the anode; electroendosmosis (buffer counter-ion flow) drags gamma globulins cathodally",
+      "Gamma globulins migrate farthest toward the anode; passive diffusion pushes albumin toward the cathode",
+      "Beta globulins migrate farthest toward the anode; high ionic strength pulls gamma globulins anodally",
+      "Alpha-1 globulin migrates farthest toward the anode; capillary wicking pulls gamma globulins downward",
+      "Albumin migrates farthest toward the anode; electroendosmosis drags gamma globulins cathodally",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -214,10 +214,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "CC-EI",
     stem: "A 62-year-old man arrives at a Canadian emergency department 2 hours after the onset of crushing substernal chest pain. Which biomarker is the current gold-standard assay for diagnosing acute myocardial infarction (AMI)?",
     options: [
-      "Total Lactate Dehydrogenase (LD) with LD1/LD2 isoenzyme flip",
-      "Total Creatine Kinase (CK) combined with AST",
-      "Serum Myoglobin alone",
-      "High-sensitivity cardiac Troponin (hs-cTnI or hs-cTnT) with serial 0/1–3 hour delta measurements",
+      "Total Lactate Dehydrogenase (LD) with an inverted LD1/LD2 isoenzyme ratio",
+      "Total Creatine Kinase (CK) combined with serial serum AST measurements",
+      "Quantitative serum myoglobin as a stand-alone early myocardial screen",
+      "High-sensitivity cardiac troponin (hs-cTnI/T) with serial 0/1–3 hour deltas",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -241,10 +241,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "CC-PT",
     stem: "A 69-year-old patient with bone pain and renal insufficiency has a routine urine reagent strip reading negative for protein, yet a sulfosalicylic acid (SSA) precipitation test on the same urine produces heavy 3+ turbidity. What protein most likely causes this classic discrepancy?",
     options: [
-      "Bence Jones protein (monoclonal free immunoglobulin light chains)",
-      "Microalbumin excreted in early diabetic nephropathy",
-      "Tamm-Horsfall uromodulin mucoprotein",
-      "Urinary hemoglobin from gross hematuria",
+      "Bence Jones protein (monoclonal free light chains)",
+      "Low-level microalbumin excreted in early diabetic nephropathy",
+      "Tamm-Horsfall (uromodulin) mucoprotein from renal tubules",
+      "Intact urinary hemoglobin released during gross hematuria",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -289,10 +289,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "CC-SF",
     stem: "While transferring concentrated hydrochloric acid in the chemistry laboratory, a technologist splashes acid across their forearm and into one eye. What is the immediate first-aid action?",
     options: [
-      "Neutralize the acid immediately with 1% sodium bicarbonate solution before rinsing",
-      "Bandage the eye tightly and walk directly to the emergency department",
-      "Rinse with water for 2 minutes until the burning pain subsides, then apply burn ointment",
-      "Flush the eye and skin continuously with copious running water at the emergency eyewash/safety shower for at least 15 minutes",
+      "Neutralize the acid immediately with 1% sodium bicarbonate solution before rinsing with water",
+      "Bandage the affected eye tightly with sterile gauze and walk directly to the emergency department",
+      "Rinse briefly with running water for 2 minutes until pain subsides, then apply burn ointment",
+      "Flush eye and skin continuously with copious water at the eyewash/shower for at least 15 minutes",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -313,10 +313,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "CC-RC",
     stem: "An emergency room patient's acetaminophen concentration drawn 12 hours after a single acute overdose measures 500 µmol/L (Rumack-Matthew 12-hour treatment threshold is ~250 µmol/L). QC is in control and specimen integrity is verified. What is your required immediate action?",
     options: [
-      "Wait until a 24-hour repeat sample is drawn before reporting",
-      "Hold the result until liver transaminases (ALT/AST) become elevated",
-      "Dilute the specimen 1:10 and re-run tomorrow on the reference toxicology batch",
-      "Verify the exact time of ingestion if documented and immediately telephone the critical toxic result to the emergency physician",
+      "Withhold reporting until a confirmatory 24-hour repeat specimen is drawn and assayed",
+      "Hold release of the toxic result until liver transaminases (ALT/AST) show elevation",
+      "Dilute the serum 1:10 and re-assay tomorrow on the scheduled reference toxicology batch",
+      "Verify documented ingestion time and immediately phone the critical value to the ER physician",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -337,10 +337,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "CC-PR",
     stem: "During the night shift, you notice a fellow technologist arriving at the chemistry bench with slurred speech, unsteady gait, and a strong odour of alcohol, about to validate critical patient results. What is your immediate professional obligation?",
     options: [
-      "Quietly finish their bench work yourself and say nothing to protect their privacy",
-      "Confront them loudly in front of hospital visitors and demand they leave",
-      "Wait until the end of the shift to see if they sober up before documenting",
-      "Immediately report the safety concern to laboratory management/on-call supervisor so patient safety is protected",
+      "Quietly complete their bench workload yourself and say nothing to protect colleague privacy",
+      "Confront the technologist publicly in front of hospital visitors and order them to leave",
+      "Wait until the end of the night shift to see if they sober up before filing a report",
+      "Immediately escalate the impairment concern to lab management or the on-call supervisor",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -361,10 +361,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "CC-QA",
     stem: "Your laboratory receives quarterly External Proficiency Testing (EPT / EQA) specimens from the provincial accreditation program. Which handling protocol is strictly required by Canadian accreditation standards (ISO 15189)?",
     options: [
-      "Assay the EPT specimens in the exact same manner as routine patient specimens within regular workflow",
-      "Run every EPT specimen in triplicate on two different analyzers and submit the average",
-      "Assign EPT specimens exclusively to the laboratory director after fresh recalibration",
-      "Phone a neighbouring hospital laboratory to compare EPT values before submitting",
+      "Analyze EPT specimens identically to routine patient samples within normal workflow",
+      "Analyze each EPT specimen in triplicate across two analyzers and submit the mean value",
+      "Assign EPT specimens solely to the laboratory director immediately after fresh calibration",
+      "Phone a neighbouring hospital laboratory to compare EPT results before final submission",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -534,10 +534,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "HM-EI",
     stem: "An adult with massive splenomegaly has a WBC count of 247.3 ×10⁹/L with the following differential: neutrophils 42%, metamyelocytes 15%, myelocytes 15%, promyelocytes 6%, blasts 4%, eosinophils 9%, basophils 5%, lymphocytes 2%, monocytes 2%. Which molecular finding and bone marrow/cytochemical pattern confirm the primary diagnosis?",
     options: [
-      "BCR::ABL1 translocation t(9;22) positive, increased M:E ratio, and decreased LAP score — Chronic Myeloid Leukemia (CML)",
-      "BCR::ABL1 negative, toxic granulation, and markedly increased LAP score — Leukemoid reaction",
-      "t(15;17) PML::RARA positive with >20% blasts — Acute Promyelocytic Leukemia",
-      "CD5+/CD23+ clonal lymphocytosis with smudge cells — Chronic Lymphocytic Leukemia",
+      "BCR::ABL1 t(9;22) positive, high M:E ratio, and low LAP score — Chronic Myeloid Leukemia",
+      "BCR::ABL1 negative, toxic granulation, and markedly high LAP score — Leukemoid reaction",
+      "PML::RARA t(15;17) positive, hypergranular promyelocytes, and Auer rods — Acute Promyelocytic Leukemia",
+      "CD5+/CD23+ clonal mature lymphocytosis with frequent smudge cells — Chronic Lymphocytic Leukemia",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -558,10 +558,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "HM-PT",
     stem: "Historically, cytochemical stains such as myeloperoxidase (MPO) and non-specific esterase (NSE) were required to distinguish myeloblasts from monoblasts in acute myeloid leukemia (AML). Under current 2026 Canadian practice (WHO 5th Edition), which diagnostic modality is primary for lineage assignment and classification of acute leukemias?",
     options: [
-      "Routine Periodic Acid-Schiff (PAS) and Sudan Black B staining alone",
-      "Multiparameter flow cytometry immunophenotyping integrated with cytogenetics and molecular genetics",
-      "Leukocyte alkaline phosphatase (LAP) scoring on peripheral smears",
-      "Manual osmotic fragility and hemoglobin electrophoresis",
+      "Routine Periodic Acid-Schiff (PAS), Sudan Black B, and NSE cytochemistry alone",
+      "Flow cytometry immunophenotyping combined with cytogenetics and molecular testing",
+      "Manual leukocyte alkaline phosphatase (LAP) scoring on peripheral blood smears",
+      "Manual osmotic fragility testing paired with alkaline hemoglobin electrophoresis",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -585,10 +585,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "HM-SC",
     stem: "A 3.2% sodium citrate (light-blue top) tube arrives at the coagulation bench filled only 60% of its intended volume. If processed without rejection, how will this underfilling distort the patient's PT and aPTT results?",
     options: [
-      "Both PT and aPTT will be falsely shortened due to excess tissue thromboplastin",
-      "PT will be unaffected, but aPTT will be falsely shortened",
-      "Both PT and aPTT will be falsely prolonged because excess unbound citrate chelates reagent calcium",
-      "Neither test will be affected as long as the tube is inverted four times",
+      "Both PT and aPTT falsely shorten because excess tissue thromboplastin activates clotting",
+      "PT stays unaffected while aPTT falsely shortens because contact activation accelerates",
+      "Both PT and aPTT falsely prolong because excess citrate chelates reagent calcium",
+      "Neither PT nor aPTT is affected provided the citrate tube is gently inverted four times",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -609,10 +609,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "HM-EI",
     stem: "A 27-year-old postpartum woman with no prior bleeding history develops severe bruising. Coagulation results show: normal platelet count, normal PT (12.1 s), and prolonged aPTT (68 s). A 1:1 mixing study with normal pooled plasma corrects immediately (33 s), but after 2-hour incubation at 37°C the mixed aPTT re-prolongs to 64 s. What is the most likely diagnosis?",
     options: [
-      "Acquired Factor VIII inhibitor (time- and temperature-dependent)",
-      "Lupus anticoagulant",
-      "Congenital Factor IX deficiency (Hemophilia B)",
-      "Congenital Factor XI deficiency (Hemophilia C)",
+      "Acquired Factor VIII inhibitor (acquired hemophilia A)",
+      "Lupus anticoagulant (antiphospholipid syndrome antibody)",
+      "Congenital Factor IX deficiency (X-linked Hemophilia B)",
+      "Congenital Factor XI deficiency (autosomal Hemophilia C)",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -633,10 +633,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "HM-EI",
     stem: "An ICU patient with Gram-negative sepsis develops oozing from IV sites. Lab testing reveals: prolonged PT, prolonged aPTT, platelets 32 ×10⁹/L, fibrinogen 0.7 g/L, schistocytes on smear, and markedly elevated D-dimer. Which laboratory finding specifically distinguishes disseminated intravascular coagulation (secondary fibrinolysis) from primary fibrinolysis?",
     options: [
-      "Prolonged PT alone",
-      "Thrombocytosis exceeding 600 ×10⁹/L",
-      "Elevated fibrinogen above 5.0 g/L",
-      "Markedly elevated D-dimer (proving plasmin cleaved Factor XIIIa cross-linked fibrin)",
+      "Isolated prolonged prothrombin time (PT) alone",
+      "Reactive thrombocytosis exceeding 600 ×10⁹/L",
+      "Acute-phase elevated fibrinogen above 5.0 g/L",
+      "Markedly elevated quantitative plasma D-dimer",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -657,10 +657,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "HM-ER",
     stem: "An automated hematology analyzer outputs CBC results on a visibly milky (lipemic) plasma specimen: RBC 4.80 ×10¹²/L, Hct 0.432 L/L, MCV 90 fL, Hb 184 g/L, MCH 38.3 pg, MCHC 426 g/L. Which CBC parameters are directly distorted by lipemia, and what corrective bench procedure restores accurate values?",
     options: [
-      "RBC, Hct, and MCV; warm the tube at 37°C for 15 minutes",
-      "Hb, MCH, and MCHC; perform an isovolumetric saline plasma replacement to blank out lipid turbidity",
-      "Platelets and WBC only; redraw in a sodium citrate tube",
-      "MCV and RDW only; dilute the sample 1:10 with isotonic saline",
+      "RBC, Hct, and MCV; incubate the EDTA tube at 37°C for 15 minutes",
+      "Hb, MCH, and MCHC; perform isovolumetric saline plasma replacement",
+      "Platelets and WBC only; redraw blood into a 3.2% sodium citrate tube",
+      "MCV and RDW only; dilute the whole blood 1:10 with isotonic saline",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -681,10 +681,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "HM-SF",
     stem: "Immediately after drawing an EDTA tube from a patient, a technologist accidentally sustains a percutaneous needle-stick injury to the thumb. Under current Canadian occupational health guidelines (CCOHS / PHAC), what is the immediate first-aid step?",
     options: [
-      "Squeeze the puncture site hard and soak the thumb in 1:10 sodium hypochlorite (bleach)",
-      "Allow the puncture site to bleed gently without forceful squeezing, immediately wash thoroughly with soap and running water, then report to supervisor/occupational health",
-      "Apply tight direct pressure with an alcohol swab to stop all bleeding and continue your shift",
-      "Do nothing unless the patient is known to be HIV-positive",
+      "Squeeze the puncture firmly and soak the thumb in 1:10 sodium hypochlorite (bleach) solution",
+      "Allow gentle bleeding, wash thoroughly with soap and water, then report to occupational health",
+      "Apply tight direct pressure with an alcohol swab to halt bleeding and continue your shift",
+      "Cover with a bandage and skip reporting unless the source patient is known to be HIV-positive",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -708,10 +708,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "HM-RC",
     stem: "While performing a clinic point-of-care (POCT) INR fingerstick test on a warfarin patient, the patient politely asks you to tell them their INR number right away so they can adjust tonight's warfarin tablet at home. How should the technologist respond?",
     options: [
-      "Give the patient the verbal INR number and advise them to halve tonight's warfarin dose",
-      "Hand the patient a sticky note with the INR value and tell them to call their pharmacist",
-      "Politely inform the patient that their physician or authorized prescriber will review and communicate the result and any dose adjustment",
-      "Tell the patient that POCT INR instruments are unreliable and refuse to document the result",
+      "Provide the verbal INR number immediately and advise them to halve tonight's warfarin dose",
+      "Write the INR value on a sticky note and instruct the patient to telephone their pharmacist",
+      "Explain that their physician or prescriber will communicate the result and any dose change",
+      "Tell the patient that POCT INR meters are unreliable and refuse to document the result",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -732,10 +732,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "HM-QA",
     stem: "Your coagulation department is preparing to switch to a brand-new reagent lot number of aPTT reagent (and next week a new lot of PT thromboplastin reagent). Which mandatory validation step must be completed before putting a new lot of aPTT reagent into clinical patient service?",
     options: [
-      "Verify the lot-specific International Sensitivity Index (ISI) for the aPTT reagent",
-      "Run a single normal patient plasma once and confirm it falls between 20 and 40 seconds",
-      "Change the sodium citrate collection tubes from 3.2% to 3.8%",
-      "Establish or verify the unfractionated heparin (UFH) therapeutic range (against anti-Xa 0.3–0.7 IU/mL) for the new aPTT lot",
+      "Verify the lot-specific International Sensitivity Index (ISI) and MNPT for the aPTT lot",
+      "Run a single normal patient plasma once and verify it falls between 20 and 40 seconds",
+      "Switch routine coagulation collection tubes from 3.2% to 3.8% buffered sodium citrate",
+      "Verify the unfractionated heparin (UFH) therapeutic range for the new aPTT reagent lot",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -784,10 +784,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "MB-SC",
     stem: "An expectorated sputum specimen arrives with orders for BOTH routine bacterial C&S and mycobacterial (AFB/TB) culture. The direct Gram stain shows 25 squamous epithelial cells/LPF and 20 polymorphonuclear leukocytes (PMNs)/LPF. What is the correct specimen disposition?",
     options: [
-      "Reject the specimen for both routine bacterial C&S and mycobacterial (AFB) culture",
-      "Accept and culture the specimen for both routine bacterial C&S and AFB",
-      "Reject the specimen for routine bacterial C&S due to salivary contamination, but accept and process it for AFB/TB culture",
-      "Accept for routine bacterial C&S only and reject for AFB/TB culture",
+      "Reject the sputum for both routine bacterial C&S and mycobacterial (AFB/TB) culture",
+      "Accept and process the sputum for both routine bacterial C&S and AFB/TB culture",
+      "Reject the sputum for routine bacterial C&S, but accept and process for AFB/TB culture",
+      "Accept and process the sputum for routine bacterial C&S, but reject AFB/TB culture",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -808,10 +808,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "MB-SC",
     stem: "A ward submits a single 24-hour urine jug collected from an inpatient with requisitions for BOTH 24-hour urine sodium and routine bacterial culture and sensitivity (C&S). How must the laboratory handle this request?",
     options: [
-      "Process both 24-hour sodium and routine bacterial C&S from the jug",
-      "Reject the specimen for bacterial C&S, but accept and forward it for 24-hour urine sodium testing",
-      "Reject the specimen for both tests because all 24-hour urines are contaminated",
-      "Centrifuge the 24-hour urine and plate only the sediment for C&S",
+      "Accept and process both 24-hour urine sodium and routine bacterial C&S from the jug",
+      "Reject for bacterial C&S, but accept and forward for 24-hour urine sodium testing",
+      "Reject the jug for both tests because timed 24-hour collections are always invalid",
+      "Centrifuge an aliquot from the 24-hour jug and culture only the spun urinary sediment",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -832,10 +832,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "MB-PT",
     stem: "While performing a slide catalase test using 3% hydrogen peroxide on pinpoint beta-hemolytic Gram-positive cocci picked carelessly from a 5% sheep blood agar plate, you observe immediate bubbling. What technical error most likely caused a false-positive result?",
     options: [
-      "Accidentally scraping sheep red blood cells from the blood agar along with the colony",
-      "Using 3% hydrogen peroxide instead of 30% hydrogen peroxide",
-      "Performing the test on a glass microscope slide rather than a plastic tube",
-      "Incubating the blood agar plate in 5% CO₂",
+      "Scraping sheep red blood cells from the agar along with the colony",
+      "Using 3% hydrogen peroxide reagent instead of 30% hydrogen peroxide",
+      "Performing the catalase reaction on a glass slide rather than in a tube",
+      "Incubating the 5% sheep blood agar plate overnight in 5% CO₂ atmosphere",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -880,10 +880,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "MB-EI",
     stem: "A midstream urine culture from a sexually active 23-year-old woman grows >100 ×10⁶ CFU/L of opaque white Gram-positive cocci in clusters that are catalase-positive, tube coagulase-negative, and PYR-negative. Which test identifies the expected uropathogen, and which QC organisms validate it?",
     options: [
-      "Optochin (5 µg) disk; QC with S. pneumoniae and S. mitis",
-      "Bacitracin (0.04 U) disk; QC with S. pyogenes and S. agalactiae",
-      "Novobiocin (5 µg) disk; QC with S. aureus (or S. epidermidis) susceptible and S. saprophyticus resistant",
-      "ONPG broth; QC with E. coli and Shigella sonnei",
+      "Optochin (5 µg) disk; QC with S. pneumoniae (S) and S. mitis (R)",
+      "Bacitracin (0.04 U) disk; QC with S. pyogenes (S) and S. agalactiae (R)",
+      "Novobiocin (5 µg) disk; QC with S. epidermidis (S) and S. saprophyticus (R)",
+      "ONPG broth test; QC with E. coli (positive) and Proteus mirabilis (negative)",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -904,10 +904,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "MB-EI",
     stem: "An adult's CSF grows alpha-hemolytic, mucoid, umbilicated ('checker-piece') colonies of Gram-positive lancet-shaped diplococci that are catalase-negative. The optochin disk shows a small 11 mm resistant zone, but the 10% sodium deoxycholate bile solubility test completely clears the suspension. What is the correct identification and required CSF penicillin susceptibility method?",
     options: [
-      "Report as Viridans streptococci; no susceptibility testing needed",
-      "Report as Streptococcus pneumoniae; determine penicillin MIC using E-test (gradient diffusion) or broth microdilution",
-      "Repeat optochin on MacConkey agar; perform a 10 U penicillin disk diffusion test",
-      "Report as Enterococcus faecalis; test with 6.5% NaCl broth",
+      "Report as viridans streptococci; no penicillin susceptibility testing is indicated",
+      "Report as Streptococcus pneumoniae; determine penicillin MIC via E-test or microdilution",
+      "Repeat optochin on MacConkey agar and perform a 10 U penicillin disk diffusion test",
+      "Report as Enterococcus faecalis; confirm with 6.5% NaCl broth and vancomycin disk test",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -952,10 +952,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "MB-RC",
     stem: "A blood culture isolate of Klebsiella pneumoniae (Order Enterobacterales) tests resistant to meropenem and ertapenem on automated susceptibility testing. Under 2026 Canadian microbiology and antimicrobial stewardship standards, which action is required?",
     options: [
-      "Report as routine multidrug-resistant flora with no special notification",
-      "Perform phenotypic/molecular carbapenemase confirmation, immediately alert clinician and IPAC for contact precautions, and refer the isolate to the provincial public health reference laboratory",
-      "Ignore carbapenem resistance because Klebsiella species are intrinsically resistant to carbapenems",
-      "Repeat susceptibility testing using a penicillin disk only",
+      "Release as routine multidrug-resistant Gram-negative flora without special clinical or IPAC alerts",
+      "Confirm carbapenemase production, immediately alert clinician/IPAC, and refer to provincial lab",
+      "Disregard the meropenem result because Klebsiella species are intrinsically carbapenem-resistant",
+      "Repeat disk diffusion using only penicillin and ampicillin disks before reporting susceptibility",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -979,10 +979,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "MB-PT",
     stem: "A 14-year-old presents with right-lower-quadrant abdominal pain mimicking appendicitis (pseudoappendicular syndrome). Stool culture grows clear non-lactose-fermenting colonies on MacConkey agar, TSI A/A (no H₂S), urease-positive, non-motile at 37°C, but motile at 22°C. Which selective medium and incubation temperature best recover this pathogen?",
     options: [
-      "Cefsulodin-Irgasan-Novobiocin (CIN) agar incubated at 25–30°C (producing 'bull's-eye' colonies)",
-      "Campy-BAP agar incubated at 42°C microaerophilically",
+      "Cefsulodin-Irgasan-Novobiocin (CIN) agar incubated at 25–30°C",
+      "Campy-BAP selective agar incubated at 42°C in microaerophilic gas",
       "Thiosulfate-citrate-bile salts-sucrose (TCBS) agar incubated at 37°C",
-      "Buffered charcoal yeast extract (BCYE) agar incubated in 5% CO₂",
+      "Buffered charcoal yeast extract (BCYE) agar incubated at 35°C in 5% CO₂",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -1003,10 +1003,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "MB-ER",
     stem: "After 24 hours of incubation, an anaerobic jar feels warm and shows fine moisture droplets inside the lid, yet the methylene blue redox indicator strip remains bright BLUE. What is the most likely equipment failure?",
     options: [
-      "The palladium catalyst was completely omitted from the jar",
-      "There is an air leak in the O-ring gasket or a hairline crack in the jar wall allowing oxygen re-entry",
-      "The indicator strip turned blue because true anaerobiosis was achieved",
-      "The incubator temperature was set to 35°C instead of 42°C",
+      "The palladium catalyst sachet was omitted or inactivated inside the jar",
+      "A worn O-ring gasket or hairline jar crack is allowing oxygen re-entry",
+      "The methylene blue indicator turned blue because anaerobiosis succeeded",
+      "The incubator was erroneously set to 35°C rather than 42°C for incubation",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -1029,7 +1029,7 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     options: [
       "It generates a species-specific mass spectrum primarily from abundant bacterial ribosomal proteins",
       "Spotting a pure, isolated single colony evenly on the target plate is critical for accurate spectra",
-      "Overlaying the spot with CHCA matrix keeps all inoculated bacteria viable so the same spot can later be subcultured",
+      "Overlaying the spot with CHCA matrix keeps bacteria viable so the same spot can be subcultured",
       "The dried spotted target with CHCA remains stable for several hours prior to laser analysis",
     ],
     correctIndex: 2,
@@ -1054,10 +1054,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "MB-QA",
     stem: "You read a manual ampicillin broth microdilution susceptibility tray with the following results: Sterility control well = Growth; Growth control well = No growth; 1 µg/mL = Growth; 2 µg/mL = Growth; 4–32 µg/mL = No growth. What must you report?",
     options: [
-      "Report MIC = 4 µg/mL (susceptible)",
-      "Report MIC ≤ 4 µg/mL with a comment",
-      "Report MIC = 2 µg/mL (susceptible)",
-      "Do not report any patient MIC; the test is invalid because both the sterility and growth controls failed",
+      "Report MIC = 4 µg/mL (susceptible) based on the first clear broth well",
+      "Report MIC ≤ 4 µg/mL with a comment noting the failed sterility control",
+      "Report MIC = 2 µg/mL (susceptible) based on the last turbid growth well",
+      "Withhold all MIC results; the run is invalid due to failed tray controls",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -1078,10 +1078,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "MB-SF",
     stem: "A technologist accidentally spills 5 mL of a patient's blood culture broth onto a stainless-steel microbiology bench. After putting on appropriate PPE, what is the correct immediate clean-up sequence?",
     options: [
-      "Pour undiluted household bleach directly into the puddle so it splashes across the entire bench",
-      "Wipe the spill dry with bare hands using cotton wool, then spray with 50% alcohol",
-      "Leave the spill to air-dry overnight because bloodborne viruses die rapidly on steel",
-      "Cover and absorb the liquid first with paper towels, then apply freshly prepared 1:10 household bleach (~0.5% sodium hypochlorite) for the required contact time",
+      "Pour undiluted household bleach directly into the liquid puddle without first absorbing the broth",
+      "Wipe the wet spill directly with dry cotton wool, then spray the steel bench with 50% alcohol",
+      "Leave the spilled broth to air-dry overnight because bloodborne viruses rapidly die on steel",
+      "Absorb with paper towels first, then disinfect with fresh 1:10 bleach for full contact time",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -1154,10 +1154,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "TM-EI",
     stem: "A 68-year-old man historically typed as Group A develops an obstructed colon and Gram-negative bacteremia with Proteus vulgaris. Today's forward ABO typing shows Anti-A = 4+ and Anti-B = 1+ (weak), while reverse typing shows A₁ cells = 0 and B cells = 4+ (autocontrol = 0). What causes this discrepancy, and what RBC type should he receive?",
     options: [
-      "Acquired B phenotype caused by bacterial deacetylase modifying A₁ sugars; transfuse Group A (or Group O) RBCs",
-      "Mixed-field chimerism; transfuse Group AB RBCs immediately",
-      "Subgroup B₃; transfuse Group B RBCs",
-      "Rouleaux; transfuse Group AB RBCs after saline replacement",
+      "Acquired B from bacterial deacetylase; transfuse Group A or Group O RBCs",
+      "Mixed-field blood group chimerism; transfuse Group AB packed RBCs promptly",
+      "Inherited subgroup B₃ expression; transfuse Group B or Group AB packed RBCs",
+      "Plasma protein-induced rouleaux; transfuse Group AB RBCs after saline replacement",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -1178,9 +1178,9 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "TM-EI",
     stem: "A preoperative patient forward-types as Group O (Anti-A = 0, Anti-B = 0), yet their plasma reacts 4+ at immediate spin AND 37°C/AHG with A₁ cells, B cells, AND all three Group O screening cells (autocontrol = 0). Testing the patient's RBCs with Ulex europaeus (anti-H) lectin shows 0 reactivity. What is the patient's phenotype and ONLY safe donor RBC source?",
     options: [
-      "Normal Group O with anti-I; transfuse prewarmed Group O RBCs",
-      "Bombay phenotype (Oₕ, genotype hh); transfuse ONLY rare Oₕ (Bombay) or autologous RBCs",
-      "Para-Bombay with weak A; transfuse Group A₂ RBCs",
+      "Normal Group O with potent anti-I; transfuse prewarmed Group O packed RBCs",
+      "Bombay phenotype (Oₕ, hh); transfuse rare Oₕ (Bombay) or autologous RBCs",
+      "Para-Bombay with weak A antigen; transfuse compatible Group A₂ or O RBCs",
       "Group O with warm autoantibody; transfuse least-incompatible Group O RBCs",
     ],
     correctIndex: 1,
@@ -1203,9 +1203,9 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     stem: "A cord blood specimen from a jaundiced newborn is washed three times in saline. Forward ABO types as Group O, immediate-spin Anti-D is 0, and the Direct Antiglobulin Test (DAT) is 3+ positive with anti-IgG. What is the correct interpretation of the infant's RhD status?",
     options: [
       "Report the newborn immediately as RhD-negative because immediate-spin Anti-D was 0",
-      "Proceed directly to routine weak D testing at the AHG phase to confirm RhD status",
-      "Report the newborn as RhD-positive automatically because the DAT is 3+",
-      "RhD type cannot be determined by routine weak D testing because the 3+ DAT causes false-positive AHG reactivity (and blocked D sites may cause false-negative IS Anti-D)",
+      "Proceed directly to routine tube weak D testing at the AHG phase to confirm RhD type",
+      "Report the newborn automatically as RhD-positive because the cord IgG DAT is 3+",
+      "RhD status is invalid by routine weak D due to the 3+ DAT and possible blocked D",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -1322,10 +1322,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "TM-EI",
     stem: "A patient with warm autoimmune hemolytic anemia (WAIHA) has a 3+ positive DAT (anti-IgG) and a pan-reactive acid eluate, yet their plasma antibody screen is unexpectedly negative (0). What explains the negative antibody screen, and what is the primary goal of adsorption studies when warm autoantibody IS present in plasma?",
     options: [
-      "All circulating warm autoantibody is bound to the patient's own RBCs in vivo; adsorption removes autoantibody from plasma to detect hidden clinically significant alloantibodies",
-      "The patient has no autoantibody; adsorption removes patient RBCs to isolate complement",
-      "Reagent screening cells lacked Rh antigens; adsorption identifies the autoantibody specificity for matching",
-      "Polyspecific AHG failed; adsorption neutralizes Lewis antibodies in saliva",
+      "Autoantibody is fully bound to RBCs in vivo; adsorption removes plasma autoantibody to uncover alloantibodies",
+      "No autoantibody exists in vivo; adsorption clears circulating patient red cells to isolate bound complement",
+      "Screening cells lacked Rh antigens; adsorption determines autoantibody specificity for donor unit matching",
+      "Polyspecific AHG reagent failed; adsorption uses human saliva to neutralize interfering Lewis antibodies",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -1346,10 +1346,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "TM-SC",
     stem: "A patient develops anti-E and anti-K and you wish to determine their extended red blood cell antigen phenotype (e.g., C, c, Fyᵃ, Jkᵃ) to select matched donor blood. Review of records shows the patient received 2 units of packed RBCs 6 weeks ago. How must you proceed?",
     options: [
-      "Perform standard tube serologic antigen phenotyping immediately on the EDTA specimen",
-      "Wash the RBCs six times in saline to remove donor red cells, then phenotype",
-      "Do not perform routine serologic RBC phenotyping (invalid within 3 months of transfusion due to circulating donor RBCs); refer for molecular RBC genotyping instead",
-      "Perform an elution on the patient's RBCs and phenotype the eluate",
+      "Perform standard tube serologic RBC antigen phenotyping directly on the EDTA specimen",
+      "Wash the specimen six times in isotonic saline to strip donor RBCs, then phenotype",
+      "Avoid routine serologic phenotyping within 3 months of transfusion; order RBC genotyping",
+      "Prepare an acid eluate from the patient's RBCs and phenotype the recovered eluate",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -1394,10 +1394,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "TM-ER",
     stem: "Once frozen cryoprecipitate (pooled/open system) is thawed for a patient with severe hypofibrinogenemia (fibrinogen 0.6 g/L), how must it be stored until infusion, what is its expiry, and which disorder is NOT an indication for cryoprecipitate?",
     options: [
-      "Store at 1–6°C; expires in 24 hours; not indicated for hypofibrinogenemia",
-      "Store at 20–24°C (never refrigerate); infuse within 4 hours; NOT indicated for immune thrombocytopenia (ITP)",
-      "Store at 37°C water bath; expires in 5 days; not indicated for Factor XIII deficiency",
-      "Refreeze within 2 hours if unused; expires in 1 year; not indicated for DIC",
+      "Store at 1–6°C; infuse within 24 hours; not indicated for hypofibrinogenemia",
+      "Store at 20–24°C; infuse within 4 hours; not indicated for immune thrombocytopenia",
+      "Store in a 37°C water bath; expires in 5 days; not indicated for Factor XIII deficiency",
+      "Refreeze within 2 hours if unused; expires in 1 year; not indicated for acute DIC",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -1421,10 +1421,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "TM-SF",
     stem: "Which psychrophilic Gram-negative bacterium thrives at refrigerator temperatures (1–6°C) inside stored red blood cell units to cause fatal transfusion-transmitted endotoxic shock, and what post-issue infusion time limit helps prevent bacterial overgrowth?",
     options: [
-      "Staphylococcus epidermidis; complete transfusion within 8 hours",
-      "Clostridium perfringens; warm all RBC units to 37°C prior to routine infusion",
-      "Streptococcus pyogenes; add antibiotics directly to the RBC unit",
-      "Yersinia enterocolitica; complete transfusion within 4 hours of issue/removal from controlled storage",
+      "Staphylococcus epidermidis; complete RBC transfusion within 8 hours of issue",
+      "Clostridium perfringens; warm all RBC units to 37°C before routine infusion",
+      "Streptococcus pyogenes; instill prophylactic antibiotics into the RBC unit",
+      "Yersinia enterocolitica; complete RBC transfusion within 4 hours of issue",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -1445,10 +1445,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "TM-RC",
     stem: "A 52-year-old male trauma patient arrives in massive hemorrhagic shock before a blood sample can be typed, and the blood bank's Group O RhD-negative inventory is critically low (only 2 units remain). What is the proper emergency-release protocol?",
     options: [
-      "Refuse to release any RBCs until a full 45-minute antibody screen and AHG crossmatch are finished",
-      "Obtain signed physician emergency-release authorization, issue uncrossmatched Group O RBCs (Group O RhD-positive is acceptable for a male when O− is scarce), affix emergency-release tags, and retain donor segments for immediate retroactive testing once the patient sample arrives",
-      "Issue Group AB RhD-positive RBCs because AB is the universal donor for all components",
-      "Have the technologist sign the emergency authorization form and discard the donor segments",
+      "Refuse to release any RBCs until a full 45-minute antibody screen and AHG crossmatch are complete",
+      "Obtain signed physician release, issue tagged uncrossmatched Group O/O+ RBCs, retain segments",
+      "Issue uncrossmatched Group AB RhD-positive RBCs because AB is the universal blood component donor",
+      "Have the bench technologist sign the emergency release form and discard the donor tubing segments",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -1469,10 +1469,10 @@ export const RECALL_VAULT_QUESTIONS: Question[] = [
     dacumCode: "TM-PR",
     stem: "In Canada (outside Quebec), which organization operates the national blood supply under Health Canada regulation, and what mandatory investigation is initiated if a transfusion recipient later develops a suspected transfusion-transmitted viral infection (e.g., Hepatitis C or HIV)?",
     options: [
-      "Canadian Red Cross; file an internal shift note only",
-      "U.S. Food and Drug Administration (FDA); quarantine the hospital's analyzers",
-      "Canadian Blood Services (CBS; Héma-Québec in Quebec); initiate a formal transfusion-transmitted infection traceback/donor look-back and national hemovigilance (TTISS) report",
-      "Provincial Medical Association; perform an antibody screen on the recipient's family members",
+      "Canadian Red Cross; record an internal bench shift note without external notification",
+      "U.S. Food and Drug Administration (FDA); quarantine the hospital blood bank analyzers",
+      "Canadian Blood Services (CBS); initiate formal traceback/look-back and TTISS reporting",
+      "Provincial Medical Association; perform antibody screening on the recipient's family",
     ],
     correctIndex: 2,
     analogyRationale:

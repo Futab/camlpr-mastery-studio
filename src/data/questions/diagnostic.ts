@@ -19,7 +19,7 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "CC-SC",
     stem: "An asymptomatic outpatient's serum separator tube (SST) yields a potassium of 8.9 mmol/L and a total calcium of 1.08 mmol/L, with no visible hemolysis. Reviewing the collection, you learn the phlebotomist drew the lavender-top tube before the SST. What is the most likely explanation and required action?",
     options: [
-      "True critical hyperkalemia and hypocalcemia; telephone the physician immediately",
+      "True critical hyperkalemia and hypocalcemia; telephone the ordering physician immediately",
       "K2EDTA carryover from incorrect order of draw; reject the SST and request recollection",
       "Fist pumping during venipuncture; repeat potassium only on the same SST",
       "Delayed centrifugation causing glycolysis; dilute the serum 1:2 and re-analyze",
@@ -44,10 +44,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "CC-SF",
     stem: "While auditing a reagent cabinet in a Canadian clinical chemistry laboratory, you discover a bottle of dry, crystallized picric acid with an expired label. Under current WHMIS 2015 (GHS) standards, where do you check standardized hazard and disposal details, and what is the immediate safe action?",
     options: [
-      "Check the 16-section Safety Data Sheet (SDS); do not disturb the bottle and immediately notify safety/hazmat specialists",
-      "Check the 9-section Material Safety Data Sheet (MSDS); soak the bottle in water and discard it in biohazard waste",
-      "Check the laboratory SOP manual; pour the crystals down the fume hood sink with copious running water",
-      "Check the WHMIS 1988 Class F card; gently unscrew the cap to re-hydrate the crystals with distilled water",
+      "Consult the 16-section Safety Data Sheet (SDS); leave the bottle undisturbed and notify hazmat specialists",
+      "Consult the 9-section Material Safety Data Sheet (MSDS); soak the bottle in water and discard in biohazard waste",
+      "Consult the laboratory SOP manual; flush the crystals down the fume hood sink with copious running water",
+      "Consult the WHMIS 1988 Class F card; gently unscrew the cap to re-hydrate the dried crystals with distilled water",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -71,7 +71,7 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "CC-QA",
     stem: "During a morning chemistry run, Level 1 glucose quality control plots at +2.3 SD and Level 2 glucose quality control plots at −2.1 SD within the same run. Which Westgard multi-rule has been violated, and what type of error does it primarily indicate?",
     options: [
-      "1_2s warning rule; accept the run and release patient results",
+      "1_2s warning rule; document the flag and release patient results",
       "2_2s rejection rule; systematic error requiring immediate recalibration",
       "R_4s rejection rule; random error requiring troubleshooting before reporting",
       "4_1s rejection rule; proportional calibration drift over multiple days",
@@ -168,10 +168,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "CC-PT",
     stem: "An emergency department patient presents with confusion and blurred vision. Chemistry results show: Na⁺ 138 mmol/L, glucose 6.0 mmol/L, urea 5.0 mmol/L, and measured serum osmolality (by freezing-point depression) 322 mmol/kg. What is the calculated osmolal gap, and what does it indicate?",
     options: [
-      "Calculated osmolality 287 mmol/kg; osmolal gap 35 mmol/kg — suspicious for unmeasured volatile alcohols (e.g., methanol/ethylene glycol)",
-      "Calculated osmolality 312 mmol/kg; osmolal gap 10 mmol/kg — within normal physiological limits",
-      "Calculated osmolality 149 mmol/kg; osmolal gap 173 mmol/kg — analytic osmometer failure",
-      "Calculated osmolality 298 mmol/kg; osmolal gap 24 mmol/kg — caused primarily by elevated urea",
+      "Calculated osmolality 287 mmol/kg; osmolal gap 35 mmol/kg — suggests unmeasured volatile alcohols",
+      "Calculated osmolality 312 mmol/kg; osmolal gap 10 mmol/kg — within normal adult limits",
+      "Calculated osmolality 149 mmol/kg; osmolal gap 173 mmol/kg — indicates freezing-point osmometer failure",
+      "Calculated osmolality 298 mmol/kg; osmolal gap 24 mmol/kg — primarily caused by elevated serum urea",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -216,10 +216,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "CC-RC",
     stem: "An inpatient chemistry specimen yields a potassium result of 7.1 mmol/L. Visual inspection and the analyzer hemolysis index show gross hemolysis (3+ pink-red serum). What is the most appropriate reporting action?",
     options: [
-      "Telephone 7.1 mmol/L immediately to the nurse as a critical value with a hemolysis comment",
-      "Release the result automatically through middleware and add a reflex potassium order",
-      "Withhold the spurious potassium result, document gross hemolysis, and contact the care unit for an immediate recollection",
-      "Divide the potassium value by two to estimate the true plasma potassium",
+      "Telephone 7.1 mmol/L immediately to the ward nurse as a critical value with a gross hemolysis comment",
+      "Autoverify and release the 7.1 mmol/L result via middleware while adding a reflex serum potassium order",
+      "Suppress the potassium result, document gross hemolysis, and request an immediate recollection",
+      "Apply a mathematical hemolysis correction factor to estimate and report the true plasma potassium",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -269,10 +269,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "HM-SC",
     stem: "A routine EDTA CBC shows an automated platelet count of 42 ×10⁹/L in a healthy preoperative patient with no bruising or bleeding. Your peripheral smear review reveals large platelet clumps and platelets rosetted around neutrophils (platelet satellitism). What is the correct corrective action?",
     options: [
-      "Incubate the EDTA tube at 37°C for 30 minutes and re-run the CBC",
+      "Warm the EDTA tube in a 37°C water bath for 30 minutes to disperse platelet clumps and re-run",
       "Report 42 ×10⁹/L immediately as a critical thrombocytopenia to the surgical team",
-      "Vortex the EDTA tube vigorously for 2 minutes to break up the clumps and repeat",
-      "Recollect the specimen in a 3.2% sodium citrate (light-blue top) tube, re-run, and multiply the platelet count by 1.1",
+      "Vortex the EDTA tube vigorously for 2 minutes to disaggregate the platelet clumps and repeat",
+      "Recollect in a 3.2% sodium citrate tube, re-analyze, and multiply the platelet count by 1.1",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -294,7 +294,7 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "HM-PT",
     stem: "An automated hematology analyzer outputs the following CBC flags on an adult patient with Mycoplasma pneumonia: WBC 9.2 ×10⁹/L, RBC 1.42 ×10¹²/L, Hb 118 g/L, Hct 0.172 L/L, MCV 121 fL, MCHC 686 g/L, PLT 240 ×10⁹/L. What bench procedure resolves this artifact before releasing results?",
     options: [
-      "Perform a saline plasma replacement to correct for lipemia",
+      "Perform an isovolumetric saline plasma replacement to eliminate lipemic turbidity",
       "Dilute the whole blood specimen 1:5 with isotonic saline and multiply RBC by 5",
       "Warm the EDTA tube in a 37°C water bath for 15–30 minutes and immediately re-analyze",
       "Redraw the specimen in a lithium heparin tube to prevent red cell swelling",
@@ -342,10 +342,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "HM-EI",
     stem: "A 71-year-old patient with atrial fibrillation taking apixaban (a direct Factor Xa inhibitor) presents with minor trauma. Routine coagulation screening shows a mildly prolonged PT (15.8 s) and aPTT (41 s), and a reflex lupus anticoagulant screen flags positive. Which statement best applies to Canadian 2026 hemostasis practice?",
     options: [
-      "Direct oral anticoagulants (DOACs) variably prolong PT/aPTT and cause false-positive lupus anticoagulant/inhibitor results; drug-calibrated anti-Xa assays assess drug level when needed",
-      "INR should be used to adjust the patient's daily apixaban dose to a target of 2.0–3.0",
-      "Apixaban is monitored every 6 hours using aPTT, identically to unfractionated heparin",
-      "Protamine sulfate should be added to the plasma in vitro to neutralize apixaban before running lupus testing",
+      "DOACs variably prolong PT/aPTT and cause false-positive lupus screens; drug-calibrated anti-Xa assesses levels",
+      "Routine INR monitoring should guide daily apixaban dose adjustments to maintain a therapeutic target of 2.0–3.0",
+      "Apixaban requires serial aPTT monitoring every 6 hours to maintain a 1.5–2.5× baseline ratio like unfractionated heparin",
+      "Protamine sulfate should be added to patient plasma in vitro to neutralize apixaban before lupus anticoagulant testing",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -393,10 +393,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "HM-RC",
     stem: "An emergency patient presents with mucosal bleeding. Results show: WBC 2.4 ×10⁹/L, Hb 84 g/L, PLT 22 ×10⁹/L, fibrinogen 0.8 g/L, markedly elevated D-dimer, and 68% abnormal promyelocytes with bilobed nuclei and bundles of Auer rods ('faggot cells') on smear. What is the single most urgent action?",
     options: [
-      "Hold the smear until morning rounds for routine hematopathologist sign-out",
-      "Request a leukocyte alkaline phosphatase (LAP) stain before communicating findings",
-      "Report as reactive lymphocytosis because the total WBC count is decreased",
-      "Immediately notify the hematopathologist and attending clinician of suspected acute promyelocytic leukemia (APL) with DIC",
+      "Hold the peripheral blood film in the pathology queue for routine morning hematopathologist sign-out",
+      "Perform a leukocyte alkaline phosphatase (LAP) cytochemical stain before communicating any smear findings",
+      "Report the abnormal cells as reactive lymphocytosis because the patient's total WBC count is decreased",
+      "Immediately alert the hematopathologist and clinician of suspected acute promyelocytic leukemia with DIC",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -417,10 +417,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "HM-ER",
     stem: "A patient's citrated plasma is intensely icteric (bilirubin 310 µmol/L) and lipemic, causing erratic clot-detection errors on a photo-optical coagulation analyzer. Which alternative clot-detection principle overcomes optical turbidity and colour interference?",
     options: [
-      "Nephelometric light-scatter clot detection at 405 nm",
-      "Electromechanical (viscosity-based) steel-ball clot detection",
-      "Chromogenic absorbance monitoring at 540 nm",
-      "Manual tilt-tube water bath reading at 22°C",
+      "Nephelometric optical light-scatter clot detection at 405 nm",
+      "Electromechanical viscosity-based steel-ball clot detection",
+      "Chromogenic spectrophotometric absorbance monitoring at 540 nm",
+      "Manual tilt-tube clot reading in a 22°C water bath",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -441,10 +441,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "HM-SF",
     stem: "While spinning whole blood tubes in an unsealed centrifuge rotor, you hear a sharp glass shatter and the centrifuge vibrates heavily. What is the correct sequence of actions?",
     options: [
-      "Turn off the centrifuge, open the lid immediately once the rotor stops, and wipe blood with 70% alcohol",
-      "Press the emergency brake, open the lid while slowing down, and discard broken glass into a soft biohazard bag",
-      "Keep the centrifuge lid closed for 5 minutes, then spray undiluted bleach directly onto the motor shaft",
-      "Turn off the centrifuge, keep the lid closed for 30 minutes after it comes to a complete stop, don PPE, remove glass with forceps, and disinfect",
+      "Switch off the unit, open the lid immediately once the rotor stops, wipe blood with 70% alcohol, and resume work",
+      "Engage the brake, lift the lid while slowing, and discard broken glass fragments into a soft biohazard autoclave bag",
+      "Switch off the unit, wait 5 minutes for aerosols to settle, then spray undiluted bleach directly onto the motor shaft",
+      "Turn off the unit, keep lid closed 30 minutes after stop, don PPE, remove glass with forceps, and disinfect",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -465,10 +465,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "HM-PR",
     stem: "You arrive at an inpatient ward to collect a CBC and crossmatch on a 24-year-old man who is asleep. His hospital identification wristband is sitting on the bedside table rather than on his arm. How must you proceed?",
     options: [
-      "Verify the name and medical record number on the wristband on the table and draw the blood quietly so he can rest",
-      "Wake the patient, confirm his name verbally, and proceed without waiting for a nurse",
-      "Wake the patient, request that nursing staff verify identity and attach a wristband to the patient, confirm two unique identifiers, obtain consent, and then collect",
-      "Ask the roommate to confirm the sleeping patient's full name and date of birth",
+      "Verify the full name and medical record number on the bedside wristband, then collect the draw quietly while he sleeps",
+      "Wake the patient, confirm his full name and date of birth verbally, and collect the specimen without delaying for nursing",
+      "Have nursing verify ID and band the awake patient, confirm two identifiers and consent, then collect",
+      "Ask the patient's roommate to verify the sleeping patient's full name and birth date, then label the tubes at bedside",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -489,10 +489,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "HM-QA",
     stem: "Quarterly centrifuge validation for coagulation platelet-poor plasma (PPP) yields the following residual plasma platelet counts: Centrifuge 1 = 1 ×10⁹/L; Centrifuge 2 = 0 ×10⁹/L; Centrifuge 3 = 4 ×10⁹/L; Centrifuge 4 = 12 ×10⁹/L. Which action is required?",
     options: [
-      "All four centrifuges pass and may be used for routine PT and aPTT testing",
-      "Remove Centrifuge 4 from coagulation service because PPP must have a platelet count <10 ×10⁹/L",
-      "Only Centrifuge 2 (0 ×10⁹/L) is acceptable for routine hemostasis testing",
-      "Remove Centrifuges 1, 3, and 4 from service until platelet counts reach exactly 0 ×10⁹/L",
+      "All four centrifuges pass validation because PPP permits up to 15 ×10⁹/L residual platelets",
+      "Remove Centrifuge 4 from coagulation service because PPP requires a platelet count <10 ×10⁹/L",
+      "Approve only Centrifuge 2 (0 ×10⁹/L) and restrict the remaining units to routine hematology",
+      "Remove Centrifuges 1, 3, and 4 from service until residual platelet counts reach 0 ×10⁹/L",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -542,10 +542,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "MB-SC",
     stem: "A solid, formed stool specimen arrives in microbiology with a request for Clostridioides difficile toxin/NAAT testing from an inpatient on antibiotics. What is the correct specimen-handling action?",
     options: [
-      "Reject the formed stool specimen and notify the care unit that only unformed/diarrheal stool is acceptable",
-      "Accept the specimen, emulsify it in sterile saline, and run toxin A/B EIA immediately",
-      "Add 10% formalin preservative and refrigerate for 72 hours before testing",
-      "Request three consecutive formed stool specimens collected 8 hours apart",
+      "Reject the formed stool and notify the unit that only unformed stool is acceptable",
+      "Accept the formed stool, emulsify in sterile saline, and run toxin A/B EIA immediately",
+      "Preserve the specimen in 10% formalin and refrigerate for 72 hours prior to NAAT testing",
+      "Hold testing and request three consecutive formed stool specimens collected 8 hours apart",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -617,10 +617,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "MB-RC",
     stem: "You examine an auramine-rhodamine fluorochrome smear of an inpatient's sputum and observe numerous bright yellow-orange fluorescent slender beaded bacilli (confirmed positive on Ziehl-Neelsen). What is the immediate priority reporting action?",
     options: [
-      "Wait 6 weeks for Lowenstein-Jensen culture confirmation before alerting anyone",
-      "Telephone the critical AFB smear result immediately to the attending clinician and Infection Prevention and Control (IPAC)",
-      "Enter the preliminary result into the LIS for routine evening batch review",
-      "Discard the specimen and request a repeat sputum in 48 hours",
+      "Wait up to 6 weeks for Lowenstein-Jensen mycobacterial culture confirmation before alerting the care team",
+      "Phone the critical AFB smear result immediately to the clinician and Infection Prevention and Control",
+      "Enter the preliminary smear finding into the LIS queue for routine evening batch electronic review",
+      "Hold the smear report pending a repeat early-morning sputum specimen collected 48 hours later",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -641,10 +641,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "MB-ER",
     stem: "Which physical sterilization parameters are standard for a gravity-displacement steam autoclave sterilizing routine microbiology media and biohazard loads, and which biological indicator validates its efficacy?",
     options: [
-      "100°C at 35 kPa (5 psi) for 10 minutes; validated with Escherichia coli",
-      "160°C dry heat at ambient pressure for 15 minutes; validated with Staphylococcus aureus",
-      "70°C moist heat at 103.4 kPa for 60 minutes; validated with Bacillus atrophaeus spores",
-      "121°C at 103.4 kPa (15 psi) for 15–25 minutes; validated with Geobacillus stearothermophilus spores",
+      "100°C steam at 35 kPa for 10 minutes; validated with Escherichia coli indicator strips",
+      "160°C dry heat at ambient pressure for 15 minutes; validated with Staphylococcus aureus strips",
+      "70°C moist heat at 103.4 kPa for 60 minutes; validated with Bacillus atrophaeus spore strips",
+      "121°C at 103.4 kPa for 15–25 minutes; validated with Geobacillus stearothermophilus spores",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -665,10 +665,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "MB-SF",
     stem: "Which practice maintains proper laminar airflow containment and operator protection when processing a sputum specimen inside a Class II Biological Safety Cabinet (BSC)?",
     options: [
-      "Leave the germicidal UV lamp ON during specimen plating to continuously disinfect the deck",
-      "Stock the work surface with extra racks and open Bunsen burners to maximize efficiency",
-      "Work well toward the rear of the work surface, keep the front grille clear, and limit rapid arm movements in and out",
-      "Turn off the cabinet blower while vortexing specimens to reduce air turbulence",
+      "Keep the germicidal UV lamp ON throughout specimen plating to continuously disinfect the work deck",
+      "Stock the interior deck with extra racks and an open Bunsen burner to maintain sterile plating",
+      "Work toward the rear of the deck, keep the front grille unobstructed, and minimize rapid arm movements",
+      "Switch off the cabinet blower while vortexing sputum samples to minimize internal air turbulence",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -689,10 +689,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "MB-SF",
     stem: "A blood culture bottle grows large, grey, non-hemolytic 'Medusa-head' colonies of Gram-positive spore-forming bacilli that are catalase-positive and non-motile, raising suspicion for Bacillus anthracis. Under Canadian biosafety regulations, which agency governs pathogen biosafety legislation, and what is your immediate action?",
     options: [
-      "Public Health Agency of Canada (PHAC); stop routine bench manipulation, contain inside a Class II BSC, and immediately notify the supervisor and provincial public health lab",
-      "Canadian Food Inspection Agency (CFIA); perform Kirby-Bauer testing on the open bench to confirm penicillin susceptibility",
-      "Health Canada Blood Directorate; autoclave the plate immediately without notifying anyone",
-      "CSMLS Regulatory Board; ship the open plate by regular hospital courier to the reference lab",
+      "Public Health Agency of Canada (PHAC); halt bench work, contain in a Class II BSC, and alert supervisor and public health lab",
+      "Canadian Food Inspection Agency (CFIA); perform Kirby-Bauer disk diffusion on the open bench to confirm penicillin susceptibility",
+      "Health Canada Blood Directorate; autoclave the suspicious blood agar plates immediately before notifying the microbiology director",
+      "CSMLS Regulatory Board; tape the culture plate closed and ship via routine hospital courier to the provincial reference laboratory",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -717,9 +717,9 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     stem: "A single precious cerebrospinal fluid (CSF) tube arrives containing only 300 µL of fluid, with requests for cell count and differential, bacterial C&S, glucose, and total protein. There is insufficient volume to run all four tests. What is the most appropriate professional action?",
     options: [
       "Reject the specimen as quantity not sufficient (QNS) and request a repeat lumbar puncture",
-      "Dilute the CSF 1:4 with sterile saline so all four departments receive a portion",
+      "Dilute the CSF 1:4 with sterile isotonic saline so all four benches receive a portion",
       "Contact the ordering physician to establish clinical testing priorities for the limited volume",
-      "Process glucose and total protein first and discard the remainder",
+      "Process routine glucose and total protein first and cancel the remaining requested assays",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -740,10 +740,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "MB-QA",
     stem: "Weekly Kirby-Bauer disk diffusion QC using Staphylococcus aureus ATCC 25923 yields a cefoxitin zone of 19 mm (acceptable CLSI range: 23–29 mm) for two consecutive days across the same cartridge. Which factor most likely explains consistently smaller-than-expected zone sizes?",
     options: [
-      "Bacterial suspension was prepared too lightly (equivalent to 0.25 McFarland)",
-      "Mueller-Hinton agar depth was poured too thinly (2 mm instead of 4 mm)",
-      "Inoculum was too heavy (>0.5 McFarland) or the antibiotic disks deteriorated from improper room-temperature storage",
-      "The plate was incubated at 35°C in ambient air for 18 hours",
+      "Bacterial inoculum was prepared too lightly (0.25 McFarland) before streaking the Mueller-Hinton plate",
+      "Mueller-Hinton agar plates were poured too thinly (2 mm instead of 4 mm), enhancing radial diffusion",
+      "Inoculum was too heavy (>0.5 McFarland) or cefoxitin disks degraded from room-temperature storage",
+      "Inoculated Mueller-Hinton plates were incubated at 35°C in ambient air for a full 18-hour cycle",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -769,10 +769,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "TM-SC",
     stem: "Under current Canadian transfusion medicine standards (CSA Z902 / CSTM), what is the maximum validity window of a pre-transfusion blood specimen for RBC crossmatching if the patient has been transfused or pregnant within the past 3 months?",
     options: [
-      "24 hours from collection",
-      "14 days from collection",
-      "30 days from collection if stored at 1–6°C",
-      "96 hours (4 days) from collection (with day of collection counted as Day 0)",
+      "24 hours from specimen collection when stored at 1–6°C",
+      "14 days from specimen collection when antibody screen is negative",
+      "30 days from specimen collection when refrigerated at 1–6°C",
+      "96 hours (4 days) from specimen collection",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -796,10 +796,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "TM-PT",
     stem: "You complete a tube indirect antiglobulin test (IAT) antibody screen and observe no agglutination at the AHG phase. You add 1 drop of IgG-sensitized Coombs check cells, centrifuge, and again see NO agglutination (0). What does this mean and what must you do?",
     options: [
-      "Confirm the antibody screen as truly negative and release results",
-      "The AHG test is invalid (AHG was likely omitted or neutralized by inadequate washing); document and repeat the entire test",
-      "Add two more drops of check cells and incubate at 37°C for 15 minutes",
-      "Report a positive autoantibody caused by prozone effect",
+      "Confirm the antibody screen as truly negative, document check-cell addition, and release results",
+      "Deem the AHG test invalid due to missing or neutralized AHG; document and repeat the test",
+      "Add two additional drops of IgG check cells, incubate at 37°C for 15 minutes, and re-centrifuge",
+      "Interpret the negative check-cell reaction as a positive autoantibody caused by prozone",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -844,10 +844,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "TM-EI",
     stem: "Five days after receiving 2 units of crossmatch-compatible RBCs, a patient develops a low-grade fever (38.3°C), dark urine, and a hemoglobin drop of 22 g/L. Pre-transfusion screen and DAT were negative, but the post-transfusion DAT is 2+ (IgG positive, C3d negative) and antibody identification reveals anti-Jkᵃ. What reaction occurred and what is the lifelong transfusion rule?",
     options: [
-      "Acute hemolytic transfusion reaction; give washed RBCs for 30 days",
-      "Delayed hemolytic transfusion reaction (DHTR) via anamnestic response; transfuse Jk(a−) antigen-negative RBCs for life, even if anti-Jkᵃ later becomes undetectable",
-      "Febrile non-hemolytic transfusion reaction; premedicate with acetaminophen before future units",
-      "TRALI; permanently restrict the patient to female-only donor plasma",
+      "Acute hemolytic transfusion reaction from clerical error; transfuse saline-washed RBCs for 30 days",
+      "Delayed hemolytic transfusion reaction (anamnestic); transfuse Jk(a−) RBCs for life even if screen-negative",
+      "Febrile non-hemolytic transfusion reaction; premedicate with oral acetaminophen before future units",
+      "Transfusion-related acute lung injury (TRALI); restrict future plasma to multiparous female donors",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -868,10 +868,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "TM-RC",
     stem: "Thirty minutes after starting a unit of RBCs, a ward nurse calls the transfusion service reporting that the patient's temperature has risen from 37.2°C to 38.5°C with chills. What immediate clinical and reporting instructions must be followed?",
     options: [
-      "Slow the infusion rate by half and finish the unit within 4 hours",
-      "Administer diphenhydramine and continue the transfusion if no hives appear",
-      "Stop the transfusion immediately, keep the IV line open with 0.9% normal saline, perform a bedside clerical check, notify the physician, and return the unit with post-transfusion samples to the blood bank",
-      "Discard the blood bag on the ward and draw a fresh type and screen tomorrow",
+      "Reduce the RBC infusion rate by half, monitor vital signs every 15 minutes, and complete the unit within 4 hours",
+      "Pause briefly to administer IV diphenhydramine, then resume the RBC transfusion slowly if no urticaria develops",
+      "Stop the transfusion, keep IV open with saline, check ID, notify the physician, and return the bag and samples",
+      "Discontinue the infusion, discard the blood bag in ward waste, and draw a fresh type and screen tomorrow",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -892,8 +892,8 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "TM-ER",
     stem: "Under 2026 Canadian Blood Services (CBS) standards, what are the required storage conditions and shelf life for pathogen-reduced (psoralen-treated) platelet components?",
     options: [
-      "1–6°C without agitation for up to 42 days",
-      "−18°C or colder for up to 1 year",
+      "1–6°C without mechanical agitation for up to 42 days",
+      "−18°C or colder in a monitored freezer for up to 1 year",
       "20–24°C with occasional manual rocking for up to 5 days",
       "20–24°C with continuous gentle agitation for up to 7 days",
     ],
@@ -919,10 +919,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "TM-SF",
     stem: "A mother donates a directed unit of RBCs for her son undergoing urgent surgery, and both are Group A RhD-positive. What mandatory blood component modification is required before transfusion, which cells does it inactivate, and what is the resulting maximum RBC shelf life?",
     options: [
-      "Washing with sterile saline; removes donor neutrophils; 7-day expiry",
-      "Gamma or X-ray irradiation; inactivates viable donor T-lymphocytes to prevent TA-GVHD; expires 14 days post-irradiation or 28 days from collection, whichever comes first",
-      "Leukoreduction alone at bedside; removes all donor antibodies; 42-day expiry",
-      "Freezing with glycerol; inactivates donor cytokines; 24-hour expiry",
+      "Saline washing; removes donor neutrophils and plasma proteins; expires 7 days post-wash or at original expiry, whichever is earlier",
+      "Gamma/X-ray irradiation; inactivates donor T-lymphocytes; expires 14 days post-irradiation or 28 days from collection, whichever is earlier",
+      "Bedside leukoreduction alone; removes donor antibodies and residual lymphocytes; retains the full 42-day shelf life from collection",
+      "Glycerol freezing and deglycerolization; inactivates donor cytokines and complement; expires 24 hours post-thaw in an open system",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -946,10 +946,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "TM-PR",
     stem: "A pre-transfusion EDTA specimen arrives in the blood bank with the patient's surname spelled 'MacDonald' on the tube label and 'McDonald' on the requisition. This is the third labeling discrepancy from the same nursing unit this week. What is the correct immediate and quality-follow-up action?",
     options: [
-      "Have the ward nurse phone the blood bank to verify the spelling, correct the tube label yourself, and run the crossmatch",
-      "Accept the tube because the health card number matches, and add an informal sticky note",
-      "Reject the specimen and request a properly labeled recollection; document the nonconformance and escalate to the supervisor/risk management for root-cause analysis",
-      "Run the ABO/Rh on the tube now, but wait for a second tube before issuing RBCs",
+      "Have the ward nurse verify the spelling by telephone, amend the tube label yourself, and proceed with crossmatching",
+      "Accept the specimen because the health card number matches, attach an informal note, and verbally remind the charge nurse",
+      "Reject and request recollection; document the nonconformance and escalate for root-cause analysis",
+      "Complete the ABO/Rh typing on this specimen now, hold RBC issue for a second sample, and log an informal shift reminder",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -970,10 +970,10 @@ export const DIAGNOSTIC_QUESTIONS: Question[] = [
     dacumCode: "TM-PR",
     stem: "During a code-blue emergency on a busy ward while you are delivering emergency blood products, a distressed clinician asks you—a certified Canadian Medical Laboratory Technologist (MLT)—to quickly insert a peripheral intravenous (IV) line into the patient. What is the legally and ethically appropriate response?",
     options: [
-      "Insert the IV line immediately because it is a life-threatening emergency",
-      "Respectfully refuse because IV line insertion is outside an MLT's authorized scope of practice, and stay ready to assist within your scope",
-      "Attempt insertion once and call the nurse only if you miss the vein",
-      "Ask a medical laboratory assistant (MLA) to insert the IV line instead",
+      "Insert the peripheral IV line immediately because emergency resuscitation overrides scope-of-practice rules",
+      "Decline politely as IV insertion is outside MLT scope of practice, and remain ready to assist within scope",
+      "Attempt one peripheral IV insertion under the clinician's verbal order and call a nurse if access fails",
+      "Delegate peripheral IV insertion to an accompanying medical laboratory assistant (MLA) while preparing blood",
     ],
     correctIndex: 1,
     analogyRationale:

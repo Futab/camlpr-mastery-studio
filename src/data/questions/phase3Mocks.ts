@@ -25,10 +25,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-SF",
     stem: "Immediately after completing an inpatient chemistry venipuncture, the needle safety shield fails to lock and the contaminated needle punctures a technologist's gloved thumb, drawing a small drop of blood. Under Canadian CCOHS bloodborne pathogen guidelines, what is the correct immediate first-aid and post-exposure protocol?",
     options: [
-      "Allow gentle bleeding, wash thoroughly with soap and running water without squeezing or applying bleach, report immediately to Occupational Health/ED for timely HIV/HBV/HCV risk assessment, and discard used needles uncapped into a puncture-resistant sharps container",
-      "Squeeze and milk the puncture site aggressively for 5 minutes, scrub with 1:10 sodium hypochlorite bleach, recap the needle carefully, and report at the end of the shift",
-      "Cover the glove puncture with sterile gauze without washing so Occupational Health can inspect the blood, and place the needle in a red biohazard bag",
-      "Soak the thumb in 70% isopropanol for 15 minutes and wait 72 hours to see if local redness develops before notifying the supervisor",
+      "Allow gentle bleeding, wash with soap and running water, place the uncapped needle in a sharps container, and report immediately to Occupational Health",
+      "Squeeze and milk the puncture site aggressively for 5 minutes, scrub with 1:10 sodium hypochlorite bleach, carefully recap the needle, and report at shift end",
+      "Cover the gloved thumb with sterile gauze without washing so Occupational Health can inspect the blood, and place the contaminated needle in a biohazard bag",
+      "Soak the punctured thumb in 70% isopropanol for 15 minutes, wrap with a pressure bandage, and wait 72 hours for local redness before notifying the supervisor",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -53,10 +53,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-SF",
     stem: "To prepare a 1.0 mol/L working sulfuric acid reagent from concentrated 18 mol/L sulfuric acid (H₂SO₄), which dilution sequence, engineering control, and WHMIS 2015 (GHS) hazard pictogram are required in a Canadian clinical chemistry laboratory?",
     options: [
-      "Pour distilled water rapidly into concentrated acid on the open bench; Exclamation Mark pictogram inside a black circle",
-      "Mix equal volumes of acid and water simultaneously inside a Class II biosafety cabinet; Flame Over Circle pictogram",
-      "Slowly add concentrated acid to cold reagent water (never water to acid) inside a chemical fume hood wearing acid-resistant PPE; Corrosion pictogram inside a red-bordered diamond",
-      "Heat the water to 60°C first and add acid in a closed centrifuge tube; WHMIS Class E black-and-white corrosive circle",
+      "Pour cold distilled water rapidly into concentrated acid on an open chemistry bench wearing nitrile gloves; Exclamation Mark pictogram inside a red diamond",
+      "Combine equal volumes of concentrated acid and reagent water simultaneously inside a Class II biosafety cabinet; Flame Over Circle pictogram in a red diamond",
+      "Slowly add concentrated acid to cold reagent water inside a chemical fume hood wearing acid-resistant PPE; Corrosion pictogram inside a red diamond",
+      "Pre-warm reagent water to 60°C and add concentrated acid inside a capped centrifuge tube on the bench; WHMIS Class E black-and-white circular corrosive symbol",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -80,10 +80,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-SC",
     stem: "An outpatient walks briskly into the clinic and has venipuncture performed while standing upright rather than seated; on the same bench, a neonatal heel-stick serum bilirubin specimen sits uncovered under bright fluorescent lamps for 3 hours before analysis. How do these two controllable pre-analytical variables distort results?",
     options: [
-      "Upright posture hemodilutes serum proteins by 10%; bright light falsely INCREASES bilirubin via oxidation",
-      "Upright posture concentrates non-filterable analytes (albumin, total protein, protein-bound calcium, lipids) by ~8–10% via fluid shift; bright light photo-oxidizes bilirubin, falsely DECREASING measured bilirubin",
-      "Upright posture lowers potassium by 2.0 mmol/L; fluorescent light stabilizes conjugated bilirubin",
-      "Neither posture nor light exposure measurably alters chemistry analytes once the tube has clotted",
+      "Upright posture hemodilutes serum albumin and total protein by ~10%; fluorescent light oxidizes bilirubin and falsely INCREASES total bilirubin",
+      "Upright posture concentrates non-filterable proteins, calcium, and lipids by ~8–10%; bright light photo-oxidizes bilirubin, falsely DECREASING results",
+      "Upright posture lowers serum potassium and urea by 2.0 mmol/L via renal shift; fluorescent light stabilizes conjugated bilirubin during bench delays",
+      "Neither standing posture nor ambient light alters chemistry analytes once the specimen has clotted and serum is separated from red cells by gel",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -104,10 +104,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-SC",
     stem: "An inpatient receiving a continuous peripheral IV infusion of 5% dextrose in water (D5W) in the left forearm has routine morning chemistry drawn from the left antecubital vein directly ABOVE the active IV site. Results trigger delta-check flags: Na⁺ 112 mmol/L (previous 139), K⁺ 2.8 mmol/L (previous 4.1), Cl⁻ 80 mmol/L (previous 102), Glucose 42.5 mmol/L (previous 5.6), and Total Protein 44 g/L (previous 72). What is the root cause and required action?",
     options: [
-      "Sudden onset of diabetic hyperosmolar coma; telephone the critical glucose of 42.5 mmol/L immediately so insulin can be started",
-      "K₂EDTA carryover from wrong order of draw; repeat sodium only on a direct ISE",
-      "In vitro hemolysis during aspiration; spin the specimen a second time and release glucose and sodium",
-      "IV fluid (D5W) contamination diluting all blood constituents while massively spiking glucose; withhold/reject the results, notify the care unit, and request recollection from the opposite arm",
+      "Acute diabetic hyperosmolar hyperglycemic state (HHS); immediately telephone the critical glucose of 42.5 mmol/L so IV insulin therapy can begin",
+      "K₂EDTA anticoagulant carryover from an incorrect order of draw; repeat sodium on a direct ISE and release the remaining electrolytes and glucose",
+      "In vitro hemolysis caused by excessive syringe aspiration vacuum; recentrifuge the serum separator tube and release glucose, sodium, and chloride",
+      "IV D5W contamination diluting blood analytes while spiking glucose; reject the results, notify the ward, and recollect from the opposite arm",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -128,10 +128,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-QA",
     stem: "Over four consecutive morning runs of serum urea on an automated chemistry analyzer, Level 1 QC plots steadily at +1.2 SD, +1.5 SD, +1.7 SD, and +1.9 SD (while Level 2 hovers near +0.6 SD). Not a single QC value has crossed ±2 SD. Which Westgard multi-rule is violated, and what type of analytical error does it signal?",
     options: [
-      "No rule is violated because values remain inside ±2 SD; accept all four runs and report patient results",
-      "4_1s rejection rule; systematic error (such as gradual reagent evaporation or subtle calibration drift) detected before controls breach ±2 SD",
-      "R_4s rejection rule; isolated random pipetting error affecting only Day 4",
-      "2_2s warning rule; acceptable physiological variance across reagent days",
+      "No Westgard rule is violated because all points remain within ±2 SD; accept all four analytical runs and release patient urea results",
+      "4_1s rejection rule; signals systematic error such as reagent evaporation or calibration drift before controls breach ±2 SD",
+      "R_4s rejection rule; signals an isolated random pipetting or bubble error affecting only Day 4 while earlier runs stay acceptable",
+      "2_2s warning rule; reflects expected day-to-day reagent stability variation that requires monitoring without halting patient testing",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -152,10 +152,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-QA",
     stem: "A Canadian hospital chemistry department transitions its serum alkaline phosphatase (ALP) assay from a legacy DEA-buffer method to a newly standardized IFCC AMP-buffer enzymatic method on a replacement analyzer. What key analytical consequence must be anticipated, and what minimum sample size is required under CLSI EP28 to verify a transferred manufacturer reference interval?",
     options: [
-      "Reference intervals never change between methodologies; run 2 levels of commercial QC once and adopt the old interval",
-      "Only calibration slope changes; verify the reference interval by testing 5 hospitalized ICU patients",
-      "Reference intervals only change when a new lot of the exact same reagent arrives; no patient verification is needed",
-      "Changing testing methodology alters reference intervals; verify a transferred interval using at least 20 healthy reference individuals (if >2 fall outside, establish a new interval using ≥120 healthy individuals)",
+      "Reference intervals stay identical across IFCC and DEA buffers; run two levels of commercial QC once and retain the legacy hospital limits",
+      "Only the calibration slope shifts slightly while intervals stay unchanged; verify transfer by testing 5 hospitalized ICU patients on both units",
+      "Reference intervals change only when switching reagent lots on the same method; no healthy-subject verification is required for new methods",
+      "Changing methodology shifts reference intervals; verify the transferred interval with ≥20 healthy individuals (or establish anew using ≥120 if >2 fail)",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -225,10 +225,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-ER",
     stem: "High-throughput automated chemistry analyzers routinely perform bichromatic spectrophotometry—measuring absorbance simultaneously at a primary analytical wavelength (where the chromogen absorbs maximally) and a secondary reference wavelength (where the chromogen does not absorb), then subtracting the secondary absorbance. What operational problem does bichromatic analysis reduce?",
     options: [
-      "Complete elimination of the need for calibration curves or reagent blanks",
+      "Complete elimination of periodic multi-point calibration curves, reagent blanks, and internal quality control runs",
       "Non-specific background optical interference from mild hemolysis, icterus, lipemia, or minor cuvette scratches",
-      "Electrolyte exclusion errors on indirect ion-selective electrodes",
-      "Stray-light degradation of the deuterium UV light source",
+      "Electrolyte exclusion artifacts caused by severe hyperlipidemia or hyperproteinemia on indirect ion-selective electrodes",
+      "High-absorbance stray-light nonlinearity and monochromator bandpass widening caused by damaged diffraction gratings",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -249,10 +249,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-ER",
     stem: "A Canadian core laboratory measures small-molecule serum cortisol via a competitive chemiluminescent immunoassay and large-molecule serum β-hCG via a two-site non-competitive ('sandwich') immunometric assay. How does measured light signal relate to analyte concentration in each format, and which format is vulnerable to the high-dose 'hook' effect?",
     options: [
-      "Competitive assay signal is INVERSELY proportional to analyte concentration; non-competitive sandwich signal is DIRECTLY proportional and is vulnerable to the high-dose hook effect (falsely low result at extreme antigen excess, exposed by dilution)",
-      "Competitive assay signal is DIRECTLY proportional to analyte concentration; non-competitive sandwich signal is INVERSELY proportional and immune to antigen excess",
-      "Both competitive and non-competitive formats produce signals DIRECTLY proportional to concentration; only competitive assays show a high-dose hook effect",
-      "Both formats produce signals INVERSELY proportional to concentration; high-dose hook effects cause falsely ELEVATED results",
+      "Competitive signal is INVERSELY proportional; sandwich signal is DIRECTLY proportional and vulnerable to high-dose hook effect (falsely low)",
+      "Competitive signal is DIRECTLY proportional to concentration; sandwich signal is INVERSELY proportional and fully immune to antigen excess errors",
+      "Both competitive and sandwich assays generate signals DIRECTLY proportional to concentration; only competitive assays show a high-dose hook effect",
+      "Both competitive and sandwich assays produce signals INVERSELY proportional to concentration; high-dose hook effects cause falsely ELEVATED values",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -273,10 +273,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-ER",
     stem: "On an automated arterial blood gas analyzer, how does the Severinghaus pCO₂ electrode measure dissolved carbon dioxide in whole blood, and which primary standard solutions calibrate the companion pH electrode?",
     options: [
-      "Hydrogen ions (H⁺) diffuse across a silicone membrane into a silver cathode generating amperometric current; barbital buffers (pH 6.8 and 8.6) calibrate the pH electrode",
-      "Bicarbonate ions (HCO₃⁻) pass selectively across a valinomycin membrane; isotonic saline calibrates the pH electrode",
-      "Carbon dioxide is reduced electrochemically at a platinum cathode polarized at −0.65 V; TRIS buffers calibrate the pH electrode",
-      "Dissolved CO₂ gas diffuses across a gas-permeable Teflon/silicone membrane into an internal bicarbonate layer, forming carbonic acid (H₂CO₃) and lowering internal pH measured by an inner glass pH electrode; NIST-traceable primary standard phosphate buffers (pH ~6.84 and ~7.38) calibrate the pH electrode",
+      "Blood H⁺ ions cross a silicone membrane to a silver cathode generating amperometric current; barbital buffers (pH 6.8 and 8.6) calibrate the pH electrode",
+      "Plasma HCO₃⁻ ions pass selectively across a valinomycin membrane into KCl electrolyte; isotonic saline and acetic acid calibrate the pH electrode",
+      "Dissolved CO₂ is reduced amperometrically at a platinum cathode polarized at −0.65 V; TRIS buffers (pH 7.0 and 9.0) calibrate the pH electrode",
+      "Dissolved CO₂ crosses a gas-permeable membrane into bicarbonate buffer, altering inner glass pH; NIST phosphate buffers (~6.84, ~7.38) calibrate pH",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -298,10 +298,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-QA",
     stem: "Why do Canadian accreditation and CLSI C46 quality assurance protocols require THREE levels of quality control (acidosis/hypoxic, normal, and alkalosis/hyperoxic) for blood gas analyzers rather than two, and which pre-analytical specimen defect most frequently causes sudden aspiration blockages and erratic electrode drift?",
     options: [
-      "Three levels substitute for periodic 2-point slope calibration; excess ambient light exposure clogs the electrode chamber",
-      "Three levels are only required to check co-oximetry hemoglobin; using plastic syringes instead of glass causes aspiration clots",
-      "Three levels verify analytical accuracy across critical low (acidotic/hypoxic), normal, and high (alkalotic/hyperoxic) decision ranges; fibrin micro-clots from inadequate heparin mixing clog sample pathways and coat electrode membranes",
-      "Three levels automatically correct for patient core body temperature; leaving blood on ice for 10 minutes causes fibrin clotting",
+      "Three QC levels substitute for periodic 1-point drift and 2-point slope calibrations; ambient light exposure causes tubing blockages",
+      "Three QC levels verify co-oximetry hemoglobin fractions exclusively; using plastic rather than glass syringes triggers aspiration clots",
+      "Three QC levels verify low (acidotic), normal, and high (alkalotic) clinical decision ranges; fibrin micro-clots clog lines and coat membranes",
+      "Three QC levels automatically adjust measurements for patient core temperature; placing heparinized syringes on ice causes fibrin clotting",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -347,10 +347,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-PR",
     stem: "During an evening shift, a newly hired ward nurse whose Point-of-Care Testing (POCT) glucometer certification has not yet been completed asks the laboratory POCT technologist to lend their supervisor operator barcode 'just for tonight' so she can unlock the bedside meter. Under Canadian ISO 15189:2022 and CSA Z22870 POCT governance, what is the required professional response?",
     options: [
-      "Lend the barcode for the single shift as long as the nurse promises to document her real initials in the nursing chart",
-      "Politely refuse to share operator credentials (sharing barcodes violates traceability and accreditation), advise having a certified colleague perform bedside testing or sending urgent samples to the core lab, and help arrange prompt POCT competency certification",
-      "Disable operator lockout globally on the hospital's POCT middleware until staffing improves",
-      "Report the nurse to hospital security and refuse to process any core-lab blood specimens from that ward",
+      "Lend the supervisor operator barcode for one shift provided the nurse manually records her own initials beside each bedside glucose result in the chart",
+      "Refuse barcode sharing (breaches traceability), direct urgent tests to a certified peer or core lab STAT, and help arrange prompt POCT certification",
+      "Temporarily disable operator lockout globally across the hospital POCT middleware network until night-shift nursing certification catches up",
+      "Report the nurse immediately to hospital security for an accreditation violation and suspend processing of routine core-lab specimens from that ward",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -374,10 +374,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-EI",
     stem: "An asymptomatic patient with IgG multiple myeloma (Total Protein 126 g/L, Albumin 31 g/L) has the following verified core chemistry electrolytes (all QC in control): Na⁺ 135 mmol/L, K⁺ 4.1 mmol/L, Cl⁻ 110 mmol/L, HCO₃⁻ 26 mmol/L — yielding a calculated Anion Gap of −1 mmol/L (Ref: 8–16 mmol/L). What physiological mechanism best accounts for this low/negative Anion Gap?",
     options: [
-      "Accumulation of unmeasured ketoacids and lactic acid consuming serum bicarbonate",
-      "Severe hyperalbuminemia adding excess negatively charged protein anions",
-      "Abundant positively charged (cationic) IgG paraproteins act as unmeasured cations, forcing Cl⁻ upward to preserve electroneutrality and collapsing the Anion Gap (while also prompting a direct-ISE check for pseudohyponatremia)",
-      "Acute watery diarrhea causing isolated loss of sodium without chloride shift",
+      "Accumulation of unmeasured organic ketoacids and lactic acid consuming plasma bicarbonate and lowering calculated sodium",
+      "Marked hyperalbuminemia introducing excess negatively charged plasma protein anions that depress measured serum chloride",
+      "Positively charged (cationic) IgG paraproteins act as unmeasured cations, raising Cl⁻ for electroneutrality and collapsing the AG",
+      "Acute secretory diarrhea causing isolated gastrointestinal loss of sodium ions without any compensatory shift in serum chloride or bicarbonate",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -398,10 +398,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-PT",
     stem: "An adult patient in hyperosmolar hyperglycemic state (HHS) presents with a verified direct-ISE plasma sodium of 128 mmol/L and serum glucose of 33.6 mmol/L (baseline normal ~5.6 mmol/L). Using the standard Canadian SI Katz correction factor (+1.6 mmol/L Na⁺ for every 5.6 mmol/L glucose increase above 5.6 mmol/L), what is the patient's corrected sodium and underlying physiological mechanism?",
     options: [
-      "Corrected Na⁺ = 120 mmol/L; indirect-ISE electrolyte exclusion artifact",
-      "Corrected Na⁺ = 130 mmol/L; SIADH-mediated free-water retention with low serum osmolality",
-      "Corrected Na⁺ = 144 mmol/L; laboratory glucose interference on the sodium glass membrane",
-      "Corrected Na⁺ = 136 mmol/L; hyperosmolar extracellular glucose pulls intracellular water into plasma, causing true hypertonic translocational hyponatremia",
+      "Corrected Na⁺ = 120 mmol/L; indirect-ISE electrolyte exclusion artifact caused by plasma water displacement from glucose",
+      "Corrected Na⁺ = 130 mmol/L; SIADH-mediated free-water retention accompanied by markedly decreased measured serum osmolality",
+      "Corrected Na⁺ = 144 mmol/L; direct chemical interference of elevated glucose across the sodium-selective glass electrode membrane",
+      "Corrected Na⁺ = 136 mmol/L; hyperosmolar extracellular glucose draws intracellular water into plasma (translocational hyponatremia)",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -422,10 +422,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-EI",
     stem: "An endurance runner collapses with exertional heat stroke and severe lactic acidosis: arterial pH 7.24, core temperature 39.2°C, and elevated RBC 2,3-bisphosphoglycerate (2,3-BPG). How do decreased pH, elevated temperature, and increased 2,3-BPG alter the oxyhemoglobin dissociation curve, hemoglobin's oxygen affinity, and P50?",
     options: [
-      "Shift the curve to the LEFT (P50 decreases), increasing hemoglobin's oxygen affinity and trapping O₂ on hemoglobin",
-      "Shift the curve to the RIGHT (P50 increases), decreasing hemoglobin's oxygen affinity so oxygen unloads more readily to active tissues (Bohr effect)",
-      "Leave the curve unchanged while permanently oxidizing Fe²⁺ heme iron into methemoglobin (Fe³⁺)",
-      "Shift the curve to the RIGHT (P50 decreases), preventing carbon dioxide transport in plasma",
+      "Shift the curve LEFT (P50 decreases), increasing hemoglobin's oxygen affinity and restricting O₂ unloading to active tissues",
+      "Shift the curve RIGHT (P50 increases), decreasing hemoglobin's O₂ affinity so oxygen unloads readily to tissues (Bohr effect)",
+      "Leave the curve position unchanged while permanently oxidizing ferrous (Fe²⁺) heme iron into non-oxygen-binding methemoglobin (Fe³⁺)",
+      "Shift the curve RIGHT (P50 decreases), increasing hemoglobin's oxygen affinity while blocking carbon dioxide transport in plasma",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -446,10 +446,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-RC",
     stem: "A 17-year-old presents to a Canadian emergency department 6 hours after an acute aspirin (salicylate) overdose with tinnitus, deep rapid breathing, and confusion. Verified arterial blood gas and electrolytes show: pH 7.43 (Ref 7.35–7.45), pCO₂ 2.9 kPa (22 mmHg; Ref 4.7–6.0 kPa / 35–45 mmHg), HCO₃⁻ 14 mmol/L (Ref 22–26), Na⁺ 140 mmol/L, Cl⁻ 102 mmol/L, and serum salicylate 5.4 mmol/L (toxic critical >3.6 mmol/L). How are these findings interpreted and reported?",
     options: [
-      "Mixed primary respiratory alkalosis AND high-anion-gap metabolic acidosis (AG = 24 mmol/L); immediately telephone the critical toxic salicylate and severely abnormal ABG/bicarbonate results with documented read-back",
-      "Simple fully compensated respiratory alkalosis with a normal Anion Gap; release electronically as routine without calling",
-      "Simple uncompensated metabolic alkalosis caused by vomiting; repeat the blood gas in 4 hours",
-      "Pre-analytical air-bubble artifact because pH lies inside 7.35–7.45; reject the specimen and ask for recollection",
+      "Mixed respiratory alkalosis and high-AG metabolic acidosis (AG 24 mmol/L); immediately phone critical salicylate and ABG with read-back",
+      "Simple fully compensated respiratory alkalosis with a normal Anion Gap; release all results electronically as routine without calling",
+      "Simple uncompensated metabolic alkalosis from salicylate-induced vomiting; hold notification and repeat the arterial blood gas in 4 hours",
+      "Pre-analytical air-bubble artifact since arterial pH remains within 7.35–7.45; cancel the entire order and request arterial recollection",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -470,10 +470,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-RC",
     stem: "Twelve hours after total thyroidectomy, a patient develops facial twitching and painful carpopedal spasm (Trousseau sign). Verified serum chemistry shows Total Calcium = 1.62 mmol/L (Ref 2.15–2.55; critical <1.75), Albumin = 40 g/L, and anaerobic heparinized whole-blood Ionized Calcium (iCa²⁺) = 0.78 mmol/L (Ref 1.15–1.32; critical <0.85). How does blood pH alter the biologically active ionized calcium fraction, and what immediate reporting action is mandatory?",
     options: [
-      "Alkalosis releases Ca²⁺ from albumin (INCREASING iCa²⁺); post results routinely to the electronic chart because albumin is normal",
-      "Blood pH has zero effect on ionized calcium because albumin binds only magnesium; phone the result only if total calcium falls below 1.20 mmol/L",
-      "Acidosis increases Ca²⁺ binding to albumin (DECREASING iCa²⁺); delay reporting until a 24-hour urine calcium finishes",
-      "Alkalosis exposes negative charges on albumin that bind more Ca²⁺ (DECREASING active iCa²⁺), whereas acidosis releases Ca²⁺ (INCREASING iCa²⁺); immediately telephone the critical hypocalcemia results to the surgical team with two-identifier verification and documented read-back",
+      "Alkalosis releases Ca²⁺ from albumin (INCREASING iCa²⁺); release results routinely to the electronic chart because serum albumin is normal",
+      "Blood pH has no effect on ionized calcium because albumin binds magnesium exclusively; phone results only if total calcium drops below 1.20 mmol/L",
+      "Acidosis increases Ca²⁺ binding to albumin (DECREASING iCa²⁺); delay clinician notification until a confirmatory 24-hour urine calcium completes",
+      "Alkalosis increases Ca²⁺–albumin binding (DECREASING iCa²⁺), while acidosis increases iCa²⁺; immediately phone critical results with read-back",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -494,10 +494,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "CC-PR",
     stem: "As the sole technologist on the midnight chemistry bench, four demands hit simultaneously: (1) a ward nurse phones demanding a routine fasting total cholesterol be run 'STAT right now' so it is on the chart before 08:00 rounds; (2) an ED heparinized arterial blood gas arrives for a patient in acute respiratory arrest; (3) the core chemistry analyzer flags an out-of-control 1_3s potassium QC; and (4) an outpatient urine osmolality arrives via courier. How should you prioritize and communicate?",
     options: [
-      "Run the fasting cholesterol first to avoid conflict with the nurse, release pending potassium results anyway, and analyze the ED blood gas afterward",
-      "Troubleshoot the core analyzer potassium QC first while leaving the ED blood gas sitting at room temperature for 45 minutes",
-      "Analyze and report the ED arterial blood gas IMMEDIATELY (true STAT for life-saving intervention), hold core-analyzer potassium patient reporting until the 1_3s QC failure is resolved, politely explain to the nurse that routine cholesterol cannot supersede a life-threatening emergency, and process the routine urine afterward",
-      "Refuse to speak with the nurse and ask the ED to redraw the blood gas once morning shift arrives",
+      "Run the fasting cholesterol first to avoid conflict with the nurse, release pending potassium results, and analyze the ED blood gas afterward",
+      "Troubleshoot the core analyzer potassium 1_3s QC first while leaving the ED arterial blood gas at room temperature for 45 minutes",
+      "Run the ED ABG immediately (true STAT), hold K⁺ results until 1_3s QC is resolved, politely explain emergency priority to the nurse, then run routine",
+      "End the phone call without explaining turnaround priorities, process the courier urine first, and ask the ED to redraw the blood gas at 08:00",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -525,10 +525,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-SF",
     stem: "Under the PHAC Canadian Biosafety Standard (3rd Edition), which route of laboratory-acquired infection is a certified Class II Type A2 biosafety cabinet specifically engineered to interrupt, and which operating practice is strictly PROHIBITED during live patient-specimen work?",
     options: [
-      "Puncture wounds from contaminated needles; keeping the front grille unobstructed is prohibited",
-      "Infectious aerosols (captured via inward air curtain and 0.3 µm HEPA filtration); working with the germicidal UV lamp turned ON or sweeping arms rapidly in and out across the sash opening",
-      "Contact transmission through torn gloves; wearing a lab coat with cuffed sleeves is prohibited",
-      "Volatile flammable chemical vapours; setting clean materials to one side and dirty waste to the other is prohibited",
+      "Percutaneous punctures from contaminated needles or broken glass; keeping the front intake air grille unobstructed during work is prohibited",
+      "Infectious aerosols (inward airflow + 0.3 µm HEPA); working with the UV lamp ON or sweeping arms rapidly across the sash is prohibited",
+      "Direct mucocutaneous contact through torn nitrile gloves; wearing a closed back-fastening lab coat with cuffed sleeves inside is prohibited",
+      "Volatile toxic or flammable chemical vapours; organizing clean supplies on one side of the work tray and biohazard waste on the other is prohibited",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -552,10 +552,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-SF",
     stem: "Which chemical disinfectant preparation is the Canadian microbiology standard for routine benchtop biological spill decontamination, and why is 70% ethanol unsuitable as a standalone disinfectant for spills involving suspected Clostridioides difficile or Bacillus species?",
     options: [
-      "Undiluted 100% sodium hydroxide poured directly onto the liquid spill; 70% ethanol corrodes stainless steel too quickly",
-      "Undiluted 5.25% household bleach sprayed as an aerosol mist; 70% ethanol cannot kill vegetative Gram-negative rods",
-      "Warm soapy tap water wiped immediately with dry gauze; 70% ethanol requires 60 minutes of contact time",
-      "Freshly prepared 1:10 dilution of household bleach (~0.5% / 5,000 ppm sodium hypochlorite) applied over absorbent paper towels for ≥10–20 minutes contact time; 70% ethanol evaporates quickly and lacks sporicidal activity against bacterial endospores",
+      "Undiluted 100% sodium hydroxide poured directly onto uncovered liquid spills; 70% ethanol is avoided mainly because it corrodes stainless steel",
+      "Undiluted 5.25% household bleach sprayed as a fine mist across the spill; 70% ethanol fails to inactivate vegetative Gram-negative bacilli",
+      "Warm soapy tap water wiped immediately with dry paper towels; 70% ethanol requires at least 60 minutes of wet contact time to kill bacteria",
+      "Fresh 1:10 household bleach (~0.5% NaOCl) over absorbent towels for ≥10–20 min; 70% ethanol evaporates rapidly and is not sporicidal",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -579,10 +579,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-ER",
     stem: "How do modern automated continuous-monitoring blood culture analyzers (such as BACTEC and BacT/ALERT) detect bacterial growth inside sealed bottles, and why might blood cultures from a patient with clinically proven infective endocarditis stay negative after 5 days of incubation?",
     options: [
-      "Sensors at the bottle base detect rising CO₂ produced by microbial metabolism (fluorescence sensor in BACTEC; pH-sensitive colorimetric sensor in BacT/ALERT); fastidious slow-growing endocarditis pathogens (e.g., HACEK group, Abiotrophia, Brucella, or prior antibiotic exposure) may generate insufficient CO₂ within 5 days",
-      "Optical lasers measure rising dissolved O₂ levels inside the headspace; endocarditis pathogens are strictly non-fermenters that consume CO₂",
-      "Conductivity probes measure increasing pH caused by ammonia production; Staphylococcus aureus cannot grow in automated blood culture broth",
-      "Internal thermistors detect a 5°C rise in broth temperature; automated systems only incubate bottles at 25°C",
+      "Bottom sensors detect microbial CO₂ (BACTEC fluorescence; BacT/ALERT colorimetry); prior antibiotics or fastidious HACEK/Abiotrophia yield low CO₂",
+      "Optical lasers detect rising dissolved O₂ in the bottle headspace; infective endocarditis pathogens are non-fermenters that consume CO₂",
+      "Conductivity probes detect rising broth pH from bacterial ammonia release; Staphylococcus aureus fails to grow in automated blood culture media",
+      "Internal thermistors detect a 5°C exothermic temperature jump in broth; continuous-monitoring instruments incubate bottles only at 25°C",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -603,10 +603,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-SC",
     stem: "Which clinical specimen arriving in a Canadian microbiology laboratory MUST be rejected because inevitable mucosal colonization makes culture results clinically misleading, and for which specimen is direct microscopic Gram stain examination routinely performed for rapid presumptive diagnosis?",
     options: [
-      "Reject a suprapubic bladder aspirate; perform routine direct Gram stain on every routine bacterial stool specimen",
-      "Reject a fresh unpreserved liquid stool for enteric culture; perform routine direct Gram stain on every routine Group A Strep throat swab",
-      "Reject a Foley urinary catheter tip (contaminated by urethral flora during removal); perform direct Gram stain on a symptomatic male urethral swab (intracellular Gram-negative diplococci in PMNs is >95% specific for Neisseria gonorrhoeae)",
-      "Reject an expectorated sputum showing <10 squamous epithelial cells/LPF and >25 PMNs/LPF; perform routine direct Gram stain on nasopharyngeal pertussis swabs",
+      "Reject a suprapubic bladder aspirate due to skin flora contamination; perform routine direct Gram stain on every liquid bacterial stool specimen",
+      "Reject a fresh unpreserved liquid stool submitted for enteric C&S; perform routine direct Gram stain on every Group A Streptococcus throat swab",
+      "Reject a Foley catheter tip (urethral flora contamination); perform direct Gram stain on symptomatic male urethral swabs for N. gonorrhoeae",
+      "Reject an expectorated sputum showing <10 squamous epithelial cells/LPF and >25 PMNs/LPF; perform direct Gram stain on pertussis nasal swabs",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -627,10 +627,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-SC",
     stem: "A clean-catch midstream urine from a 34-year-old outpatient with dysuria is inoculated onto Sheep Blood Agar and MacConkey agar using the standard calibrated 0.001 mL (1 µL) midstream loop dipped vertically into well-mixed urine. After 24 hours at 35°C, you count 65 pure colonies of a lactose-fermenting Gram-negative rod. What is the correct Canadian SI colony count, and how does accidentally dipping the loop at a 45° angle affect the count?",
     options: [
-      "65 ×10⁶ CFU/L; tilting the loop at an angle scoops excess urine along the shaft and falsely INCREASES the colony count",
-      "6.5 ×10⁶ CFU/L; tilting the loop at an angle delivers less urine and falsely DECREASES the colony count",
-      "650 ×10⁶ CFU/L; loop angle has no measurable effect on quantitative urine culture",
-      "0.65 ×10⁶ CFU/L; tilting the loop selectively suppresses Gram-positive cocci",
+      "65 ×10⁶ CFU/L; dipping the loop at a 45° angle scoops extra urine along the shaft and falsely INCREASES the count",
+      "6.5 ×10⁶ CFU/L; dipping the calibrated loop at a 45° angle delivers less urine volume and falsely DECREASES the colony count",
+      "650 ×10⁶ CFU/L; calibrated loop insertion angle has no measurable impact on quantitative urine colony counts once well mixed",
+      "0.65 ×10⁶ CFU/L; tilting the calibrated loop at a 45° angle selectively suppresses recovery of Gram-positive cocci on blood agar",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -651,10 +651,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-SC",
     stem: "Four invasive or semi-invasive specimens arrive at microbiology accessioning: (1) open lung tissue biopsy, (2) transtracheal aspirate, (3) suprapubic bladder aspirate, and (4) bronchial washing. Which single specimen is EXPECTED to contain normal upper-respiratory flora, and why does a heparinized synovial (joint) fluid take immediate processing priority over sputum and wound swabs?",
     options: [
-      "Suprapubic bladder aspirate normally contains skin flora; synovial fluid is processed last because heparin prevents bacterial growth",
-      "Transtracheal aspirate passes through the mouth and contains oral flora; sputum is prioritized ahead of synovial fluid",
-      "Lung biopsy routinely grows normal oropharyngeal streptococci; wound swabs in Amies medium expire faster than joint fluid",
-      "Bronchial washing passes through the oropharynx/upper airway via bronchoscope and commonly carries contaminating normal flora; synovial fluid comes from a sterile, irreplaceable joint cavity where septic arthritis rapidly destroys cartilage",
+      "Suprapubic bladder aspirate routinely carries normal skin flora; synovial fluid is processed last because heparin suppresses bacterial recovery",
+      "Transtracheal aspirate traverses the oropharynx and carries oral flora; expectorated sputum takes priority over heparinized synovial fluid",
+      "Open lung biopsy normally yields oropharyngeal streptococci; wound swabs in Amies transport medium deteriorate faster than joint aspirates",
+      "Bronchial washing traverses the upper airway and carries oral flora; synovial fluid is a sterile, urgent joint-cavity specimen",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -675,10 +675,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-ER",
     stem: "When examining a bacterial Gram stain on a compound brightfield microscope using the 100× oil-immersion objective and standard 10× ocular eyepieces, what is the total magnification and optical role of immersion oil, and how is Selenite-F (or GN) broth classified in diagnostic stool bacteriology?",
     options: [
-      "100× total magnification; immersion oil stains the bacterial capsule; Selenite-F broth is a Differential-Only agar",
-      "1,000× total magnification; immersion oil matches the refractive index of glass (~1.515) to prevent light rays from bending away from the narrow objective lens; Selenite-F / GN broth is a Selective-Enrichment liquid medium suppressing normal coliforms while enhancing Salmonella/Shigella recovery",
-      "400× total magnification; immersion oil cools the LED condenser bulb; Selenite-F broth is an All-Purpose Nutritive broth",
-      "10,000× total magnification; immersion oil widens the wavelength of visible light; Selenite-F broth is a Selective-Differential solid agar",
+      "100× total magnification; immersion oil stains bacterial capsules for contrast; Selenite-F broth is classified as a Differential-Only agar",
+      "1,000× total magnification; oil matches glass refractive index (~1.515) to prevent light loss; Selenite-F / GN is a Selective-Enrichment broth",
+      "400× total magnification; immersion oil cools the LED condenser assembly during focus; Selenite-F broth is an All-Purpose Nutritive broth",
+      "10,000× total magnification; immersion oil widens visible light wavelengths; Selenite-F broth is a Selective-Differential solid agar",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -699,10 +699,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-PT",
     stem: "A catalase-positive, Gram-positive coccus in clusters recovered from a superficial wound yields the following bench identification results:\n• Test Latex (anti-Staphylococcus aureus clumping factor / Protein A): Agglutination (+)\n• Negative Control Latex: Agglutination (+)\n• 4-hour and 24-hour Tube Coagulase (rabbit plasma): No clot (−)\nWhat is the correct interpretation and action?",
     options: [
-      "Identify and report the isolate immediately as Staphylococcus aureus because the test latex agglutinated",
-      "Repeat the latex agglutination test on the same card using expired reagents to see if clumping stops",
-      "The latex agglutination test is INVALID due to non-specific auto-agglutination (positive control latex); because gold-standard 24-hour tube coagulase is negative, report as Coagulase-Negative Staphylococcus (or confirm species via MALDI-TOF) rather than S. aureus",
-      "Report as Enterococcus faecalis because only streptococci cause control latex auto-agglutination",
+      "Identify and report the isolate immediately as Staphylococcus aureus because the antibody-coated test latex showed strong agglutination",
+      "Repeat the latex agglutination card using an alternate reagent lot at 37°C and report S. aureus if clumping persists after 2 minutes",
+      "Invalidate the latex test (auto-agglutination) and, given negative 24-h tube coagulase, report as CoNS (or confirm species via MALDI-TOF)",
+      "Report the isolate as Enterococcus faecalis because only Lancefield Group D streptococci cause non-specific control latex auto-agglutination",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -723,10 +723,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-EI",
     stem: "Because many methicillin-resistant Staphylococcus aureus (MRSA) strains exhibit heteroresistance (only 1 in 10⁴ to 10⁶ cells expresses PBP2a strongly), which CLSI M100 testing practices MAXIMIZE detection of mecA- and mecC-mediated MRSA in Canadian laboratories?",
     options: [
-      "Prepare a direct colony suspension from an 18–24 hour plate (never log-phase broth), incubate at 33–35°C (never >35°C), use cefoxitin (strong mecA/mecC inducer) or oxacillin salt-screen agar (6 µg/mL oxacillin + 4% NaCl read at a full 24 hours), and remember rare mecC strains test cefoxitin-resistant despite negative PBP2a/mecA assays",
-      "Use a 2-hour log-phase broth suspension incubated at 37°C, read oxacillin zones early at 12 hours, and omit NaCl from oxacillin agar to speed growth",
-      "Replace cefoxitin with a 10 U penicillin disk and report any isolate with a negative nitrocefin β-lactamase test as MRSA",
-      "Incubate Mueller-Hinton plates at 42°C in 10% CO₂ because high temperature enhances PBP2a expression",
+      "Direct colony suspension, 33–35°C incubation, cefoxitin disk (detects mecA and mecC) or 6 µg/mL oxacillin + 4% NaCl agar read at full 24 h",
+      "Two-hour log-phase broth suspension incubated at 37°C, reading oxacillin zones at 12 hours and omitting NaCl from oxacillin agar",
+      "Replace cefoxitin with a 10 U penicillin disk and report any S. aureus isolate showing a negative nitrocefin β-lactamase test as MRSA",
+      "Incubate Mueller-Hinton agar at 42°C in 10% CO₂ with a 2.0 McFarland inoculum because heat enhances heteroresistant PBP2a expression",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -750,10 +750,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-QA",
     stem: "An alpha-hemolytic, catalase-negative Gram-positive diplococcus from sputum yields an 11 mm zone around a 5 µg Optochin (Taxo P, 6 mm) disk incubated in 5% CO₂. Under CLSI/Michener MI905 guidelines, how must this indeterminate zone be resolved, and which ATCC/reference organism pairs provide valid POSITIVE and NEGATIVE quality control for Optochin and Bile Esculin testing?",
     options: [
-      "Report immediately as Streptococcus pneumoniae because any zone >6 mm is positive; QC Optochin with S. pyogenes (+) and E. faecalis (−)",
-      "Report immediately as Viridans Streptococcus without further workup; QC Bile Esculin with S. pneumoniae (+) and S. agalactiae (−)",
-      "Repeat the Optochin disk in an anaerobic jar; QC Optochin with S. aureus (+) and S. epidermidis (−)",
-      "Perform a confirmatory 10% sodium deoxycholate Bile Solubility test (zones of 9–13 mm around a 6 mm Optochin disk are indeterminate—only ≥14 mm confirms susceptibility); QC Optochin with S. pneumoniae (+) / S. mitis (−) and Bile Esculin with E. faecalis (+) / S. pyogenes (−)",
+      "Report immediately as S. pneumoniae (any zone >6 mm is positive); QC Optochin: S. pyogenes+/E. faecalis−; Bile Esculin: S. mitis+/S. aureus−",
+      "Report directly as Viridans Streptococcus without follow-up; QC Optochin: S. mitis+/S. pyogenes−; Bile Esculin: S. pneumoniae+/S. agalactiae−",
+      "Repeat the Optochin disk in an anaerobic jar for 24 hours; QC Optochin: S. aureus+/S. epidermidis−; Bile Esculin: S. pyogenes+/E. faecalis−",
+      "Confirm 9–13 mm zone with 10% deoxycholate Bile Solubility (≥14 mm = S); QC Optochin: S. pneumoniae+/S. mitis−; Bile Esculin: E. faecalis+/S. pyogenes−",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -774,10 +774,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-RC",
     stem: "An adult arrives in a Canadian emergency department with rapidly spreading excruciating leg pain, bullae, hypotension, and septic shock (suspected necrotizing fasciitis). Deep surgical tissue and blood cultures grow large (>0.5 mm), wide-zone beta-hemolytic, catalase-negative Gram-positive cocci in chains that test PYR POSITIVE, Lancefield Group A POSITIVE, and Voges-Proskauer (VP) NEGATIVE. How is this isolate distinguished from the Streptococcus anginosus ('milleri') group, and what urgent Canadian reporting obligations apply?",
     options: [
-      "S. anginosus is PYR-positive and VP-negative; report routinely to the LIS within 48 hours with no public health notification",
-      "Streptococcus pyogenes (invasive Group A Strep, iGAS — large β-hemolytic, PYR+, VP−, vs. pinpoint <0.5 mm caramel-smelling VP+/PYR− S. anginosus group); immediately telephone the critical sterile-site result (clinicians combine β-lactam + clindamycin antitoxin therapy) and report under mandatory Canadian PHAC notifiable disease surveillance",
-      "Streptococcus agalactiae (GBS); report only if the patient is pregnant and perform no susceptibility testing",
-      "Streptococcus dysgalactiae subsp. equisimilis; advise discontinuing β-lactams immediately due to universal penicillin resistance",
+      "S. anginosus forms large colonies that are PYR-positive and VP-negative; report routinely in the LIS within 48 hours with no public health notification",
+      "S. pyogenes (iGAS; PYR+, VP− vs. pinpoint VP+/PYR− S. anginosus); immediately phone critical sterile-site result and report iGAS to Public Health",
+      "Streptococcus agalactiae (Group B Strep; large PYR-positive colonies); report urgently only if the patient is pregnant and omit clindamycin testing",
+      "Streptococcus dysgalactiae subsp. equisimilis (distinguished by catalase positivity); advise stopping β-lactams immediately due to penicillin resistance",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -801,10 +801,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-EI",
     stem: "Compare three Enterococcus isolates characterized during a Canadian hospital antimicrobial stewardship review:\n• Isolate 1: Non-motile, non-pigmented, arabinose-POSITIVE, ampicillin-resistant, high-level vancomycin-resistant AND teicoplanin-resistant.\n• Isolate 2: Non-motile, non-pigmented, arabinose-NEGATIVE, ampicillin-susceptible, vancomycin-resistant but teicoplanin-susceptible.\n• Isolate 3: MOTILE, yellow-pigmented, low-level vancomycin MIC (8 µg/mL), teicoplanin-susceptible.\nWhich species and resistance-gene assignment is 100% CORRECT?",
     options: [
-      "Isolate 1: E. casseliflavus (vanA); Isolate 2: E. gallinarum (mecA); Isolate 3: E. faecium (vanC)",
-      "Isolate 1: E. faecalis (intrinsic vanC); Isolate 2: E. faecium (vanA); Isolate 3: E. gallinarum (vanB)",
-      "Isolate 1: Enterococcus faecium (acquired plasmid vanA); Isolate 2: Enterococcus faecalis (acquired plasmid vanB); Isolate 3: Enterococcus casseliflavus (intrinsic chromosomal vanC — non-outbreak)",
-      "Isolate 1: Enterococcus gallinarum (acquired vanB); Isolate 2: Enterococcus faecalis (intrinsic vanC); Isolate 3: Enterococcus faecium (acquired vanA)",
+      "Isolate 1: Enterococcus casseliflavus (acquired vanA); Isolate 2: Enterococcus gallinarum (plasmid mecA); Isolate 3: Enterococcus faecium (intrinsic vanC)",
+      "Isolate 1: Enterococcus faecalis (intrinsic chromosomal vanC); Isolate 2: Enterococcus faecium (plasmid vanA); Isolate 3: Enterococcus gallinarum (vanB)",
+      "Isolate 1: Enterococcus faecium (acquired plasmid vanA); Isolate 2: Enterococcus faecalis (acquired vanB); Isolate 3: E. casseliflavus (intrinsic vanC)",
+      "Isolate 1: Enterococcus gallinarum (acquired plasmid vanB); Isolate 2: Enterococcus faecalis (intrinsic vanC); Isolate 3: Enterococcus faecium (vanA)",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -828,10 +828,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-QA",
     stem: "Which combination of CLSI M02/M100 Kirby-Bauer disk diffusion setup standards AND Canadian hospital blood-culture isolate archiving requirements complies with ISO 15189 / IQMH laboratory accreditation?",
     options: [
-      "Pour Mueller-Hinton agar to 4 mm depth, place at most 5 disks on a 100-mm plate (12 on a 150-mm plate), include the disk diameter when measuring clear zones (using transmitted light for vancomycin/linezolid/trimethoprim), and archive significant blood culture isolates frozen at −70°C (or −80°C) for at least 1 year",
-      "Pour Mueller-Hinton agar to 2 mm depth, place up to 10 disks on a 100-mm plate, subtract the 6 mm disk diameter from every zone reading, and store blood isolates on an open bench at 22°C for 1 week",
-      "Use a 2.0 McFarland inoculum for faster growth, place 18 disks on a 150-mm plate, and freeze blood isolates in sterile tap water at −4°C for 1 month",
-      "Measure zone radius only (half the diameter), incubate all Enterobacterales on MH-5% sheep blood agar, and discard blood isolates immediately upon LIS release",
+      "4 mm MH agar depth, ≤5 disks/100-mm (≤12/150-mm), measure full diameter including 6 mm disk, and archive blood isolates at −70°C for ≥1 year",
+      "2 mm MH agar depth, up to 10 disks/100-mm plate, subtract the 6 mm disk diameter from every zone reading, and store blood isolates at 22°C for 1 week",
+      "2.0 McFarland inoculum on 4 mm MH agar, up to 18 disks/150-mm plate, measure outer hazy growth only, and freeze blood isolates in water at −4°C for 1 month",
+      "0.5 McFarland inoculum on MH-5% sheep blood agar for all Enterobacterales, measure zone radius only, and discard blood isolates upon LIS verification",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -852,10 +852,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-RC",
     stem: "Two adult emergency patients each have two sets (4 bottles total) of blood cultures drawn:\n• Patient A grows catalase-positive, tube-coagulase-positive Gram-positive cocci in clusters (Staphylococcus aureus) in 1 of 4 bottles.\n• Patient B (immunocompetent, no prosthetic hardware) grows Staphylococcus epidermidis in 1 of 4 bottles at 38 hours.\nWhich reporting principle applies to Patient A vs. Patient B, and which primary colonial feature on SBA is MOST fundamental when initiating Streptococcal identification?",
     options: [
-      "Dismiss BOTH single-bottle isolates as phlebotomy skin contaminants; colony odour is the primary Streptococcal discriminator",
-      "Treat Patient B's single bottle of S. epidermidis as definite endocarditis while holding Patient A's S. aureus until a second bottle turns positive; colony size alone separates all Streptococci",
-      "Report Patient A's S. aureus routinely without susceptibility testing because only 1 of 4 bottles grew; Gram reaction separates Streptococci from each other",
-      "NEVER dismiss even 1 of 4 blood bottles growing Staphylococcus aureus—immediately telephone the critical result and complete full MRSA/AST workup (high mortality/endocarditis risk), whereas 1 of 4 late bottles of S. epidermidis without hardware likely reflects skin contamination; hemolysis pattern (α, β, γ) is the most important primary colonial trait for Streptococci",
+      "Dismiss both single-bottle isolates as venipuncture skin contaminants without AST; colony odour on SBA is the primary Streptococcal discriminator",
+      "Treat Patient B's S. epidermidis as definite endocarditis while holding Patient A's S. aureus pending a second bottle; colony size separates Streptococci",
+      "Report Patient A's S. aureus routinely without MRSA/AST because only 1 of 4 bottles grew; Gram stain reaction separates Streptococci from each other",
+      "Phone 1/4 S. aureus immediately with full AST (never dismiss), while late 1/4 S. epidermidis likely reflects contamination; hemolysis guides Strep ID",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -876,10 +876,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-SF",
     stem: "A technologist inadvertently opens and subcultures a 24-hour blood-culture plate on the OPEN BENCH (outside a biosafety cabinet) before noticing the large, flat, grey, non-hemolytic 'Medusa-head' colonies of non-motile, catalase-positive boxcar Gram-positive spore-forming rods suspicious for Risk Group 3 Bacillus anthracis. What is the mandatory Canadian biosafety exposure and decontamination response?",
     options: [
-      "Spray the open bench with 70% ethanol, continue biochemical testing inside a fume hood, and wait 7 days for reference confirmation before notifying Occupational Health",
-      "Immediately secure and tape/seal all plates inside a Class II BSC, restrict access to the bench, decontaminate work surfaces with freshly prepared sporicidal 1:10 sodium hypochlorite (~0.5% bleach, NEVER 70% alcohol), compile a log of all potentially exposed staff for immediate Occupational Health/post-exposure prophylaxis evaluation, and submit mandatory laboratory exposure notification under Canada's PHAC Human Pathogens and Toxins Act (HPTA)",
-      "Autoclave all plates immediately to destroy the evidence and wash hands with alcohol-based hand rub only",
-      "Leave the plates uncovered in the incubator overnight so the reference laboratory can verify motility",
+      "Spray the open bench with 70% ethanol, continue biochemical ID inside a chemical fume hood, and wait 7 days for reference results before notifying Occupational Health",
+      "Seal plates in a Class II BSC, decontaminate bench with fresh 1:10 bleach (not ethanol), log exposed staff for urgent PEP, and file PHAC HPTA exposure notice",
+      "Autoclave all suspect blood-culture plates immediately to prevent further spread, wipe the counter with 70% isopropanol, and sanitize hands with alcohol rub only",
+      "Leave the plates unsealed inside the 35°C incubator overnight so provincial reference technologists can confirm motility before initiating any exposure follow-up",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -903,10 +903,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-PT",
     stem: "To differentiate specialized aerobic Gram-positive bacilli on the microbiology bench, you perform a Modified Kinyoun (partial acid-fast) stain on a branching filamentous lung isolate and a Schaeffer-Fulton endospore stain on a large regular rod. Which reagent sequence and positive/negative QC pairing is ACCURATE?",
     options: [
-      "Modified Kinyoun uses cold concentrated carbolfuchsin, gentle 1% aqueous H₂SO₄ decolorizer, and methylene blue counterstain (QC: Nocardia asteroides complex [+] / Streptomyces or E. coli [−]); Schaeffer-Fulton steams malachite green into spores and counterstains vegetative cells pink with safranin",
-      "Modified Kinyoun boils carbolfuchsin and decolorizes harshly with 3% HCl in 95% ethanol (QC: Actinomyces israelii [+] / Nocardia [−]); Schaeffer-Fulton stains spores pink and vegetative rods green",
-      "Modified Kinyoun uses crystal violet and Gram's iodine with acetone decolorizer; Schaeffer-Fulton uses India ink to visualize spores as black spheres",
-      "Modified Kinyoun uses 10% potassium hydroxide (KOH) without counterstain; Schaeffer-Fulton uses Auramine-Rhodamine fluorescent dye",
+      "Modified Kinyoun: cold carbolfuchsin, 1% H₂SO₄, methylene blue (Nocardia + / Streptomyces −); Schaeffer-Fulton: steamed malachite green, safranin",
+      "Modified Kinyoun: boiled carbolfuchsin, 3% HCl–95% ethanol, methylene blue (Actinomyces israelii + / Nocardia −); Schaeffer-Fulton: pink spores, green rods",
+      "Modified Kinyoun: crystal violet, Gram's iodine, acetone–alcohol (Mycobacterium + / E. coli −); Schaeffer-Fulton: India ink halo stain for black endospores",
+      "Modified Kinyoun: 10% potassium hydroxide wet mount without counterstain (Nocardia + / Candida −); Schaeffer-Fulton: Auramine-Rhodamine fluorescence stain",
     ],
     correctIndex: 0,
     analogyRationale:
@@ -927,10 +927,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-RC",
     stem: "An immunocompromised leukemia patient with an indwelling Hickman central venous catheter develops high fever and rigors. Three of four blood culture bottles drawn from different lumens and a peripheral vein grow large, spreading, frosted-glass, beta-hemolytic, motile Gram-positive spore-forming rods (Bacillus cereus, confirmed inside a Class II BSC after ruling out B. anthracis). What reporting and therapeutic communication is REQUIRED?",
     options: [
-      "Auto-suppress all three positive bottles as environmental Bacillus dust contamination without phoning the oncology ward",
-      "Report Bacillus cereus routinely and assure clinicians that empiric ceftriaxone or piperacillin-tazobactam provides reliable coverage",
-      "Immediately telephone the critical positive blood culture results (multiple positive sets in an immunocompromised catheterized patient signify true invasive B. cereus bacteremia, NOT contamination) and highlight that B. cereus produces β-lactamase (intrinsically resistant to penicillins and cephalosporins—vancomycin is typically required alongside line evaluation)",
-      "Reject the blood cultures because Bacillus species cannot cause true bacteremia in humans",
+      "Auto-suppress all three positive bottles in the LIS as environmental Bacillus spore contamination without notifying the oncology team",
+      "Report Bacillus cereus routinely via electronic interface and reassure clinicians that empiric ceftriaxone provides reliable coverage",
+      "Phone critical results immediately (true catheter-related B. cereus bacteremia) and flag β-lactamase resistance (vancomycin usually required)",
+      "Reject all four blood culture bottles as pre-analytically contaminated because non-anthracis Bacillus species cannot cause true bacteremia",
     ],
     correctIndex: 2,
     analogyRationale:
@@ -951,10 +951,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-PR",
     stem: "Four out of four blood culture bottles from a hospitalized short-bowel-syndrome patient receiving total parenteral nutrition (TPN) grow alpha-hemolytic, catalase-negative organisms that show ZERO zone of inhibition (6 mm) around a 30 µg vancomycin disk. A worried junior medical resident phones demanding to close the ward for a 'Vancomycin-Resistant Enterococcus (VRE) outbreak.' Your review reveals long, slender, non-spore-forming Gram-positive BACILLI in chains that are PYR-NEGATIVE and H₂S-NEGATIVE on TSI. How should you communicate professionally?",
     options: [
-      "Agree with the resident to report VRE immediately so the patient continues high-dose vancomycin therapy",
-      "Identify the isolate as Erysipelothrix rhusiopathiae and cancel IPAC involvement without reviewing TSI H₂S",
-      "Refuse to discuss the Gram stain morphology with the resident until 7 days of anaerobic culture conclude",
-      "Calmly share the direct Gram stain and biochemical profile identifying Lactobacillus species (a catalase-negative, PYR-negative, H₂S-negative Gram-positive bacillus with INTRINSIC vancomycin resistance), prevent an unnecessary VRE ward closure, and alert the clinical team that penicillin/ampicillin (± gentamicin) rather than vancomycin is needed for true TPN-line Lactobacillus bacteremia",
+      "Agree with the resident to report VRE immediately, initiate emergency ward closure, and advise continuing high-dose intravenous vancomycin therapy",
+      "Identify the isolate as Erysipelothrix rhusiopathiae based solely on vancomycin resistance and cancel IPAC follow-up without checking TSI H₂S",
+      "Decline to discuss Gram stain morphology with the resident until 7 days of anaerobic subculture and reference MALDI-TOF testing are finalized",
+      "Share Gram/biochem ID of Lactobacillus spp. (intrinsically vancomycin-R bacilli), avert VRE ward closure, and note penicillin/ampicillin therapy",
     ],
     correctIndex: 3,
     analogyRationale:
@@ -975,10 +975,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-PR",
     stem: "An infectious disease physician phones the microbiology bench asking whether an immunocompromised patient's sputum culture—submitted 2 days ago strictly for 'Routine Bacterial C&S' and finalized as 'Normal upper respiratory flora'—has safely ruled out pulmonary Nocardia infection. What crucial operational limitations must the MLT professionally explain to the physician?",
     options: [
-      "Confirm that routine 48-hour bacterial C&S reliably detects 100% of Nocardia species and no further specimen is needed",
-      "Explain clearly that routine bacterial plates are discarded at 48 hours BEFORE slow-growing Nocardia (often requiring 3–7+ days, held up to 2–3 weeks) becomes visible, and that harsh NaOH AFB digestion kills many Nocardia strains—advise submitting a fresh deep respiratory specimen explicitly labeled 'Rule out Nocardia' for Modified Kinyoun stain and extended incubation on BCYE/SBA inside a BSC",
-      "Advise ordering a viral throat swab in Universal Transport Medium because Nocardia only grows in cell culture",
-      "Tell the physician that Nocardia grows exclusively in strict anaerobic jars within 18 hours",
+      "Confirm that routine 48-hour bacterial sputum C&S reliably recovers >99% of pulmonary Nocardia isolates on blood agar and no further testing is needed",
+      "Explain that routine plates end at 48 h before Nocardia grows (NaOH AFB prep kills it); request fresh sputum for Modified Kinyoun + extended culture",
+      "Advise submitting a nasopharyngeal viral swab in Universal Transport Medium because pulmonary Nocardia is an obligate intracellular cell-culture pathogen",
+      "Explain that Nocardia is a strict anaerobe growing within 18 hours only in anaerobic jars, so simply order routine anaerobic sputum culture instead",
     ],
     correctIndex: 1,
     analogyRationale:
@@ -1002,10 +1002,10 @@ export const PHASE3_MOCK_EXTRA_QUESTIONS: Question[] = [
     dacumCode: "MB-PR",
     stem: "An emergency physician phones the microbiology laboratory saying: 'I just sent a regular throat swab through the pneumatic tube marked Routine Throat C&S on an unvaccinated patient with a bleeding grey pharyngeal pseudomembrane—let me know when you confirm or rule out diphtheria.' What immediate professional guidance MUST the MLT communicate?",
     options: [
-      "Confirm that routine Throat C&S automatically includes Cystine-Tellurite Blood Agar and tell the physician to withhold all treatment until final culture confirmation arrives in 4 days",
-      "Ask the physician to send three more throat swabs via the pneumatic tube for routine Group A Strep rapid antigen testing",
-      "Clarify immediately that routine Canadian Throat C&S screens ONLY for beta-hemolytic Streptococcus pyogenes (and will MISS Corynebacterium diphtheriae), advise hand-delivering properly collected sub-pseudomembrane + nasopharyngeal swabs (NEVER via pneumatic tube!) with advance lab alert so selective CTBA/Tinsdale media are set up in a Class II BSC, and remind the team to contact Public Health and initiate diphtheria antitoxin clinically without waiting for Elek/tox PCR confirmation",
-      "Inform the physician that C. diphtheriae is a Risk Group 4 agent that can only be swabbed by federal inspectors",
+      "Confirm that routine Canadian Throat C&S includes Cystine-Tellurite agar and advise withholding diphtheria antitoxin until Elek confirmation finishes in 4 days",
+      "Ask the physician to send three additional pharyngeal swabs through the pneumatic tube for rapid Group A Streptococcus antigen screening and routine blood agar",
+      "Clarify that routine Throat C&S detects GAS only; hand-deliver sub-membrane swabs (no pneumatic tube) for BSC/CTBA, notify Public Health, and give antitoxin",
+      "Inform the physician that C. diphtheriae is a Risk Group 4 agent restricted exclusively to federal NML inspectors and refuse to accept any hospital specimens",
     ],
     correctIndex: 2,
     analogyRationale:
