@@ -70,6 +70,14 @@ export interface AnalogyCard {
     | "gp-bacilli-sentinel"
     | "rh-weak-partial-rhig"
     | "blood-group-palace"
+    | "diabetes-lipids-cardiac"
+    | "renal-urine-sediment"
+    | "wbc-reactive-fluids"
+    | "leukemia-who2022"
+    | "enterobacterales-biochem"
+    | "nonfermenters-fastidious"
+    | "antibody-panel-detective"
+    | "crossmatch-massive-tx"
     | "generic-flow";
   keyTakeaways: string[];
   canadaUpdate2026?: {

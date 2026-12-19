@@ -24,6 +24,7 @@ import { getDaysUntilExam } from "@/lib/schedule";
 const NAV_ITEMS = [
   { href: "/", label: "Tonight", icon: Home },
   { href: "/modules", label: "Modules", icon: BookOpen },
+  { href: "/labs", label: "Bench Labs", icon: FlaskConical },
   { href: "/exams", label: "Exams", icon: ClipboardCheck },
   { href: "/schedule", label: "37-Day Plan", icon: Calendar },
 ];

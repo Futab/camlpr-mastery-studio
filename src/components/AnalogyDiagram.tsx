@@ -884,6 +884,228 @@ export function AnalogySvg({ type }: { type: AnalogyCard["svgType"] }) {
         </svg>
       );
 
+    case "diabetes-lipids-cardiac":
+      return (
+        <svg viewBox="0 0 640 205" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="23" fontSize="13" fontWeight="700" fill="#0F766E">
+            Fuel Gauge, Highway Trucks &amp; Plumbing Alarm — Diabetes Canada SI, Lipids &amp; hs-Troponin
+          </text>
+          {[
+            { x: 20, col: "#0F766E", bg: "#E6F4F1", title: "Diabetes Canada (SI)", l1: "FPG ≥ 7.0 mmol/L", l2: "2h OGTT / Random ≥ 11.1", l3: "HbA1c ≥ 6.5% (2–3 mo avg)", l4: "Trap: Short RBC life ↓ HbA1c!" },
+            { x: 225, col: "#B45309", bg: "#FEF3C7", title: "Lipids & Friedewald SI", l1: "LDL = TC − HDL − (TG ÷ 2.2)", l2: "Invalid if TG ≥ 4.5 mmol/L!", l3: "Non-HDL = TC − HDL (CCS 2026)", l4: "Chylomicrons float (creamy top)" },
+            { x: 430, col: "#9F1239", bg: "#FDECEF", title: "Cardiac & Proteins", l1: "hs-cTnI / T = Gold Standard!", l2: "Rises 1–3h · Peaks 12–24h · 7–10d", l3: "BNP/NT-proBNP = Heart Failure", l4: "Biuret = Total Prot · BCG = Alb" },
+          ].map((c) => (
+            <g key={c.title}>
+              <rect x={c.x} y="38" width="190" height="154" rx="11" fill="#FFFDF9" stroke={c.col} strokeWidth="1.8" />
+              <rect x={c.x} y="38" width="190" height="28" rx="11" fill={c.bg} />
+              <text x={c.x + 95} y="56" textAnchor="middle" fontSize="10.8" fontWeight="800" fill={c.col}>{c.title}</text>
+              <text x={c.x + 95} y="86" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#1F2937">{c.l1}</text>
+              <text x={c.x + 95} y="108" textAnchor="middle" fontSize="9.5" fill="#1F2937">{c.l2}</text>
+              <text x={c.x + 95} y="130" textAnchor="middle" fontSize="9.5" fill="#57534E">{c.l3}</text>
+              <rect x={c.x + 8} y="144" width="174" height="36" rx="7" fill={c.bg} fillOpacity="0.65" />
+              <text x={c.x + 95} y="166" textAnchor="middle" fontSize="9.2" fontWeight="700" fill={c.col}>{c.l4}</text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "renal-urine-sediment":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#0F766E">
+            Kitchen Colander &amp; Pipe Casts — MediaLab Urine Microscopy &amp; Dipstick Chemistry Traps
+          </text>
+          {[
+            { x: 20, col: "#9F1239", bg: "#FDECEF", name: "RBC Casts & Dysmorphic", meaning: "Glomerulonephritis!\n(Blood leaked past filter)" },
+            { x: 172, col: "#4338CA", bg: "#E0E7FF", name: "WBC Casts & Bacteria", meaning: "Pyelonephritis!\n(Upper kidney infection)" },
+            { x: 324, col: "#B45309", bg: "#FEF3C7", name: "Waxy / Broad Casts", meaning: "Chronic Renal Failure\n(Severe tubular stasis!)" },
+            { x: 476, col: "#0F766E", bg: "#E6F4F1", name: "Oval Fat / Maltese Cross", meaning: "Nephrotic Syndrome!\n(Polarized light cross)" },
+          ].map((c) => (
+            <g key={c.name}>
+              <rect x={c.x} y="36" width="144" height="106" rx="10" fill="#FFFDF9" stroke={c.col} strokeWidth="1.8" />
+              <rect x={c.x} y="36" width="144" height="28" rx="10" fill={c.bg} />
+              <text x={c.x + 72} y="54" textAnchor="middle" fontSize="9.6" fontWeight="800" fill={c.col}>{c.name}</text>
+              {c.meaning.split("\n").map((l, i) => (
+                <text key={i} x={c.x + 72} y={88 + i * 17} textAnchor="middle" fontSize="9.5" fontWeight={i === 0 ? "700" : "400"} fill="#1F2937">{l}</text>
+              ))}
+            </g>
+          ))}
+          <rect x="20" y="152" width="600" height="44" rx="8" fill="#FEF3C7" stroke="#D97706" />
+          <text x="320" y="170" textAnchor="middle" fontSize="10" fontWeight="800" fill="#92400E">
+            Crystals by pH: ACID = Uric Acid (rhomboid) · Ca Oxalate (envelope) · Cystine (hexagonal!) | ALKALINE = Triple Phosphate (coffin-lid!)
+          </text>
+          <text x="320" y="187" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#1F2937">
+            Dipstick Traps: Vitamin C → False (−) Blood/Gluc/Nitrite/Bili · Alkaline pH &gt;8 → False (+) Protein · Enterococcus → (−) Nitrite!
+          </text>
+        </svg>
+      );
+
+    case "wbc-reactive-fluids":
+      return (
+        <svg viewBox="0 0 640 205" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="23" fontSize="13" fontWeight="700" fill="#B45309">
+            Emergency Dispatch Analogy — Leukemoid Reaction vs. CML &amp; Body Fluid Tube Order
+          </text>
+          <rect x="20" y="38" width="292" height="106" rx="10" fill="#E6F4F1" stroke="#0F766E" strokeWidth="1.8" />
+          <text x="166" y="57" textAnchor="middle" fontSize="11" fontWeight="800" fill="#0F766E">
+            LEUKEMOID REACTION (Benign Fire-Alarm Surge)
+          </text>
+          <text x="34" y="77" fontSize="9.6" fill="#1F2937">• Severe bacterial infection / sepsis (WBC &gt; 50 ×10⁹/L)</text>
+          <text x="34" y="95" fontSize="9.6" fontWeight="700" fill="#065F46">• Toxic granulation, Döhle bodies, vacuoles, LAP ↑↑</text>
+          <text x="34" y="113" fontSize="9.6" fill="#1F2937">• NO basophilia · BCR::ABL1 NEGATIVE!</text>
+
+          <rect x="328" y="38" width="292" height="106" rx="10" fill="#FDECEF" stroke="#9F1239" strokeWidth="1.8" />
+          <text x="474" y="57" textAnchor="middle" fontSize="11" fontWeight="800" fill="#9F1239">
+            CML (Clonal Neoplasm — t(9;22) BCR::ABL1)
+          </text>
+          <text x="342" y="77" fontSize="9.6" fill="#1F2937">• Full myeloid spectrum + myelocyte bulge + splenomegaly</text>
+          <text x="342" y="95" fontSize="9.6" fontWeight="700" fill="#9F1239">• Marked BASOPHILIA &amp; eosinophilia · LAP ↓↓</text>
+          <text x="342" y="113" fontSize="9.6" fill="#1F2937">• Confirmed by PCR / FISH for BCR::ABL1 (2026!)</text>
+
+          <rect x="20" y="156" width="600" height="36" rx="8" fill="#FEF3C7" />
+          <text x="320" y="178" textAnchor="middle" fontSize="10.2" fontWeight="800" fill="#92400E">
+            CSF Tube Order: Tube 1 = Chemistry/Immuno · Tube 2 = Microbiology (most sterile!) · Tube 3 = Heme Cell Count (least traumatic tap!)
+          </text>
+        </svg>
+      );
+
+    case "leukemia-who2022":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#B45309">
+            WHO 5th Ed. (2022) / ICC Hematologic Malignancies — Genetics First, Morphology Anchor
+          </text>
+          {[
+            { x: 20, col: "#9F1239", bg: "#FDECEF", name: "AML & APL", l1: "Auer Rods · MPO / CD13/33", l2: "APL t(15;17) PML::RARA", l3: "STAT DIC Emergency!", l4: "NPM1 / FLT3 / RUNX1" },
+            { x: 172, col: "#4338CA", bg: "#E0E7FF", name: "ALL & CLL", l1: "ALL: TdT+ · CD10/19 (Kids)", l2: "CLL: Mature lymphs +", l3: "SMUDGE CELLS (CD5+/19+)", l4: "Albumin prep fixes smudges" },
+            { x: 324, col: "#0F766E", bg: "#E6F4F1", name: "MPNs (Ph−)", l1: "PV: ↑↑Hb/Hct · ↓EPO", l2: "ET: ↑↑Platelets (>450)", l3: "PMF: Teardrops + Dry Tap", l4: "JAK2 V617F / CALR / MPL" },
+            { x: 476, col: "#B45309", bg: "#FEF3C7", name: "Myeloma & MDS", l1: "Myeloma: Rouleaux + CRAB", l2: "SPEP M-Spike · CD38/138", l3: "MDS: Ringed sideroblasts,", l4: "Pseudo-Pelger-Huët, dysplasia" },
+          ].map((c) => (
+            <g key={c.name}>
+              <rect x={c.x} y="36" width="144" height="158" rx="10" fill="#FFFDF9" stroke={c.col} strokeWidth="1.8" />
+              <rect x={c.x} y="36" width="144" height="28" rx="10" fill={c.bg} />
+              <text x={c.x + 72} y="54" textAnchor="middle" fontSize="10.4" fontWeight="800" fill={c.col}>{c.name}</text>
+              <text x={c.x + 72} y="82" textAnchor="middle" fontSize="9.1" fontWeight="700" fill="#1F2937">{c.l1}</text>
+              <text x={c.x + 72} y="102" textAnchor="middle" fontSize="9.1" fill="#1F2937">{c.l2}</text>
+              <text x={c.x + 72} y="122" textAnchor="middle" fontSize="9.1" fontWeight="700" fill={c.col}>{c.l3}</text>
+              <rect x={c.x + 7} y="140" width="130" height="44" rx="7" fill={c.bg} fillOpacity="0.65" />
+              <text x={c.x + 72} y="166" textAnchor="middle" fontSize="8.8" fontWeight="700" fill={c.col}>{c.l4}</text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "enterobacterales-biochem":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#4338CA">
+            Enterobacterales Traffic Light — MI905 TSI/LIA/IMViC, Stool Plates &amp; ESBL / CPE (mCIM/eCIM)
+          </text>
+          <rect x="20" y="35" width="292" height="118" rx="10" fill="#FFFDF9" stroke="#BE123C" strokeWidth="1.8" />
+          <text x="166" y="54" textAnchor="middle" fontSize="11" fontWeight="800" fill="#BE123C">
+            LACTOSE FERMENTERS (MAC Pink · A/A TSI)
+          </text>
+          <text x="34" y="74" fontSize="9.6" fontWeight="700" fill="#1F2937">• E. coli: IMViC ++−− (Indole+ · Spot Indole+ · β-hemol)</text>
+          <text x="34" y="92" fontSize="9.6" fill="#9F1239">  E. coli O157:H7 = CLEAR on SMAC (Sorbitol−)!</text>
+          <text x="34" y="110" fontSize="9.6" fontWeight="700" fill="#1F2937">• Klebsiella: IMViC −−++ · Mucoid · Non-motile · Urease+</text>
+          <text x="34" y="128" fontSize="9.6" fill="#57534E">• Enterobacter / Citrobacter: Motile · AmpC inducible</text>
+
+          <rect x="328" y="35" width="292" height="118" rx="10" fill="#FFFDF9" stroke="#4338CA" strokeWidth="1.8" />
+          <text x="474" y="54" textAnchor="middle" fontSize="11" fontWeight="800" fill="#4338CA">
+            NON-LACTOSE FERMENTERS (MAC Clear · K/A TSI)
+          </text>
+          <text x="342" y="74" fontSize="9.6" fontWeight="700" fill="#1F2937">• Salmonella: K/A + H₂S (black!) · Motile · LDC+ (LIA K/K)</text>
+          <text x="342" y="92" fontSize="9.6" fontWeight="700" fill="#9F1239">• Shigella: K/A · NO H₂S · NO Gas · NON-motile (Urease−)</text>
+          <text x="342" y="110" fontSize="9.6" fontWeight="700" fill="#1F2937">• Proteus: Swarming · Rapid Urease+ · PAD+ (LIA R/A!)</text>
+          <text x="342" y="128" fontSize="9.6" fill="#57534E">• Yersinia enterocolitica: CIN bull&rsquo;s-eye · Motile 25°C ONLY!</text>
+
+          <rect x="20" y="164" width="600" height="32" rx="7" fill="#E0E7FF" />
+          <text x="320" y="184" textAnchor="middle" fontSize="10" fontWeight="800" fill="#312E81">
+            All Enterobacterales = Oxidase (−), Nitrate (+), Glucose (+) · CPE Resistance: mCIM (+) = Carbapenemase · eCIM (+) = Metallo (NDM)!
+          </text>
+        </svg>
+      );
+
+    case "nonfermenters-fastidious":
+      return (
+        <svg viewBox="0 0 640 210" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="22" fontSize="13" fontWeight="700" fill="#4338CA">
+            Non-Fermenters, Fastidious &amp; RG3 Zoonotic Gram-Negatives (MI905 Modules 3U3, 5U1, 7U1–2)
+          </text>
+          {[
+            { x: 20, col: "#0F766E", bg: "#E6F4F1", name: "Non-Fermenters", l1: "P. aeruginosa: Ox+ · 42°C", l2: "Grape odor · Pyocyanin green", l3: "Acinetobacter: Ox− Non-motile", l4: "Stenotrophomonas: Ox− SXT!" },
+            { x: 172, col: "#4338CA", bg: "#E0E7FF", name: "Neisseria & Morax.", l1: "GN Diplococci · Ox+ · CO₂", l2: "N. gonorrhoeae: Gluc ONLY", l3: "N. meningitidis: Gluc + Malt", l4: "M. catarrhalis: Asacc · Butyr+" },
+            { x: 324, col: "#B45309", bg: "#FEF3C7", name: "Haemoph. & Curved", l1: "H. influenzae: Needs X + V", l2: "Satellites around S. aureus!", l3: "Campy: 42°C Microaer · Gull", l4: "Vibrio: TCBS yellow (cholera)" },
+            { x: 476, col: "#9F1239", bg: "#FDECEF", name: "RG3 & Special Media", l1: "Brucella: Tiny GN coccobac.", l2: "Rapid Urease+ · RG3 BSC!", l3: "Francisella: Cysteine · RG3!", l4: "Legionella = BCYE · Bord = BG" },
+          ].map((c) => (
+            <g key={c.name}>
+              <rect x={c.x} y="36" width="144" height="158" rx="10" fill="#FFFDF9" stroke={c.col} strokeWidth="1.8" />
+              <rect x={c.x} y="36" width="144" height="28" rx="10" fill={c.bg} />
+              <text x={c.x + 72} y="54" textAnchor="middle" fontSize="10" fontWeight="800" fill={c.col}>{c.name}</text>
+              <text x={c.x + 72} y="82" textAnchor="middle" fontSize="8.9" fontWeight="700" fill="#1F2937">{c.l1}</text>
+              <text x={c.x + 72} y="102" textAnchor="middle" fontSize="8.9" fill="#57534E">{c.l2}</text>
+              <text x={c.x + 72} y="124" textAnchor="middle" fontSize="8.9" fontWeight="700" fill="#1F2937">{c.l3}</text>
+              <rect x={c.x + 7} y="142" width="130" height="42" rx="7" fill={c.bg} fillOpacity="0.7" />
+              <text x={c.x + 72} y="166" textAnchor="middle" fontSize="8.7" fontWeight="700" fill={c.col}>{c.l4}</text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "antibody-panel-detective":
+      return (
+        <svg viewBox="0 0 640 205" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="23" fontSize="13" fontWeight="700" fill="#9F1239">
+            Detective Elimination Board — 5 Golden Steps to Solve ANY 11-Cell Antibody Panel!
+          </text>
+          {[
+            { x: 20, step: "1. Check AC", desc: "Autocontrol 0 = AlloAb\nAC (+) = AutoAb or\nrecent transfusion!" },
+            { x: 144, step: "2. Phase/Temp", desc: "IS/RT = Cold IgM\n37°C/AHG = Warm IgG\n(Clinically significant!)" },
+            { x: 268, step: "3. Rule-Outs", desc: "Cross out antigens on\nHOMOZYGOUS 0 cells\n(Respect Dosage!)" },
+            { x: 392, step: "4. Match & 3/3", desc: "Match remaining +\nVerify Rule of Three:\n≥3+ AND ≥3− cells!" },
+            { x: 516, step: "5. Confirm", desc: "Type patient RBCs\n(MUST be Ag−!)\nSelected cells if dual" },
+          ].map((s) => (
+            <g key={s.step}>
+              <rect x={s.x} y="40" width="112" height="114" rx="10" fill="#FFFDF9" stroke="#9F1239" strokeWidth="1.8" />
+              <rect x={s.x} y="40" width="112" height="26" rx="10" fill="#FDECEF" />
+              <text x={s.x + 56} y="57" textAnchor="middle" fontSize="10" fontWeight="800" fill="#9F1239">{s.step}</text>
+              {s.desc.split("\n").map((l, i) => (
+                <text key={i} x={s.x + 56} y={88 + i * 17} textAnchor="middle" fontSize="9" fill="#1F2937">{l}</text>
+              ))}
+            </g>
+          ))}
+          <rect x="20" y="166" width="600" height="28" rx="7" fill="#E6F4F1" />
+          <text x="320" y="184" textAnchor="middle" fontSize="10" fontWeight="800" fill="#0F766E">
+            Panagglutination + AC (+)? Cold AutoAb → Prewarm 37°C / Rabbit Erythrocyte Stroma · Warm AutoAb → Autoadsorption / Alloadsorption + Eluate!
+          </text>
+        </svg>
+      );
+
+    case "crossmatch-massive-tx":
+      return (
+        <svg viewBox="0 0 640 205" className="w-full h-auto rounded-xl bg-[#FAF7F2] dark:bg-slate-900 border border-[#E6DDD0] dark:border-slate-700 p-2">
+          <text x="20" y="23" fontSize="13" fontWeight="700" fill="#9F1239">
+            Fast-Track ER Triage — CSA Z902 Electronic Crossmatch vs. AHG &amp; Emergency Uncrossmatched Release
+          </text>
+          {[
+            { x: 20, col: "#0F766E", bg: "#E6F4F1", title: "Electronic / Computer XM", l1: "2 Concordant ABO/Rh results", l2: "Current Ab Screen NEGATIVE", l3: "NO history of clinically sig. Ab", l4: "Validated LIS checks ABO compat!" },
+            { x: 225, col: "#B45309", bg: "#FEF3C7", title: "Full AHG Crossmatch", l1: "MANDATORY if current OR past", l2: "clinically significant antibody!", l3: "Select Ag-negative RBC units", l4: "Verify Check Cells if manual tube" },
+            { x: 430, col: "#9F1239", bg: "#FDECEF", title: "ER Uncrossmatched / MTP", l1: "Female childbearing → O-NEG!", l2: "Adult male / >45F → O-POS OK", l3: "Emergency Plasma = Group AB!", l4: "MTP Ratio 1:1:1 · MD signs waiver" },
+          ].map((c) => (
+            <g key={c.title}>
+              <rect x={c.x} y="38" width="190" height="154" rx="11" fill="#FFFDF9" stroke={c.col} strokeWidth="1.8" />
+              <rect x={c.x} y="38" width="190" height="28" rx="11" fill={c.bg} />
+              <text x={c.x + 95} y="56" textAnchor="middle" fontSize="10.4" fontWeight="800" fill={c.col}>{c.title}</text>
+              <text x={c.x + 95} y="86" textAnchor="middle" fontSize="9.4" fontWeight="700" fill="#1F2937">{c.l1}</text>
+              <text x={c.x + 95} y="108" textAnchor="middle" fontSize="9.4" fill="#1F2937">{c.l2}</text>
+              <text x={c.x + 95} y="130" textAnchor="middle" fontSize="9.4" fill="#57534E">{c.l3}</text>
+              <rect x={c.x + 8} y="144" width="174" height="36" rx="7" fill={c.bg} fillOpacity="0.65" />
+              <text x={c.x + 95} y="166" textAnchor="middle" fontSize="9.1" fontWeight="700" fill={c.col}>{c.l4}</text>
+            </g>
+          ))}
+        </svg>
+      );
+
     default:
       return null;
   }

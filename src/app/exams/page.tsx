@@ -197,17 +197,17 @@ function ExamCenterContent() {
         </div>
       </div>
 
-      {/* Phase 3 NEW: Full-Length 60-Q / 60-min Authentic CAMLPR Field Mocks */}
+      {/* Phase 3 & 4 LIVE: All 4 Full-Length 60-Q / 60-min Authentic CAMLPR Field Mocks */}
       <div className="space-y-3">
         <div>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-400">
-            <Lock className="w-4 h-4" /> Phase 3 Live · Official 60-Q / 60-min CAMLPR Field Simulations
+            <Lock className="w-4 h-4" /> All 4 Disciplines Live · Official 60-Q / 60-min CAMLPR Field Simulations
           </span>
           <h2 className="font-serif text-2xl font-bold text-[#1F2937] dark:text-[#F3F0EA]">
-            Full-Length Timed CAMLPR Mocks #1 &amp; #2 (60 Questions · 60 Minutes)
+            Full-Length Timed CAMLPR Mocks #1–#4 (60 Questions · 60 Minutes Each)
           </h2>
           <p className="text-xs text-[#57534E]">
-            Built to exact 2026 CAMLPR Prometric proportions (~60% theory, ~40% operational/safety/QA, one question at a time, no backtracking). Mocks #3 (Hematology) &amp; #4 (Transfusion) unlock in Phase 4!
+            Built to exact 2026 CAMLPR Prometric proportions (~60% theory, ~40% operational/safety/QA, one question at a time, no backtracking) across Chemistry, Microbiology, Hematology &amp; Transfusion Medicine. 4 Integrated Capstone Mocks unlock in Phase 5!
           </p>
         </div>
 

@@ -9,6 +9,7 @@ import {
   Calendar,
   CheckCircle2,
   ClipboardCheck,
+  FlaskConical,
   Headphones,
   Heart,
   Sparkles,
@@ -109,7 +110,7 @@ export default function HomeDashboard() {
             {state.completedModules.length}
             <span className="text-sm font-medium text-[#57534E]"> / {ALL_MODULES.length}</span>
           </div>
-          <div className="text-[11px] text-[#57534E] mt-0.5">{READY_MODULES.length} live modules (Weeks 1 &amp; 2)</div>
+          <div className="text-[11px] text-[#57534E] mt-0.5">{READY_MODULES.length} live modules (Weeks 1–3)</div>
         </div>
         <div className="warm-card rounded-2xl p-4">
           <div className="text-xs font-semibold text-[#57534E]">Verified Questions Mastered</div>
@@ -147,10 +148,10 @@ export default function HomeDashboard() {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="font-serif text-xl font-bold text-[#1F2937] dark:text-[#F3F0EA]">
-              Weeks 1 &amp; 2 Complete ({READY_MODULES.length} Live Modules) — Listen &amp; Study Now
+              Weeks 1–3 Complete ({READY_MODULES.length} Live Modules) — Listen &amp; Study Now
             </h2>
             <p className="text-xs text-[#57534E]">
-              Modules 1–4 across all 4 disciplines are live with Full-US-Duo podcasts + 4 Checkpoint Mini-Mocks + Full-Length 60-Q Timed Mocks #1 (Chem) &amp; #2 (Micro)!
+              Modules 1–6 across all 4 disciplines are live with Full-US-Duo podcasts + Interactive Bench Labs + 4 Checkpoint Mini-Mocks + All 4 Full-Length 60-Q Timed CAMLPR Mocks (#1–#4)!
             </p>
           </div>
           <Link href="/modules" className="text-xs font-bold text-teal-700 hover:underline flex items-center gap-1">
@@ -276,13 +277,31 @@ export default function HomeDashboard() {
       </section>
 
       {/* Bottom Shortcuts */}
-      <section className="grid md:grid-cols-2 gap-4">
+      <section className="grid md:grid-cols-3 gap-4">
+        <Link
+          href="/labs"
+          className="warm-card rounded-2xl p-5 flex items-center justify-between hover:border-teal-600 transition-colors"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-2xl bg-rose-100 text-rose-800 flex items-center justify-center shrink-0">
+              <FlaskConical className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="font-bold text-sm">Interactive Bench Labs</div>
+              <div className="text-xs text-[#57534E]">
+                Clickable 11-cell Antibody Panel Trainer + Westgard &amp; SI Math Sandbox
+              </div>
+            </div>
+          </div>
+          <ArrowRight className="w-4 h-4 text-teal-700 shrink-0" />
+        </Link>
+
         <Link
           href="/schedule"
           className="warm-card rounded-2xl p-5 flex items-center justify-between hover:border-teal-600 transition-colors"
         >
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center">
+            <div className="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
               <Calendar className="w-5 h-5" />
             </div>
             <div>
@@ -300,13 +319,13 @@ export default function HomeDashboard() {
           className="warm-card rounded-2xl p-5 flex items-center justify-between hover:border-teal-600 transition-colors"
         >
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center">
+            <div className="w-11 h-11 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center shrink-0">
               <Award className="w-5 h-5" />
             </div>
             <div>
-              <div className="font-bold text-sm">Authentic CAMLPR No-Backtrack Simulator &amp; Recall Vault</div>
+              <div className="font-bold text-sm">Full-Length Mocks #1–#4 &amp; Recall Vault</div>
               <div className="text-xs text-[#57534E]">
-                Histotechnology-free, SI-standardized Canadian exam bank
+                Histotechnology-free, 60-Q / 60-min No-Backtrack Canadian exam bank
               </div>
             </div>
           </div>

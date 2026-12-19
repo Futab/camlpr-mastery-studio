@@ -4,6 +4,7 @@ import { DIAGNOSTIC_QUESTIONS } from "./diagnostic";
 import { RECALL_VAULT_QUESTIONS } from "./recallVault";
 import { CHECKPOINT_EXTRA_QUESTIONS } from "./checkpoints";
 import { PHASE3_MOCK_EXTRA_QUESTIONS } from "./phase3Mocks";
+import { PHASE4_MOCK_EXTRA_QUESTIONS } from "./phase4Mocks";
 
 export interface CheckpointMockMeta {
   id: string;
@@ -22,6 +23,7 @@ export function getAllVerifiedQuestions(): Question[] {
     ...RECALL_VAULT_QUESTIONS,
     ...CHECKPOINT_EXTRA_QUESTIONS,
     ...PHASE3_MOCK_EXTRA_QUESTIONS,
+    ...PHASE4_MOCK_EXTRA_QUESTIONS,
     ...READY_MODULES.flatMap((m) => m.questions),
   ]) {
     map.set(q.id, q);
@@ -53,6 +55,16 @@ function buildDisciplineCheckpoint(discipline: DisciplineId): Question[] {
 }
 
 function buildFullTimedMock(discipline: DisciplineId): Question[] {
+  if (discipline === "hematology" || discipline === "transfusion") {
+    // Prioritize 20 Phase 4 Mock-Exclusive + 15 Mod 6 + 15 Mod 5 + 5 Mod 4 + 5 Mod 3 = exact 60-Q / 60-min Authentic CAMLPR Field Exam!
+    const p4Extra = PHASE4_MOCK_EXTRA_QUESTIONS.filter((q) => q.discipline === discipline);
+    const mod6 = READY_MODULES.filter((m) => m.discipline === discipline && m.order === 6).flatMap((m) => m.questions);
+    const mod5 = READY_MODULES.filter((m) => m.discipline === discipline && m.order === 5).flatMap((m) => m.questions);
+    const mod4 = READY_MODULES.filter((m) => m.discipline === discipline && m.order === 4).flatMap((m) => m.questions).slice(0, 5);
+    const mod3 = READY_MODULES.filter((m) => m.discipline === discipline && m.order === 3).flatMap((m) => m.questions).slice(0, 5);
+    const recalls = RECALL_VAULT_QUESTIONS.filter((q) => q.discipline === discipline);
+    return buildDisciplineSet(discipline, [...p4Extra, ...mod6, ...mod5, ...mod4, ...mod3, ...recalls], 60);
+  }
   // Prioritize 20 Phase 3 Mock-Exclusive + 15 Mod 4 + 15 Mod 3 + 10 Recalls/Mod 1-2 = exact 60-Q / 60-min Authentic CAMLPR Field Exam!
   const p3Extra = PHASE3_MOCK_EXTRA_QUESTIONS.filter((q) => q.discipline === discipline);
   const mod4 = READY_MODULES.filter((m) => m.discipline === discipline && m.order === 4).flatMap((m) => m.questions);
@@ -82,6 +94,26 @@ export const FULL_FIELD_MOCKS: CheckpointMockMeta[] = [
       "Authentic Prometric 60-Q / 60-min simulation (~60% theory, ~40% biosafety/bench): PHAC CL1–3/BSC/TDG, Specimen Rejection/Gram Stain/Media, GP Cocci (MRSA/D-zone/GBS/VRE), and GP Bacilli (B. anthracis RG3, Listeria, Diphtheria, Nocardia).",
     minutesAllowed: 60,
     questions: buildFullTimedMock("microbiology"),
+  },
+  {
+    id: "full-mock-hematology-3",
+    discipline: "hematology",
+    badge: "Full-Length CAMLPR Field Sim #3 · 60 Qs / 60 min",
+    title: "Full-Length Timed CAMLPR Mock #3 — Hematology & Hemostasis",
+    subtitle:
+      "Authentic Prometric 60-Q / 60-min simulation (~60% theory, ~40% operational/bench): CBC Artifacts & Histograms, Microcytic/Macrocytic/Hemolytic Anemias, Benign WBC & CSF/Serous Body Fluids, and WHO 2022 Leukemias, MDS, MPNs & Myeloma.",
+    minutesAllowed: 60,
+    questions: buildFullTimedMock("hematology"),
+  },
+  {
+    id: "full-mock-transfusion-4",
+    discipline: "transfusion",
+    badge: "Full-Length CAMLPR Field Sim #4 · 60 Qs / 60 min",
+    title: "Full-Length Timed CAMLPR Mock #4 — Transfusion Medicine",
+    subtitle:
+      "Authentic Prometric 60-Q / 60-min simulation (~60% theory, ~40% operational/CSA Z902): ABO/Rh/Other Systems, 11-Cell Antibody Panel ID, Enzymes/Autoantibodies/Daratumumab DTT, CSA Z902 96h & Electronic Crossmatch, MTP & Irradiated RBCs.",
+    minutesAllowed: 60,
+    questions: buildFullTimedMock("transfusion"),
   },
 ];
 
