@@ -1,0 +1,16 @@
+{
+  "name": "CAMLPR Mastery Studio — Core Lab & Microbiology",
+  "short_name": "CAMLPR Studio",
+  "description": "Warm visual-analogy, two-host podcast, and authentic 2026 CAMLPR exam preparation portal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#0F766E",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

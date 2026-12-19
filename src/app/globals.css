@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-page: #FAF7F2;
+  --bg-card: #FFFDF9;
+  --bg-subtle: #F3EDE2;
+  --border-warm: #E6DDD0;
+  --ink-primary: #1F2937;
+  --ink-muted: #57534E;
+}
+
+.dark {
+  --bg-page: #131820;
+  --bg-card: #1B222D;
+  --bg-subtle: #232C3A;
+  --border-warm: #2E3A4D;
+  --ink-primary: #F3F0EA;
+  --ink-muted: #B6AFA4;
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+.warm-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  box-shadow: 0 2px 10px rgba(31, 41, 55, 0.04);
+}
+
+.warm-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-warm);
+}
+
+/* Custom audio range slider */
+input[type="range"].studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #E6DDD0;
+  outline: none;
+}
+
+.dark input[type="range"].studio-range {
+  background: #334155;
+}
+
+input[type="range"].studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0F766E;
+  cursor: pointer;
+  border: 2px solid #FFFDF9;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}

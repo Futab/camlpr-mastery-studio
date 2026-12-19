@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+.portal-state.json
+.env*.local
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
